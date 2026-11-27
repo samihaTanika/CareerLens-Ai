@@ -24,7 +24,9 @@ const companyLinks = [
 const publicLinks = [
   { to: '/', label: 'Home' },
   { to: '/analyze', label: 'Upload CV' },
-  { to: '/jobs', label: 'Jobs' },
+  { to: '/dashboard', label: 'Career Matches' },
+  { to: '/jobs', label: 'Job Search' },
+  { to: '/jobs/remote', label: 'Remote' },
   { to: '/scholarships', label: 'Scholarships' },
 ];
 

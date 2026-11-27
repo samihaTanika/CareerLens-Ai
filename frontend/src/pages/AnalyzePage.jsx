@@ -40,12 +40,16 @@ export default function AnalyzePage() {
     try {
       const result = await analyzeResume(file, (stageKey, message) => {
         setPhaseMsg(message);
-        if (stageKey === 'extracting') setCurrentStep(1);
-        else if (stageKey === 'nlp_skills') setCurrentStep(2);
-        else if (stageKey === 'education_exp') setCurrentStep(3);
-        else if (stageKey === 'matching') setCurrentStep(4);
-        else if (stageKey === 'ai_roadmap') setCurrentStep(5);
+        if (stageKey === 'extracting') setCurrentStep(0);
+        else if (stageKey === 'nlp_skills') setCurrentStep(1);
+        else if (stageKey === 'education_exp') setCurrentStep(2);
+        else if (stageKey === 'matching') setCurrentStep(3);
+        else if (stageKey === 'ai_roadmap') setCurrentStep(4);
       });
+
+      // Complete all steps before transition
+      setCurrentStep(5);
+      await new Promise((r) => setTimeout(r, 400));
 
       // Save to localStorage so Scholarships, Jobs, and Chatbot have full access
       try {

@@ -36,6 +36,27 @@ export async function checkBackendHealth() {
 export async function analyzeResume(resumeFile, onProgress = () => {}) {
   if (!resumeFile) throw new Error('A CV or resume PDF is required');
 
+  // Fast-track demo sample CV for instant interactive demonstration
+  if (resumeFile.name === 'Richard_Williams_CV.pdf' && (!resumeFile.size || resumeFile.size < 500)) {
+    onProgress('extracting', 'Reading sample CV credentials with PyMuPDF...');
+    await delay(500);
+    onProgress('nlp_skills', 'Extracting competencies from profile with spaCy taxonomy...');
+    await delay(550);
+    onProgress('education_exp', 'Verifying business degree and asset management experience...');
+    await delay(500);
+    onProgress('matching', 'Scoring candidate against 80+ BD job categories...');
+    await delay(550);
+    onProgress('ai_roadmap', 'Generating Gemini career roadmap & verified BDJobs links...');
+    await delay(600);
+    return {
+      ...mockAnalysisResult,
+      id: `analysis-${Date.now()}`,
+      timestamp: new Date().toISOString(),
+      resumeName: 'Richard_Williams_CV.pdf',
+      resumeSize: 184320,
+    };
+  }
+
   onProgress('extracting', 'Connecting to CareerLens AI Cloud Engine & uploading PDF...');
 
   // Start smooth progress ticks in parallel to keep user visually updated

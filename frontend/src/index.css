@@ -281,3 +281,38 @@ select:focus-visible {
   outline: 2px solid var(--color-accent-primary);
   outline-offset: 2px;
 }
+
+/* ============================================
+   Print Media Styles (Clean PDF Export)
+   ============================================ */
+@media print {
+  nav,
+  footer,
+  #chatbot-launcher,
+  #nav-mobile-toggle,
+  .no-print,
+  #dashboard-download-report,
+  #dashboard-new-analysis,
+  button[title*="LinkedIn"] {
+    display: none !important;
+  }
+
+  body,
+  html {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    font-size: 11pt !important;
+  }
+
+  .page-container {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .min-h-screen {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    min-height: auto !important;
+  }
+}
