@@ -121,10 +121,13 @@ def get_categories():
 
 
 @app.get("/api/scholarships")
-def get_scholarships():
+def get_scholarships(limit: Optional[int] = None):
     """Returns curated international higher study scholarships for Bangladeshi students."""
     from .nlp_engine import match_cv_to_scholarships
-    return {"scholarships": match_cv_to_scholarships({})}
+    items = match_cv_to_scholarships({})
+    if limit and limit > 0:
+        items = items[:limit]
+    return {"total": len(items), "scholarships": items}
 
 
 @app.post("/api/chat")

@@ -299,6 +299,17 @@ def match_cv_to_categories(profile: Dict[str, Any], categories: List[Dict[str, A
     return top_matches
 
 
+# Load full curated scholarships database
+SCHOLARSHIPS_DATA_PATH = os.path.join(os.path.dirname(__file__), "scholarships_data.json")
+curated_scholarships_db: List[Dict[str, Any]] = []
+if os.path.exists(SCHOLARSHIPS_DATA_PATH):
+    try:
+        with open(SCHOLARSHIPS_DATA_PATH, "r", encoding="utf-8") as _f:
+            curated_scholarships_db = json.load(_f)
+    except Exception:
+        curated_scholarships_db = []
+
+
 def match_cv_to_scholarships(profile: Dict[str, Any]) -> List[Dict[str, Any]]:
     """Matches CV profile to top international scholarships for Bangladeshi students."""
     curated_scholarships = [
@@ -369,9 +380,31 @@ def match_cv_to_scholarships(profile: Dict[str, Any]) -> List[Dict[str, Any]]:
         }
     ]
 
+    # If full scholarship database is available, convert it
+    items_to_match = []
+    if curated_scholarships_db:
+        for sch in curated_scholarships_db:
+            deg = sch.get("degree_level", ["Masters"])
+            deg_str = " / ".join(deg) if isinstance(deg, list) else str(deg)
+            items_to_match.append({
+                "id": sch.get("id"),
+                "name": sch.get("name"),
+                "country": sch.get("country"),
+                "degree_level": deg_str,
+                "funding_type": "Fully Funded" if sch.get("funding_type") == "full" else "Partially Funded",
+                "application_deadline": sch.get("application_deadline", "2026-12-31"),
+                "min_exp_years": sch.get("eligibility", {}).get("work_experience_years", 0),
+                "min_gpa": sch.get("eligibility", {}).get("min_gpa", 3.0),
+                "benefits": sch.get("benefits", [])[:4],
+                "why_matched": sch.get("description", f"Curated fellowship for Bangladeshi students in {sch.get('country')}."),
+                "application_url": sch.get("application_url", "https://scholarships.org")
+            })
+    else:
+        items_to_match = curated_scholarships
+
     exp_years = profile.get("experience", {}).get("total_years") or 0
     matched = []
-    for sch in curated_scholarships:
+    for sch in items_to_match:
         score = 65
         if exp_years >= sch["min_exp_years"]:
             score += 20
