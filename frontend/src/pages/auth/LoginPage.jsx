@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import Card from '../../components/Card';
 import CareerLensLogo from '../../components/CareerLensLogo';
@@ -7,6 +7,9 @@ import CareerLensLogo from '../../components/CareerLensLogo';
 export default function LoginPage() {
   const { login, loginWithLinkedIn } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
+  const from = location.state?.from?.pathname || null;
+
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
@@ -15,7 +18,7 @@ export default function LoginPage() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!email || !password) {
+    if (!email.trim() || !password) {
       setError('Please enter your email and password');
       return;
     }
@@ -23,9 +26,10 @@ export default function LoginPage() {
     setError('');
     try {
       const user = await login(email, password);
-      navigate(user.role === 'company' ? '/company/dashboard' : '/dashboard');
+      const destination = from || (user.role === 'company' ? '/company/dashboard' : '/dashboard');
+      navigate(destination, { replace: true });
     } catch (err) {
-      setError(err.message);
+      setError(err.message || 'Login failed. Please check your credentials.');
     } finally {
       setLoading(false);
     }
@@ -36,7 +40,8 @@ export default function LoginPage() {
     setError('');
     try {
       await loginWithLinkedIn();
-      navigate('/dashboard');
+      const destination = from || '/dashboard';
+      navigate(destination, { replace: true });
     } catch (err) {
       setError(err.message);
     } finally {

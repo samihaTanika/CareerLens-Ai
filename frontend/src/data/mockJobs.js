@@ -1426,6 +1426,460 @@ export const mockJobs = [
     is_government: false,
     sector: 'private',
   },
+  // =========================================================================
+  // 🎓 ACADEMIA, TEACHING, RESEARCH, HR & ACCOUNTING VACANCIES
+  // =========================================================================
+  {
+    id: 'job-edu-001',
+    company_id: 'comp-bracu',
+    company_name: 'BRAC University (BRACU)',
+    company_logo: null,
+    title: 'Lecturer in Business Administration (Finance & Marketing)',
+    department: 'BRAC Business School (BBS)',
+    job_type: 'full-time',
+    location_type: 'onsite',
+    location: 'Merul Badda, Dhaka, Bangladesh',
+    country: 'Bangladesh',
+    salary_min: 70000,
+    salary_max: 110000,
+    salary_currency: 'BDT',
+    experience_level: 'entry',
+    description: 'Delivering undergraduate lectures in Financial Management, Corporate Finance, and Principles of Marketing. Mentoring student research and participating in curriculum assessment.',
+    required_skills: ['Curriculum Delivery & Pedagogy', 'Financial Management', 'Academic Research & Case Studies', 'Student Advising & Mentorship', 'Classroom Presentation'],
+    preferred_skills: ['Foreign Master\'s Degree in Finance/MBA', 'Published Articles in Indexed Journals', 'Bloomberg Terminal Proficiency'],
+    education_requirement: 'BBA & MBA / Master\'s in Finance or Marketing with minimum CGPA 3.60',
+    application_deadline: '2026-12-20',
+    apply_method: 'external_link',
+    apply_url: 'https://www.bracu.ac.bd/about/career-at-bracu',
+    status: 'active',
+    source: 'private',
+    posted_at: '2026-10-18',
+    views_count: 3200,
+    applications_count: 650,
+    linkedin_url: 'https://www.linkedin.com/school/brac-university',
+    is_government: false,
+    sector: 'private',
+    profession: 'lecturer',
+  },
+  {
+    id: 'job-edu-002',
+    company_id: 'comp-iub',
+    company_name: 'Independent University, Bangladesh (IUB)',
+    company_logo: null,
+    title: 'Lecturer in English & Applied Linguistics',
+    department: 'Department of English and Modern Languages',
+    job_type: 'full-time',
+    location_type: 'onsite',
+    location: 'Bashundhara R/A, Dhaka, Bangladesh',
+    country: 'Bangladesh',
+    salary_min: 68000,
+    salary_max: 105000,
+    salary_currency: 'BDT',
+    experience_level: 'entry',
+    description: 'Instructing undergraduate composition, business communication, and applied linguistics courses. Engaging in departmental research seminars and scholarly publications.',
+    required_skills: ['English Literature & Linguistics', 'Academic Writing Pedagogy', 'Phonetics & Grammar Instruction', 'Public Speaking & Debate Moderation'],
+    preferred_skills: ['TESOL / CELTA Certification', 'IELTS / TOEFL Instruction Experience'],
+    education_requirement: 'BA (Hons) and MA in English with minimum 1st class or CGPA 3.50',
+    application_deadline: '2026-12-18',
+    apply_method: 'external_link',
+    apply_url: 'http://www.iub.edu.bd/career',
+    status: 'active',
+    source: 'private',
+    posted_at: '2026-10-19',
+    views_count: 2800,
+    applications_count: 480,
+    linkedin_url: 'https://www.linkedin.com/school/independent-university-bangladesh',
+    is_government: false,
+    sector: 'private',
+    profession: 'lecturer',
+  },
+  {
+    id: 'job-edu-003',
+    company_id: 'comp-aust',
+    company_name: 'Ahsanullah University of Science & Technology (AUST)',
+    company_logo: null,
+    title: 'Lecturer in Electrical & Electronic Engineering (EEE)',
+    department: 'Department of Electrical & Electronic Engineering',
+    job_type: 'full-time',
+    location_type: 'onsite',
+    location: 'Tejgaon Industrial Area, Dhaka',
+    country: 'Bangladesh',
+    salary_min: 72000,
+    salary_max: 112000,
+    salary_currency: 'BDT',
+    experience_level: 'entry',
+    description: 'Conducting undergraduate laboratory sessions and theory lectures in Circuit Theory, Signals & Systems, Power Systems, and Embedded Electronics.',
+    required_skills: ['Circuit Analysis & Simulation', 'MATLAB & Simulink', 'Power Electronics', 'Microcontroller Interfacing', 'Lab Experiment Supervision'],
+    preferred_skills: ['Published Scopus / IEEE Conference Papers', 'VLSI Design / Verilog HDL Basics'],
+    education_requirement: 'B.Sc. in Electrical and Electronic Engineering (EEE) with minimum CGPA 3.65',
+    application_deadline: '2026-12-15',
+    apply_method: 'external_link',
+    apply_url: 'https://aust.edu/career',
+    status: 'active',
+    source: 'private',
+    posted_at: '2026-10-20',
+    views_count: 3100,
+    applications_count: 520,
+    linkedin_url: 'https://www.linkedin.com/school/ahsanullah-university-of-science-and-technology',
+    is_government: false,
+    sector: 'private',
+    profession: 'lecturer',
+  },
+  {
+    id: 'job-edu-004',
+    company_id: 'comp-ewu',
+    company_name: 'East West University (EWU)',
+    company_logo: null,
+    title: 'Lecturer in Economics & Quantitative Analysis',
+    department: 'Department of Economics',
+    job_type: 'full-time',
+    location_type: 'onsite',
+    location: 'Aftabnagar, Dhaka, Bangladesh',
+    country: 'Bangladesh',
+    salary_min: 68000,
+    salary_max: 108000,
+    salary_currency: 'BDT',
+    experience_level: 'entry',
+    description: 'Teaching Principles of Microeconomics, Macroeconomics, and Econometrics. Supervising undergraduate empirical research projects using Stata and R.',
+    required_skills: ['Microeconomics & Macroeconomics', 'Econometrics & Statistics', 'Stata / R Data Analysis', 'Academic Writing & Tutoring'],
+    preferred_skills: ['Applied Development Economics Experience', 'Published Journal Articles'],
+    education_requirement: 'BSS and MSS in Economics with outstanding academic standing (CGPA 3.60+)',
+    application_deadline: '2026-12-22',
+    apply_method: 'external_link',
+    apply_url: 'https://www.ewubd.edu/career',
+    status: 'active',
+    source: 'private',
+    posted_at: '2026-10-22',
+    views_count: 2400,
+    applications_count: 390,
+    linkedin_url: 'https://www.linkedin.com/school/east-west-university',
+    is_government: false,
+    sector: 'private',
+    profession: 'lecturer',
+  },
+  {
+    id: 'job-edu-005',
+    company_id: 'comp-govt-dshe',
+    company_name: 'Ministry of Education / Directorate of Secondary & Higher Education',
+    company_logo: null,
+    title: 'College Lecturer (BCS 47th Examination — General Education Cadre)',
+    department: 'Government Colleges Nationwide, Bangladesh',
+    job_type: 'full-time',
+    location_type: 'onsite',
+    location: 'Nationwide Government Colleges, Bangladesh',
+    country: 'Bangladesh',
+    salary_min: 38000,
+    salary_max: 88000,
+    salary_currency: 'BDT',
+    experience_level: 'entry',
+    description: 'Prestigious constitutional appointment as Lecturer in Government Colleges across Bangladesh under the 47th BCS General Education Cadre. Teaching Higher Secondary and Honours students in assigned discipline.',
+    required_skills: ['Discipline Mastery & Lesson Planning', 'Bangla & English Academic Oratory', 'Student Evaluation & Exam Moderation', 'Public Educational Governance'],
+    preferred_skills: ['National Curriculum Knowledge (NCTB)', 'Creative Question Formulation (Srijonshil Method)'],
+    education_requirement: 'Master\'s degree with minimum 2nd class in relevant subject discipline or 4-year Honours degree',
+    application_deadline: '2026-12-15',
+    apply_method: 'external_link',
+    apply_url: 'http://bpsc.teletalk.com.bd',
+    status: 'active',
+    source: 'government',
+    posted_at: '2026-10-01',
+    views_count: 5900,
+    applications_count: 1850,
+    linkedin_url: 'https://www.linkedin.com/company/ministry-of-education-bangladesh',
+    is_government: true,
+    sector: 'government',
+    govt_grade: '9th Grade (National Pay Scale 2015)',
+    profession: 'lecturer',
+  },
+  {
+    id: 'job-edu-006',
+    company_id: 'comp-du-iit',
+    company_name: 'University of Dhaka (Institute of Information Technology - IIT)',
+    company_logo: null,
+    title: 'Assistant Professor in Software Engineering & Data Systems',
+    department: 'Institute of Information Technology (IIT)',
+    job_type: 'full-time',
+    location_type: 'onsite',
+    location: 'Dhaka University Campus, Dhaka',
+    country: 'Bangladesh',
+    salary_min: 78000,
+    salary_max: 135000,
+    salary_currency: 'BDT',
+    experience_level: 'mid',
+    description: 'Conducting advanced lectures in Software Architecture, Distributed Systems, Cloud Computing, and guiding post-graduate Master\'s and PhD research students.',
+    required_skills: ['Software Architecture & Design Patterns', 'Distributed Systems & Cloud', 'Academic Research & PhD Mentoring', 'Curriculum Modernization', 'Scopus / Q1 Journal Publications'],
+    preferred_skills: ['Foreign PhD in Computer Science or Software Engineering', 'Funded Research Grant Leadership'],
+    education_requirement: 'PhD or Foreign Master\'s in Software Engineering / CSE with minimum 3 years university teaching tenure',
+    application_deadline: '2026-12-30',
+    apply_method: 'external_link',
+    apply_url: 'https://www.du.ac.bd/careers',
+    status: 'active',
+    source: 'government',
+    posted_at: '2026-10-25',
+    views_count: 4200,
+    applications_count: 260,
+    linkedin_url: 'https://www.linkedin.com/school/university-of-dhaka',
+    is_government: true,
+    sector: 'government',
+    govt_grade: '7th Grade (National Pay Scale)',
+    profession: 'professor',
+  },
+  {
+    id: 'job-edu-007',
+    company_id: 'comp-uiu',
+    company_name: 'United International University (UIU)',
+    company_logo: null,
+    title: 'Assistant Professor / Senior Lecturer in Artificial Intelligence & Machine Learning',
+    department: 'Department of Computer Science & Engineering',
+    job_type: 'full-time',
+    location_type: 'onsite',
+    location: 'Madani Avenue, Badda, Dhaka',
+    country: 'Bangladesh',
+    salary_min: 80000,
+    salary_max: 130000,
+    salary_currency: 'BDT',
+    experience_level: 'mid',
+    description: 'Leading advanced specialized courses in Deep Learning, Natural Language Processing, and Computer Vision. Directing the university AI Research Center.',
+    required_skills: ['Deep Learning & Neural Networks', 'PyTorch / TensorFlow Instruction', 'Computer Vision & NLP Research', 'Grant Proposal Writing', 'Graduate Thesis Supervision'],
+    preferred_skills: ['Published Papers in NeurIPS / CVPR / ACL / IEEE T-PAMI', 'Industry AI Consulting Experience'],
+    education_requirement: 'PhD or foreign Master\'s degree in AI/ML or CSE with strong publication record',
+    application_deadline: '2026-12-28',
+    apply_method: 'external_link',
+    apply_url: 'https://www.uiu.ac.bd/jobs',
+    status: 'active',
+    source: 'private',
+    posted_at: '2026-10-26',
+    views_count: 3600,
+    applications_count: 340,
+    linkedin_url: 'https://www.linkedin.com/school/united-international-university',
+    is_government: false,
+    sector: 'private',
+    profession: 'professor',
+  },
+  {
+    id: 'job-edu-008',
+    company_id: 'comp-icddrb',
+    company_name: 'icddr,b (International Centre for Diarrhoeal Disease Research)',
+    company_logo: null,
+    title: 'Research Officer & Epidemiological Researcher',
+    department: 'Infectious Diseases Division (IDD)',
+    job_type: 'full-time',
+    location_type: 'onsite',
+    location: 'Mohakhali, Dhaka, Bangladesh',
+    country: 'Bangladesh',
+    salary_min: 65000,
+    salary_max: 115000,
+    salary_currency: 'BDT',
+    experience_level: 'entry',
+    description: 'Executing field epidemiological surveillance, biostatistical data analysis, clinical trials management, and co-authoring scientific publications in global health journals.',
+    required_skills: ['Epidemiological Study Design', 'Biostatistics (R / SPSS / Stata)', 'Clinical Trial Protocol Management', 'Scientific Manuscript Drafting', 'Good Clinical Practice (GCP)'],
+    preferred_skills: ['Field Surveillance Experience in Bangladesh', 'NIH / WHO Grant Reporting'],
+    education_requirement: 'MBBS, MPH, or Master\'s in Epidemiology, Microbiology, Public Health, or Statistics',
+    application_deadline: '2026-12-12',
+    apply_method: 'external_link',
+    apply_url: 'https://career.icddrb.org/',
+    status: 'active',
+    source: 'private',
+    posted_at: '2026-10-20',
+    views_count: 3900,
+    applications_count: 720,
+    linkedin_url: 'https://www.linkedin.com/company/icddrb',
+    is_government: false,
+    sector: 'private',
+    profession: 'researcher',
+  },
+  {
+    id: 'job-hr-001',
+    company_id: 'comp-bkash-hr',
+    company_name: 'bKash Limited',
+    company_logo: null,
+    title: 'Human Resources Executive (Talent Acquisition & Employee Engagement)',
+    department: 'Human Resources Division',
+    job_type: 'full-time',
+    location_type: 'onsite',
+    location: 'Shadhinata Tower, Dhaka Cantonment, Dhaka',
+    country: 'Bangladesh',
+    salary_min: 50000,
+    salary_max: 85000,
+    salary_currency: 'BDT',
+    experience_level: 'junior',
+    description: 'Managing end-to-end recruitment cycles for tech and commercial positions, candidate screening, competency-based interviews, employee onboarding, and culture initiatives.',
+    required_skills: ['Talent Sourcing & Candidate Screening', 'Competency-Based Interviewing', 'Bangladesh Labour Act 2006 (BLA)', 'HRIS & Applicant Tracking Systems', 'Employee Onboarding & Engagement'],
+    preferred_skills: ['Tech Recruitment Experience in Dhaka', 'LinkedIn Recruiter Pro Certification', 'Performance Appraisal Management'],
+    education_requirement: 'BBA / MBA with Major in Human Resource Management (HRM) from a recognized university',
+    application_deadline: '2026-12-14',
+    apply_method: 'external_link',
+    apply_url: 'https://www.bkash.com/career',
+    status: 'active',
+    source: 'private',
+    posted_at: '2026-10-22',
+    views_count: 4800,
+    applications_count: 1120,
+    linkedin_url: 'https://www.linkedin.com/company/bkash-ltd',
+    is_government: false,
+    sector: 'private',
+    profession: 'hr',
+  },
+  {
+    id: 'job-hr-002',
+    company_id: 'comp-gp-hr',
+    company_name: 'Grameenphone Ltd.',
+    company_logo: null,
+    title: 'Senior HR Business Partner (HRBP)',
+    department: 'People & Culture Division',
+    job_type: 'full-time',
+    location_type: 'hybrid',
+    location: 'GP House, Bashundhara R/A, Dhaka',
+    country: 'Bangladesh',
+    salary_min: 110000,
+    salary_max: 180000,
+    salary_currency: 'BDT',
+    experience_level: 'senior',
+    description: 'Partnering with technology and commercial business units to drive organizational development, workforce planning, talent retention strategies, and leadership pipelines.',
+    required_skills: ['HR Strategic Business Partnering', 'Workforce Planning & Succession', 'Organizational Restructuring', 'Compensation & Benefits Structuring', 'Talent Retention Strategy'],
+    preferred_skills: ['SHRM-SCP or SPHRi Credential', 'Agile People Leadership in Telecom / Tech'],
+    education_requirement: 'MBA / Master\'s in HRM, Management, or Social Sciences with 5+ years progressive HR experience',
+    application_deadline: '2026-12-08',
+    apply_method: 'external_link',
+    apply_url: 'https://www.grameenphone.com/about/careers',
+    status: 'active',
+    source: 'private',
+    posted_at: '2026-10-24',
+    views_count: 3700,
+    applications_count: 530,
+    linkedin_url: 'https://www.linkedin.com/company/grameenphone',
+    is_government: false,
+    sector: 'private',
+    profession: 'hr',
+  },
+  {
+    id: 'job-fin-001',
+    company_id: 'comp-walton-fin',
+    company_name: 'Walton Hi-Tech Industries PLC',
+    company_logo: null,
+    title: 'Senior Accountant & Corporate Tax Specialist',
+    department: 'Finance & Accounts Division',
+    job_type: 'full-time',
+    location_type: 'onsite',
+    location: 'Walton Corporate Office, Bashundhara, Dhaka',
+    country: 'Bangladesh',
+    salary_min: 55000,
+    salary_max: 95000,
+    salary_currency: 'BDT',
+    experience_level: 'mid',
+    description: 'Overseeing corporate ledger accounting, Value Added Tax (VAT) submissions, Income Tax return preparation, bank reconciliation, and external audit coordination.',
+    required_skills: ['Corporate Financial Accounting', 'Bangladesh Income Tax Act & Rules', 'VAT Law 2012 & Withholding Tax', 'TallyPrime & SAP ERP (FICO)', 'Bank Reconciliation & Cash Flow'],
+    preferred_skills: ['CA (CC) / CMA (Partly Qualified)', 'IFRS & IAS Practical Compliance Standards'],
+    education_requirement: 'BBA / M.Com in Accounting or Finance with professional certification coursework',
+    application_deadline: '2026-12-16',
+    apply_method: 'external_link',
+    apply_url: 'https://waltonbd.com/career',
+    status: 'active',
+    source: 'private',
+    posted_at: '2026-10-21',
+    views_count: 4200,
+    applications_count: 890,
+    linkedin_url: 'https://www.linkedin.com/company/waltonbd',
+    is_government: false,
+    sector: 'private',
+    profession: 'accountant',
+  },
+  {
+    id: 'job-intern-001',
+    company_id: 'comp-brainstation-intern',
+    company_name: 'Brain Station 23',
+    company_logo: null,
+    title: 'Software Engineering Intern (React & Node.js)',
+    department: 'Web Engineering Team',
+    job_type: 'internship',
+    location_type: 'hybrid',
+    location: 'Mohakhali DOHS, Dhaka, Bangladesh',
+    country: 'Bangladesh',
+    salary_min: 18000,
+    salary_max: 25000,
+    salary_currency: 'BDT',
+    experience_level: 'entry',
+    description: 'Hands-on 6-month structured internship for fresh CSE graduates and final year students. Work directly alongside senior engineers on production React, Next.js, and Express apps.',
+    required_skills: ['JavaScript (ES6+)', 'React.js Fundamentals', 'HTML5 & Tailwind CSS', 'Git & GitHub Collaboration', 'RESTful API Integration'],
+    preferred_skills: ['TypeScript Basics', 'Personal Web Projects or University Capstone'],
+    education_requirement: 'Current student or fresh graduate in CSE / CS / SWE / IT',
+    application_deadline: '2026-12-10',
+    apply_method: 'external_link',
+    apply_url: 'https://brainstation-23.com/careers',
+    status: 'active',
+    source: 'private',
+    posted_at: '2026-10-25',
+    views_count: 6100,
+    applications_count: 1420,
+    linkedin_url: 'https://www.linkedin.com/company/brain-station-23',
+    is_government: false,
+    sector: 'private',
+    profession: 'developer',
+  },
+  {
+    id: 'job-intern-002',
+    company_id: 'comp-bat-intern',
+    company_name: 'British American Tobacco Bangladesh (BATB)',
+    company_logo: null,
+    title: 'Finance & Commercial Operations Intern',
+    department: 'Corporate Finance Wing',
+    job_type: 'internship',
+    location_type: 'onsite',
+    location: 'New DOHS, Mohakhali, Dhaka',
+    country: 'Bangladesh',
+    salary_min: 25000,
+    salary_max: 35000,
+    salary_currency: 'BDT',
+    experience_level: 'entry',
+    description: 'Prestigious paid corporate internship in financial modeling, cost variance analysis, budget tracking, and working capital optimization.',
+    required_skills: ['Microsoft Excel (VLOOKUP, Pivot Tables)', 'Financial Modeling Basics', 'Data Visualization & Presentation', 'Analytical Problem Solving'],
+    preferred_skills: ['Power BI or Tableau Basics', 'Business Case Competition Experience'],
+    education_requirement: '3rd or 4th year undergraduate student in Finance, Accounting, BBA, or Economics',
+    application_deadline: '2026-12-05',
+    apply_method: 'external_link',
+    apply_url: 'https://careers.bat.com',
+    status: 'active',
+    source: 'private',
+    posted_at: '2026-10-23',
+    views_count: 5300,
+    applications_count: 1100,
+    linkedin_url: 'https://www.linkedin.com/company/british-american-tobacco',
+    is_government: false,
+    sector: 'private',
+    profession: 'accountant',
+  },
+  {
+    id: 'job-intern-003',
+    company_id: 'comp-robi-intern',
+    company_name: 'Robi Axiata Limited',
+    company_logo: null,
+    title: 'Human Resources & Talent Intern',
+    department: 'People & Culture Team',
+    job_type: 'internship',
+    location_type: 'hybrid',
+    location: 'Robi Corporate Office, Gulshan-1, Dhaka',
+    country: 'Bangladesh',
+    salary_min: 20000,
+    salary_max: 28000,
+    salary_currency: 'BDT',
+    experience_level: 'entry',
+    description: 'Supporting employee engagement initiatives, campus recruitment fairs, HR analytics dashboards, and talent onboarding workflows.',
+    required_skills: ['Human Resource Principles', 'Canva / PowerPoint Presentation', 'Written Communication (English & Bangla)', 'Organized Event Coordination'],
+    preferred_skills: ['Campus Club Leadership Experience'],
+    education_requirement: 'Final year undergraduate or recent graduate in BBA / HRM / Management',
+    application_deadline: '2026-12-12',
+    apply_method: 'external_link',
+    apply_url: 'https://www.robi.com.bd/en/corporate/career',
+    status: 'active',
+    source: 'private',
+    posted_at: '2026-10-24',
+    views_count: 4100,
+    applications_count: 890,
+    linkedin_url: 'https://www.linkedin.com/company/robi-axiata-limited',
+    is_government: false,
+    sector: 'private',
+    profession: 'hr',
+  },
+
 ];
 
 export const mockCompanies = [
@@ -1530,7 +1984,7 @@ export const mockCompanies = [
 ];
 
 /**
- * Filter and get matching jobs for a user based on their skills and sector.
+ * Filter and get matching jobs for a user based on their skills, sector, profession, and division.
  */
 export function getMatchingJobs(userSkills = [], filters = {}) {
   const normUserSkills = (userSkills || []).map((s) => s.toLowerCase());
@@ -1538,22 +1992,101 @@ export function getMatchingJobs(userSkills = [], filters = {}) {
   return mockJobs
     .filter((job) => {
       if (job.status !== 'active') return false;
+
+      // Job Type (Full-time, Part-time, Internship, etc.)
       if (filters.type && filters.type !== 'all' && job.job_type !== filters.type) return false;
+
+      // Location Mode (Onsite, Remote, Hybrid)
       if (filters.location_type && filters.location_type !== 'all' && job.location_type !== filters.location_type) return false;
+
+      // Experience Level (Entry/Fresher, Junior, Mid, Senior)
       if (filters.experience_level && filters.experience_level !== 'all' && job.experience_level !== filters.experience_level) return false;
+
+      // Sector / Job Nature (Government, Private, Remote)
       if (filters.sector && filters.sector !== 'all') {
         if (filters.sector === 'government' && !job.is_government) return false;
         if (filters.sector === 'private' && (job.is_government || job.location_type === 'remote')) return false;
         if (filters.sector === 'remote' && job.location_type !== 'remote') return false;
       }
+
       if (filters.remote_only && job.location_type !== 'remote') return false;
       if (filters.exclude_bangladesh && job.country === 'Bangladesh') return false;
       if (filters.government_only && !job.is_government) return false;
-      if (filters.search) {
-        const q = filters.search.toLowerCase();
-        const searchable = `${job.title} ${job.company_name} ${job.description} ${(job.required_skills || []).join(' ')} ${job.department || ''} ${job.location || ''}`.toLowerCase();
-        if (!searchable.includes(q)) return false;
+
+      // Division Filter
+      if (filters.division && filters.division !== 'all') {
+        if (filters.division === 'remote') {
+          if (job.location_type !== 'remote') return false;
+        } else {
+          const divLower = filters.division.toLowerCase();
+          const jobLoc = (job.location || '').toLowerCase();
+          const matchDiv = jobLoc.includes(divLower) || jobLoc.includes('nationwide') || jobLoc.includes('all districts');
+          if (!matchDiv) return false;
+        }
       }
+
+      // Profession Dropdown Filter
+      if (filters.profession && filters.profession !== 'all') {
+        const prof = filters.profession.toLowerCase();
+        const searchable = `${job.title} ${job.department || ''} ${job.profession || ''} ${(job.required_skills || []).join(' ')}`.toLowerCase();
+        
+        if (prof === 'teacher') {
+          if (!searchable.includes('teacher') && !searchable.includes('educator') && !searchable.includes('school')) return false;
+        } else if (prof === 'lecturer') {
+          if (!searchable.includes('lecturer') && !searchable.includes('faculty') && !searchable.includes('college')) return false;
+        } else if (prof === 'professor') {
+          if (!searchable.includes('professor') && !searchable.includes('faculty')) return false;
+        } else if (prof === 'researcher') {
+          if (!searchable.includes('research') && !searchable.includes('scientist') && !searchable.includes('epidemiolog')) return false;
+        } else if (prof === 'developer') {
+          if (!searchable.includes('developer') && !searchable.includes('software') && !searchable.includes('frontend') && !searchable.includes('backend') && !searchable.includes('programmer')) return false;
+        } else if (prof === 'engineer') {
+          if (!searchable.includes('engineer')) return false;
+        } else if (prof === 'accountant') {
+          if (!searchable.includes('account') && !searchable.includes('tax') && !searchable.includes('audit') && !searchable.includes('vat') && !searchable.includes('finance')) return false;
+        } else if (prof === 'hr') {
+          if (!searchable.includes('human resource') && !searchable.includes('hr') && !searchable.includes('talent acquisition') && !searchable.includes('recruitment')) return false;
+        } else if (prof === 'banker') {
+          if (!searchable.includes('bank') && !searchable.includes('probationary officer') && !searchable.includes('credit analyst') && !searchable.includes('assistant director')) return false;
+        } else if (prof === 'govt_officer') {
+          if (!job.is_government && !searchable.includes('bcs') && !searchable.includes('cadre') && !searchable.includes('magistrate')) return false;
+        } else if (prof === 'marketing') {
+          if (!searchable.includes('market') && !searchable.includes('sales') && !searchable.includes('brand') && !searchable.includes('commercial')) return false;
+        } else if (prof === 'merchandiser') {
+          if (!searchable.includes('merchandis') && !searchable.includes('garment') && !searchable.includes('textile') && !searchable.includes('apparel')) return false;
+        } else if (prof === 'doctor') {
+          if (!searchable.includes('doctor') && !searchable.includes('nurse') && !searchable.includes('medical') && !searchable.includes('pharma')) return false;
+        } else if (prof === 'legal') {
+          if (!searchable.includes('legal') && !searchable.includes('law') && !searchable.includes('judge') && !searchable.includes('magistrate')) return false;
+        } else {
+          if (!searchable.includes(prof)) return false;
+        }
+      }
+
+      // Quick Fresher / Internship filters
+      if (filters.fresher_only && job.experience_level !== 'entry') return false;
+      if (filters.internship_only && job.job_type !== 'internship') return false;
+
+      // Keyword Search
+      if (filters.search) {
+        const q = filters.search.toLowerCase().trim();
+        const searchable = `${job.title} ${job.company_name} ${job.description} ${(job.required_skills || []).join(' ')} ${job.department || ''} ${job.location || ''}`.toLowerCase();
+        
+        // Smart query aliases (e.g. "lecturer" matches jobs with Lecturer, Professor, College, Faculty)
+        let matchesQuery = searchable.includes(q);
+        if (!matchesQuery && q === 'lecturer') {
+          matchesQuery = searchable.includes('professor') || searchable.includes('academic') || searchable.includes('faculty');
+        } else if (!matchesQuery && q === 'teacher') {
+          matchesQuery = searchable.includes('school') || searchable.includes('educat') || searchable.includes('lecturer');
+        } else if (!matchesQuery && q === 'professor') {
+          matchesQuery = searchable.includes('lecturer') || searchable.includes('academic');
+        } else if (!matchesQuery && q === 'hr') {
+          matchesQuery = searchable.includes('human resource') || searchable.includes('talent');
+        }
+        
+        if (!matchesQuery) return false;
+      }
+
       return true;
     })
     .map((job) => {
@@ -1566,13 +2099,13 @@ export function getMatchingJobs(userSkills = [], filters = {}) {
       );
 
       // Score calculation
-      let matchScore = 45;
+      let matchScore = 55;
       if (allSkills.length > 0 && userSkills && userSkills.length > 0) {
         const skillRatio = matchedSkills.length / Math.min(allSkills.length, 6);
-        matchScore = Math.min(96, Math.max(35, Math.round(skillRatio * 100)));
+        matchScore = Math.min(96, Math.max(40, Math.round(skillRatio * 100)));
       } else if (job.is_government) {
         // Government entry level matches are broader
-        matchScore = 70;
+        matchScore = 75;
       }
 
       return {

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, NavLink } from 'react-router-dom';
+import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useKeepAlive } from '../context/KeepAliveContext';
 import { useChat } from '../context/ChatContext';
@@ -11,7 +11,6 @@ const studentLinks = [
   { to: '/analyze', label: 'Upload CV' },
   { to: '/dashboard', label: 'Career Matches' },
   { to: '/jobs', label: 'Job Search' },
-  { to: '/jobs/remote', label: 'Remote' },
   { to: '/scholarships', label: 'Scholarships' },
 ];
 
@@ -27,11 +26,11 @@ const publicLinks = [
   { to: '/analyze', label: 'Upload CV' },
   { to: '/dashboard', label: 'Career Matches' },
   { to: '/jobs', label: 'Job Search' },
-  { to: '/jobs/remote', label: 'Remote' },
   { to: '/scholarships', label: 'Scholarships' },
 ];
 
 export default function Navbar() {
+  const navigate = useNavigate();
   const { user, isAuthenticated, isCompany, logout } = useAuth();
   const { status, latencyMs } = useKeepAlive();
   const { openChat } = useChat();
@@ -260,6 +259,7 @@ export default function Navbar() {
               buttonLabel="Browse 83 Professions"
               onSelectProfession={(cat) => {
                 setMobileOpen(false);
+                navigate(`/jobs?search=${encodeURIComponent(cat.name)}&sector=${cat.is_government ? 'government' : 'private'}`);
               }}
             />
           </div>

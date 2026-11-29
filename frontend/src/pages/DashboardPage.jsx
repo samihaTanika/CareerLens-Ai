@@ -735,45 +735,25 @@ export default function DashboardPage() {
           </div>
         )}
 
-        {/* Global Opportunities Gateways (Clean 2-Column Banner) */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <Link
-            to="/jobs/remote"
-            className="p-5 rounded-2xl bg-white border border-emerald-200/90 flex items-center justify-between no-underline group hover:shadow-sm transition-all"
-          >
-            <div className="flex items-center gap-3.5">
-              <span className="text-2xl">🌍</span>
-              <div>
-                <div className="text-sm font-bold text-slate-900 group-hover:text-emerald-800 transition-colors">
-                  International Remote Jobs
-                </div>
-                <div className="text-xs text-slate-500 mt-0.5">
-                  Positions in US/EU hiring candidates from Bangladesh
-                </div>
-              </div>
-            </div>
-            <span className="text-xs font-bold text-emerald-800 bg-emerald-50 px-3.5 py-1.5 rounded-xl border border-emerald-200">
-              Browse →
-            </span>
-          </Link>
-
+        {/* Higher Study Scholarships Gateway */}
+        <div className="w-full">
           <Link
             to="/scholarships"
-            className="p-5 rounded-2xl bg-white border border-indigo-200/90 flex items-center justify-between no-underline group hover:shadow-sm transition-all"
+            className="p-5 sm:p-6 rounded-2xl bg-white border border-indigo-200/90 flex flex-col sm:flex-row items-start sm:items-center justify-between no-underline group hover:shadow-md transition-all gap-4"
           >
-            <div className="flex items-center gap-3.5">
-              <span className="text-2xl">🎓</span>
+            <div className="flex items-center gap-4">
+              <span className="text-3xl p-3 rounded-2xl bg-indigo-50 border border-indigo-100 shrink-0">🎓</span>
               <div>
-                <div className="text-sm font-bold text-slate-900 group-hover:text-indigo-800 transition-colors">
-                  Study Abroad Scholarships
+                <div className="text-base font-extrabold text-slate-900 group-hover:text-indigo-600 transition-colors">
+                  Verified Study Abroad Scholarships for Bangladeshi Students
                 </div>
-                <div className="text-xs text-slate-500 mt-0.5">
-                  Fully-funded Masters & PhD grants matching your CV
+                <div className="text-xs sm:text-sm text-slate-500 mt-0.5">
+                  Explore 22+ fully-funded Masters &amp; PhD fellowships (Chevening, DAAD, Fulbright, Commonwealth, MEXT) matching your profile
                 </div>
               </div>
             </div>
-            <span className="text-xs font-bold text-[var(--color-accent-primary)] bg-indigo-50 px-3.5 py-1.5 rounded-xl border border-indigo-200">
-              Explore →
+            <span className="text-xs font-bold text-[var(--color-accent-primary)] bg-indigo-50 px-4 py-2 rounded-xl border border-indigo-200 shrink-0 self-end sm:self-auto">
+              Explore Scholarships →
             </span>
           </Link>
         </div>

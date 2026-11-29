@@ -4,7 +4,6 @@ import Button from '../components/Button';
 import Card from '../components/Card';
 import ProfessionDropdown from '../components/ProfessionDropdown';
 import CategoryBrowser from '../components/CategoryBrowser';
-import DivisionFilterBar from '../components/DivisionFilterBar';
 import HotJobsShowcase from '../components/HotJobsShowcase';
 
 const features = [
@@ -129,16 +128,6 @@ export default function LandingPage() {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
                 </svg>
               </button>
-            </div>
-
-            {/* Division Quick Filter Pills (BDJobs Style) */}
-            <div className="mt-3 pt-3 border-t border-slate-100">
-              <DivisionFilterBar
-                selectedDivision="all"
-                onSelectDivision={(div) => {
-                  navigate(`/jobs?division=${div}`);
-                }}
-              />
             </div>
           </div>
 

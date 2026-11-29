@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import Card from '../../components/Card';
 import CareerLensLogo from '../../components/CareerLensLogo';
@@ -7,6 +7,8 @@ import CareerLensLogo from '../../components/CareerLensLogo';
 export default function RegisterPage() {
   const { register, loginWithLinkedIn } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
+  const from = location.state?.from?.pathname || null;
 
   const [role, setRole] = useState('student');
   const [name, setName] = useState('');
@@ -19,7 +21,7 @@ export default function RegisterPage() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!email || !password) {
+    if (!email.trim() || !password) {
       setError('Please fill in all required fields');
       return;
     }
@@ -35,10 +37,11 @@ export default function RegisterPage() {
     setLoading(true);
     setError('');
     try {
-      const user = await register({ email, password, role, name, companyName });
-      navigate(user.role === 'company' ? '/company/dashboard' : '/dashboard');
+      const user = await register({ email: email.trim(), password, role, name, companyName });
+      const destination = from || (user.role === 'company' ? '/company/dashboard' : '/dashboard');
+      navigate(destination, { replace: true });
     } catch (err) {
-      setError(err.message);
+      setError(err.message || 'Registration failed');
     } finally {
       setLoading(false);
     }
@@ -47,7 +50,8 @@ export default function RegisterPage() {
   const handleLinkedIn = async () => {
     try {
       await loginWithLinkedIn();
-      navigate('/dashboard');
+      const destination = from || '/dashboard';
+      navigate(destination, { replace: true });
     } catch (err) {
       setError(err.message);
     }

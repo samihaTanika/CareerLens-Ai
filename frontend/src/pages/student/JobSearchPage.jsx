@@ -3,22 +3,63 @@ import { useSearchParams } from 'react-router-dom';
 import Card from '../../components/Card';
 import Button from '../../components/Button';
 import { useAuth } from '../../context/AuthContext';
-import { getMatchingJobs, mockJobs } from '../../data/mockJobs';
-import ProfessionDropdown from '../../components/ProfessionDropdown';
-import DivisionFilterBar from '../../components/DivisionFilterBar';
+import { getMatchingJobs } from '../../data/mockJobs';
 import HotJobsShowcase from '../../components/HotJobsShowcase';
 
-const JOB_TYPES = ['all', 'full-time', 'part-time', 'contract', 'internship'];
-const EXP_LEVELS = ['all', 'entry', 'mid', 'senior', 'lead'];
-const LOCATION_TYPES = ['all', 'onsite', 'remote', 'hybrid'];
-const ORG_TYPES = [
-  { id: 'all', label: 'All Organizations' },
-  { id: 'govt', label: '🏛️ Government & Autonomous' },
-  { id: 'corporate', label: '💼 Private Commercial Corp' },
-  { id: 'mnc', label: '🌍 Multinational (MNC)' },
-  { id: 'ngo', label: '🤝 NGO & Development' },
-  { id: 'fintech', label: '📱 FinTech & Startup' },
+const PROFESSIONS = [
+  { id: 'all', label: 'All Professions & Disciplines' },
+  { id: 'lecturer', label: '🏛️ Lecturer (College & University)' },
+  { id: 'professor', label: '🔬 Professor & Faculty' },
+  { id: 'teacher', label: '🎓 Teacher (School & Primary)' },
+  { id: 'researcher', label: '🧪 Researcher & Scientist' },
+  { id: 'developer', label: '💻 Software Engineer & Developer' },
+  { id: 'engineer', label: '⚙️ Engineer (Civil / Electrical / Mechanical)' },
+  { id: 'accountant', label: '💰 Accountant & Corporate Tax' },
+  { id: 'hr', label: '👥 HR & Talent Acquisition' },
+  { id: 'banker', label: '🏦 Banker (MTO / PO / Credit Analyst)' },
+  { id: 'govt_officer', label: '🏛️ BCS & Government Cadre' },
+  { id: 'marketing', label: '📈 Marketing & Commercial Sales' },
+  { id: 'merchandiser', label: '👔 Garments & Textile Merchandiser' },
+  { id: 'doctor', label: '💊 Doctor, Nurse & Pharmacist' },
+  { id: 'legal', label: '⚖️ Legal Advisor & Magistrate' },
 ];
+
+const SECTORS = [
+  { id: 'all', label: 'All Sectors & Job Nature' },
+  { id: 'government', label: '🏛️ Government Jobs (9th Grade)' },
+  { id: 'private', label: '💼 Private Enterprise' },
+  { id: 'remote', label: '🌍 Remote Worldwide' },
+];
+
+const DIVISIONS = [
+  { id: 'all', label: '📍 All Bangladesh (Nationwide)' },
+  { id: 'dhaka', label: '📍 Dhaka Division' },
+  { id: 'chattogram', label: '📍 Chattogram Division' },
+  { id: 'sylhet', label: '📍 Sylhet Division' },
+  { id: 'khulna', label: '📍 Khulna Division' },
+  { id: 'rajshahi', label: '📍 Rajshahi Division' },
+  { id: 'barishal', label: '📍 Barishal Division' },
+  { id: 'rangpur', label: '📍 Rangpur Division' },
+  { id: 'mymensingh', label: '📍 Mymensingh Division' },
+  { id: 'remote', label: '🌍 Remote / Overseas' },
+];
+
+const EXP_LEVELS = [
+  { id: 'all', label: 'All Experience Levels' },
+  { id: 'entry', label: '🎓 Fresher / Entry-Level (0-1 yr)' },
+  { id: 'junior', label: 'Junior (1-2 yrs)' },
+  { id: 'mid', label: 'Mid-Level (2-4 yrs)' },
+  { id: 'senior', label: 'Senior / Lead (5+ yrs)' },
+];
+
+const JOB_TYPES = [
+  { id: 'all', label: 'All Job Types' },
+  { id: 'full-time', label: 'Full-Time' },
+  { id: 'part-time', label: 'Part-Time' },
+  { id: 'contract', label: 'Contractual' },
+  { id: 'internship', label: '💼 Internship (Student-Friendly)' },
+];
+
 const SALARY_TIERS = [
   { id: 'all', label: 'All Salary Tiers' },
   { id: '30k', label: '৳30,000+ / month', min: 30000 },
@@ -27,66 +68,56 @@ const SALARY_TIERS = [
   { id: '150k', label: '৳150,000+ / month', min: 150000 },
 ];
 
+const ITEMS_PER_PAGE = 10;
+
 export default function JobSearchPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const { user } = useAuth();
   const rawSkills = user?.profile?.skills;
   const userSkills = useMemo(() => rawSkills || [], [rawSkills]);
 
-  // Read URL query params if navigated from ProfessionDropdown or CategoryBrowser
+  // Read initial query params
   const initialSearch = searchParams.get('search') || '';
   const initialSector = searchParams.get('sector') || 'all';
+  const initialProfession = searchParams.get('profession') || 'all';
+  const initialDivision = searchParams.get('division') || 'all';
 
   const [search, setSearch] = useState(initialSearch);
-  const [sectorFilter, setSectorFilter] = useState(initialSector); // 'all' | 'government' | 'private' | 'remote'
-  const [typeFilter, setTypeFilter] = useState('all');
+  const [sectorFilter, setSectorFilter] = useState(initialSector);
+  const [professionFilter, setProfessionFilter] = useState(initialProfession);
+  const [divisionFilter, setDivisionFilter] = useState(initialDivision);
   const [expFilter, setExpFilter] = useState('all');
-  const [locFilter, setLocFilter] = useState('all');
-  const [divisionFilter, setDivisionFilter] = useState('all');
-  const [orgTypeFilter, setOrgTypeFilter] = useState('all');
+  const [typeFilter, setTypeFilter] = useState('all');
   const [salaryTier, setSalaryTier] = useState('all');
-  const [quickBadge, setQuickBadge] = useState('all'); // 'fresher' | 'intern' | 'deadline' | 'govt' | 'all'
+  const [currentPage, setCurrentPage] = useState(1);
 
   // Sync state if URL changes
   useEffect(() => {
-    if (searchParams.get('search')) setSearch(searchParams.get('search'));
+    if (searchParams.get('search') !== null) setSearch(searchParams.get('search') || '');
     if (searchParams.get('sector')) setSectorFilter(searchParams.get('sector'));
+    if (searchParams.get('profession')) setProfessionFilter(searchParams.get('profession'));
+    if (searchParams.get('division')) setDivisionFilter(searchParams.get('division'));
   }, [searchParams]);
 
-  const counts = useMemo(() => {
-    return {
-      all: mockJobs.length,
-      government: mockJobs.filter((j) => j.is_government).length,
-      private: mockJobs.filter((j) => !j.is_government && j.location_type !== 'remote').length,
-      remote: mockJobs.filter((j) => j.location_type === 'remote').length,
-      internship: mockJobs.filter((j) => j.job_type === 'internship').length,
-      fresher: mockJobs.filter((j) => j.experience_level === 'entry').length,
-    };
-  }, []);
+  // Reset to page 1 whenever any filter or search changes
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [search, sectorFilter, professionFilter, divisionFilter, expFilter, typeFilter, salaryTier]);
 
-  const jobs = useMemo(() => {
-    const filters = { search };
-    if (sectorFilter !== 'all') filters.sector = sectorFilter;
-    if (typeFilter !== 'all') filters.type = typeFilter;
-    if (expFilter !== 'all') filters.experience_level = expFilter;
-    if (locFilter !== 'all') filters.location_type = locFilter;
+  // Filter jobs with cohesive AND logic
+  const allFilteredJobs = useMemo(() => {
+    const filters = {
+      search,
+      sector: sectorFilter,
+      profession: professionFilter,
+      division: divisionFilter,
+      experience_level: expFilter,
+      type: typeFilter,
+    };
 
     let result = getMatchingJobs(userSkills, filters);
 
-    // Division filter
-    if (divisionFilter !== 'all') {
-      if (divisionFilter === 'remote') {
-        result = result.filter((j) => j.location_type === 'remote');
-      } else {
-        const divName = divisionFilter.toLowerCase();
-        result = result.filter((j) => {
-          const loc = (j.location || '').toLowerCase();
-          return loc.includes(divName) || loc.includes('nationwide') || loc.includes('all districts');
-        });
-      }
-    }
-
-    // Salary tier filter
+    // Apply Salary Tier Filter
     if (salaryTier !== 'all') {
       const tier = SALARY_TIERS.find((t) => t.id === salaryTier);
       if (tier && tier.min) {
@@ -94,17 +125,15 @@ export default function JobSearchPage() {
       }
     }
 
-    // Quick badge filter
-    if (quickBadge === 'fresher') {
-      result = result.filter((j) => j.experience_level === 'entry');
-    } else if (quickBadge === 'intern') {
-      result = result.filter((j) => j.job_type === 'internship');
-    } else if (quickBadge === 'govt') {
-      result = result.filter((j) => j.is_government);
-    }
-
     return result;
-  }, [userSkills, search, sectorFilter, typeFilter, expFilter, locFilter, divisionFilter, salaryTier, quickBadge]);
+  }, [userSkills, search, sectorFilter, professionFilter, divisionFilter, expFilter, typeFilter, salaryTier]);
+
+  // Pagination calculation
+  const totalJobs = allFilteredJobs.length;
+  const totalPages = Math.max(1, Math.ceil(totalJobs / ITEMS_PER_PAGE));
+  const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
+  const endIndex = startIndex + ITEMS_PER_PAGE;
+  const paginatedJobs = allFilteredJobs.slice(startIndex, endIndex);
 
   const formatSalary = (job) => {
     const symbol = job.salary_currency === 'USD' ? '$' : '৳';
@@ -123,228 +152,280 @@ export default function JobSearchPage() {
     return styles[type] || styles.onsite;
   };
 
-  const clearFilters = () => {
+  const clearAllFilters = () => {
     setSearch('');
     setSectorFilter('all');
-    setTypeFilter('all');
-    setExpFilter('all');
-    setLocFilter('all');
+    setProfessionFilter('all');
     setDivisionFilter('all');
-    setOrgTypeFilter('all');
+    setExpFilter('all');
+    setTypeFilter('all');
     setSalaryTier('all');
-    setQuickBadge('all');
+    setCurrentPage(1);
     setSearchParams({});
   };
+
+  const handlePageChange = (newPage) => {
+    if (newPage >= 1 && newPage <= totalPages) {
+      setCurrentPage(newPage);
+      window.scrollTo({ top: 200, behavior: 'smooth' });
+    }
+  };
+
+  const hasActiveFilters = Boolean(
+    search ||
+    sectorFilter !== 'all' ||
+    professionFilter !== 'all' ||
+    divisionFilter !== 'all' ||
+    expFilter !== 'all' ||
+    typeFilter !== 'all' ||
+    salaryTier !== 'all'
+  );
 
   return (
     <div className="min-h-screen pt-28 pb-20 bg-[var(--color-bg-primary)]">
       <div className="page-container max-w-7xl mx-auto space-y-6">
         {/* Header */}
         <div className="animate-fade-in">
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
             <div>
               <div className="inline-flex items-center gap-2 px-3 py-0.5 rounded-full bg-indigo-50 border border-indigo-200 text-[var(--color-accent-primary)] text-xs font-bold mb-1.5">
-                <span>🇧🇩</span> BDJobs-Calibrated Career Vacancies • Government &amp; Private
+                <span>🇧🇩</span> Bangladesh &amp; Global Career Navigator
               </div>
-              <h1 className="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-                Bangladesh Job Market &amp; Vacancy Portal
+              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">
+                Verified Job Vacancies in Bangladesh
               </h1>
-              <p className="text-sm text-slate-500 mt-1">
-                {jobs.length} verified positions matching your criteria
+              <p className="text-xs sm:text-sm text-slate-500 mt-1">
+                Showing <span className="font-bold text-slate-800">{totalJobs > 0 ? startIndex + 1 : 0}–{Math.min(endIndex, totalJobs)}</span> of <span className="font-bold text-slate-800">{totalJobs}</span> matching positions
                 {userSkills.length > 0 ? ' • Ranked by your CV match score' : ''}
               </p>
             </div>
-            
+
             <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
-              {/* BDJobs Profession Dropdown inside Header */}
-              <ProfessionDropdown
-                variant="navbar"
-                buttonLabel="Browse 83 Professions"
-                onSelectProfession={(cat) => {
-                  setSearch(cat.name);
-                  setSectorFilter(cat.is_government ? 'government' : 'private');
-                }}
-              />
-              <Button variant="secondary" size="sm" to="/jobs/remote" className="text-xs sm:text-sm">
-                🌍 Remote Jobs
-              </Button>
               <Button variant="secondary" size="sm" to="/scholarships" className="text-xs sm:text-sm">
-                🎓 Scholarships
+                🎓 Study Abroad Scholarships (22)
+              </Button>
+              <Button variant="primary" size="sm" to="/analyze" className="text-xs sm:text-sm">
+                ⚡ Upload CV for Matching
               </Button>
             </div>
           </div>
         </div>
 
-        {/* BDJobs-Style Division Quick Filters */}
-        <div className="bg-white p-3 rounded-2xl border border-slate-200 shadow-2xs">
-          <DivisionFilterBar
-            selectedDivision={divisionFilter}
-            onSelectDivision={(div) => setDivisionFilter(div)}
-          />
-        </div>
+        {/* Clean Unified Dropdowns Filter Card */}
+        <Card className="p-4 sm:p-6 border border-slate-200/90 bg-white shadow-xs">
+          <div className="space-y-3.5">
+            {/* Primary Row: Keyword Search + Profession + Sector */}
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-3">
+              {/* Search input */}
+              <div className="md:col-span-5 relative">
+                <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm">🔍</span>
+                <input
+                  type="text"
+                  placeholder="Search by title, role, company or skill (e.g. Lecturer, React, BCS)..."
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                  className="w-full pl-9 pr-4 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-900 text-xs sm:text-sm placeholder:text-slate-400 focus:border-[var(--color-accent-primary)] focus:ring-1 focus:ring-[var(--color-accent-primary)] transition-colors"
+                />
+                {search && (
+                  <button
+                    type="button"
+                    onClick={() => setSearch('')}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs"
+                  >
+                    ✕
+                  </button>
+                )}
+              </div>
 
-        {/* Sector Quick Tabs (BDJobs Top Filter Style) */}
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-wrap items-center gap-2">
-            {[
-              { id: 'all', label: `All Positions (${counts.all})` },
-              { id: 'government', label: `🏛️ Government (9th Grade) (${counts.government})`, highlight: true },
-              { id: 'private', label: `💼 Private Enterprise (${counts.private})` },
-              { id: 'remote', label: `🌍 Remote Worldwide (${counts.remote})` },
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => setSectorFilter(tab.id)}
-                className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer border ${
-                  sectorFilter === tab.id
-                    ? 'bg-[#2a5992] text-white border-[#2a5992] shadow-xs'
-                    : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
-                }`}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
+              {/* Profession Dropdown */}
+              <div className="md:col-span-4">
+                <select
+                  value={professionFilter}
+                  onChange={(e) => setProfessionFilter(e.target.value)}
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-800 text-xs sm:text-sm font-medium focus:border-[var(--color-accent-primary)] transition-colors cursor-pointer"
+                  title="Filter by Profession"
+                >
+                  {PROFESSIONS.map((p) => (
+                    <option key={p.id} value={p.id}>
+                      {p.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
 
-          {/* Quick Filter Badges */}
-          <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none text-xs">
-            <button
-              type="button"
-              onClick={() => setQuickBadge(quickBadge === 'fresher' ? 'all' : 'fresher')}
-              className={`px-2.5 py-1 rounded-lg font-bold border transition-all cursor-pointer whitespace-nowrap ${
-                quickBadge === 'fresher'
-                  ? 'bg-emerald-600 text-white border-emerald-600'
-                  : 'bg-emerald-50 text-emerald-800 border-emerald-200 hover:bg-emerald-100'
-              }`}
-            >
-              🎓 Fresher ({counts.fresher})
-            </button>
-            <button
-              type="button"
-              onClick={() => setQuickBadge(quickBadge === 'intern' ? 'all' : 'intern')}
-              className={`px-2.5 py-1 rounded-lg font-bold border transition-all cursor-pointer whitespace-nowrap ${
-                quickBadge === 'intern'
-                  ? 'bg-blue-600 text-white border-blue-600'
-                  : 'bg-blue-50 text-blue-800 border-blue-200 hover:bg-blue-100'
-              }`}
-            >
-              💼 Internship ({counts.internship})
-            </button>
-          </div>
-        </div>
+              {/* Single Category / Sector Dropdown (Govt, Private, Remote) */}
+              <div className="md:col-span-3">
+                <select
+                  value={sectorFilter}
+                  onChange={(e) => setSectorFilter(e.target.value)}
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-800 text-xs sm:text-sm font-semibold focus:border-[var(--color-accent-primary)] transition-colors cursor-pointer"
+                  title="Filter by Category / Sector"
+                >
+                  {SECTORS.map((s) => (
+                    <option key={s.id} value={s.id}>
+                      {s.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
 
-        {/* Detailed Filters Card */}
-        <Card className="p-4 sm:p-5 border border-slate-200 bg-white shadow-xs">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-            {/* Search input */}
-            <div className="sm:col-span-2 lg:col-span-2 relative">
-              <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm">🔍</span>
-              <input
-                type="text"
-                placeholder="Search job title, company, or skill (e.g. BCS, React, Banking)..."
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                className="w-full pl-9 pr-4 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-900 text-sm placeholder:text-slate-400 focus:border-[var(--color-accent-primary)] focus:ring-1 focus:ring-[var(--color-accent-primary)] transition-colors"
-              />
-              {search && (
+            {/* Secondary Row: Division Dropdown + Experience + Job Type + Salary */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
+              {/* Division Dropdown (Replaced horizontal pill clutter) */}
+              <div>
+                <select
+                  value={divisionFilter}
+                  onChange={(e) => setDivisionFilter(e.target.value)}
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs sm:text-sm focus:border-[var(--color-accent-primary)] transition-colors cursor-pointer"
+                  title="Filter by Division / Location"
+                >
+                  {DIVISIONS.map((d) => (
+                    <option key={d.id} value={d.id}>
+                      {d.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              {/* Experience Level Dropdown (includes Fresher) */}
+              <div>
+                <select
+                  value={expFilter}
+                  onChange={(e) => setExpFilter(e.target.value)}
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs sm:text-sm focus:border-[var(--color-accent-primary)] transition-colors cursor-pointer"
+                  title="Filter by Experience Level"
+                >
+                  {EXP_LEVELS.map((e) => (
+                    <option key={e.id} value={e.id}>
+                      {e.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              {/* Job Type Dropdown (includes Internship) */}
+              <div>
+                <select
+                  value={typeFilter}
+                  onChange={(e) => setTypeFilter(e.target.value)}
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs sm:text-sm focus:border-[var(--color-accent-primary)] transition-colors cursor-pointer"
+                  title="Filter by Job Type"
+                >
+                  {JOB_TYPES.map((t) => (
+                    <option key={t.id} value={t.id}>
+                      {t.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              {/* Salary Range Dropdown */}
+              <div>
+                <select
+                  value={salaryTier}
+                  onChange={(e) => setSalaryTier(e.target.value)}
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs sm:text-sm focus:border-[var(--color-accent-primary)] transition-colors cursor-pointer"
+                  title="Filter by Minimum Monthly Salary"
+                >
+                  {SALARY_TIERS.map((s) => (
+                    <option key={s.id} value={s.id}>
+                      {s.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            {/* Active Filters Summary & Reset */}
+            {hasActiveFilters && (
+              <div className="pt-2.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="font-semibold text-slate-600">Active Filters:</span>
+                  {search && (
+                    <span className="px-2 py-0.5 rounded-md bg-slate-100 text-slate-800 font-bold border border-slate-200">
+                      &ldquo;{search}&rdquo;
+                    </span>
+                  )}
+                  {professionFilter !== 'all' && (
+                    <span className="px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-800 font-bold border border-indigo-200">
+                      Role: {PROFESSIONS.find((p) => p.id === professionFilter)?.label}
+                    </span>
+                  )}
+                  {sectorFilter !== 'all' && (
+                    <span className="px-2 py-0.5 rounded-md bg-blue-50 text-blue-800 font-bold border border-blue-200">
+                      Sector: {SECTORS.find((s) => s.id === sectorFilter)?.label}
+                    </span>
+                  )}
+                  {divisionFilter !== 'all' && (
+                    <span className="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-800 font-bold border border-emerald-200">
+                      {DIVISIONS.find((d) => d.id === divisionFilter)?.label}
+                    </span>
+                  )}
+                  {expFilter !== 'all' && (
+                    <span className="px-2 py-0.5 rounded-md bg-amber-50 text-amber-900 font-bold border border-amber-200">
+                      Exp: {EXP_LEVELS.find((e) => e.id === expFilter)?.label}
+                    </span>
+                  )}
+                  {typeFilter !== 'all' && (
+                    <span className="px-2 py-0.5 rounded-md bg-purple-50 text-purple-900 font-bold border border-purple-200">
+                      Type: {JOB_TYPES.find((t) => t.id === typeFilter)?.label}
+                    </span>
+                  )}
+                  {salaryTier !== 'all' && (
+                    <span className="px-2 py-0.5 rounded-md bg-teal-50 text-teal-900 font-bold border border-teal-200">
+                      Salary: {SALARY_TIERS.find((s) => s.id === salaryTier)?.label}
+                    </span>
+                  )}
+                </div>
+
                 <button
                   type="button"
-                  onClick={() => setSearch('')}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs"
+                  onClick={clearAllFilters}
+                  className="text-rose-600 hover:text-rose-800 font-bold cursor-pointer transition-colors"
                 >
-                  ✕
+                  Reset All Filters ✕
                 </button>
-              )}
-            </div>
-
-            {/* Salary Tier Selector */}
-            <select
-              value={salaryTier}
-              onChange={(e) => setSalaryTier(e.target.value)}
-              className="px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 text-sm focus:border-[var(--color-accent-primary)] transition-colors cursor-pointer"
-            >
-              {SALARY_TIERS.map((s) => (
-                <option key={s.id} value={s.id}>{s.label}</option>
-              ))}
-            </select>
-
-            {/* Experience Level */}
-            <select
-              value={expFilter}
-              onChange={(e) => setExpFilter(e.target.value)}
-              className="px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 text-sm focus:border-[var(--color-accent-primary)] transition-colors cursor-pointer"
-            >
-              {EXP_LEVELS.map((e) => (
-                <option key={e} value={e}>
-                  {e === 'all' ? 'All Experience Levels' : e.charAt(0).toUpperCase() + e.slice(1)}
-                </option>
-              ))}
-            </select>
-
-            {/* Work Mode */}
-            <select
-              value={locFilter}
-              onChange={(e) => setLocFilter(e.target.value)}
-              className="px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 text-sm focus:border-[var(--color-accent-primary)] transition-colors cursor-pointer"
-            >
-              {LOCATION_TYPES.map((l) => (
-                <option key={l} value={l}>
-                  {l === 'all' ? 'All Work Modes' : l.charAt(0).toUpperCase() + l.slice(1)}
-                </option>
-              ))}
-            </select>
+              </div>
+            )}
           </div>
-
-          {(search || sectorFilter !== 'all' || divisionFilter !== 'all' || salaryTier !== 'all' || quickBadge !== 'all') && (
-            <div className="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
-              <span className="flex items-center gap-1.5">
-                <span>Active Filters:</span>
-                {search && <span className="px-2 py-0.5 rounded bg-slate-100 font-bold">&ldquo;{search}&rdquo;</span>}
-                {divisionFilter !== 'all' && <span className="px-2 py-0.5 rounded bg-blue-50 text-blue-800 font-bold">📍 {divisionFilter}</span>}
-                {salaryTier !== 'all' && <span className="px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 font-bold">💰 {salaryTier}</span>}
-              </span>
-              <button
-                type="button"
-                onClick={clearFilters}
-                className="text-rose-600 hover:text-rose-800 font-bold cursor-pointer"
-              >
-                Clear All Filters ✕
-              </button>
-            </div>
-          )}
         </Card>
 
-        {/* Hot Jobs Showcase Section (BDJobs-Style) */}
-        <HotJobsShowcase />
-
-        {/* Job Listings Header */}
-        <div className="flex items-center justify-between pt-2">
-          <h3 className="text-lg font-extrabold text-slate-900">
-            Available Positions ({jobs.length})
-          </h3>
-          <span className="text-xs text-slate-500">
-            Directly linked to BDJobs, LinkedIn &amp; Teletalk
-          </span>
+        {/* Results Counter & Pagination Status */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-1 text-xs sm:text-sm text-slate-500">
+          <div>
+            Total Matching Jobs: <span className="font-extrabold text-slate-900">{totalJobs}</span>
+            {totalPages > 1 && (
+              <span className="ml-2 text-slate-400">
+                (Page {currentPage} of {totalPages})
+              </span>
+            )}
+          </div>
+          <div className="flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+            <span>Verified Bangladesh portals (BDJobs, Teletalk AllJobs, LinkedIn BD)</span>
+          </div>
         </div>
 
-        {/* Job Listings Cards */}
-        {jobs.length === 0 ? (
-          <Card className="p-14 text-center border border-slate-200 bg-white shadow-xs">
+        {/* Job Listings Grid */}
+        {totalJobs === 0 ? (
+          <Card className="p-12 text-center border border-slate-200 bg-white shadow-xs">
             <div className="text-4xl mb-3">🔍</div>
-            <h3 className="text-lg font-bold text-slate-900 mb-1">No jobs match your filters</h3>
-            <p className="text-sm text-slate-500 mb-4">Try clearing or adjusting your search criteria</p>
-            <Button variant="secondary" size="sm" onClick={clearFilters}>
+            <h3 className="text-lg font-bold text-slate-900 mb-1">No vacancies match your filter combination</h3>
+            <p className="text-xs sm:text-sm text-slate-500 mb-4 max-w-md mx-auto">
+              We couldn&apos;t find positions matching all your selected criteria. Try broadening your profession, division, or sector filter.
+            </p>
+            <Button variant="secondary" size="sm" onClick={clearAllFilters}>
               Reset All Filters
             </Button>
           </Card>
         ) : (
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-            {jobs.map((job) => (
+            {paginatedJobs.map((job) => (
               <Card
                 key={job.id}
                 hover
-                className={`p-6 border bg-white shadow-xs flex flex-col justify-between group ${
+                className={`p-6 border bg-white shadow-xs flex flex-col justify-between group transition-all ${
                   job.is_government ? 'border-emerald-200/90' : 'border-slate-200'
                 }`}
               >
@@ -377,18 +458,20 @@ export default function JobSearchPage() {
                   </div>
 
                   {/* Title & Company */}
-                  <h3 className="text-lg font-bold text-slate-900 group-hover:text-[var(--color-accent-primary)] transition-colors leading-snug">
+                  <h3 className="text-base sm:text-lg font-bold text-slate-900 group-hover:text-[var(--color-accent-primary)] transition-colors leading-snug">
                     {job.title}
                   </h3>
-                  <p className="text-sm font-semibold text-slate-700 mt-0.5">{job.company_name}</p>
+                  <p className="text-xs sm:text-sm font-semibold text-slate-700 mt-0.5">
+                    {job.company_name}
+                  </p>
 
-                  {/* Location & Salary */}
-                  <div className="flex flex-wrap items-center gap-4 text-xs text-slate-500 mt-2.5">
+                  {/* Location, Salary & Deadline */}
+                  <div className="flex flex-wrap items-center gap-3 sm:gap-4 text-xs text-slate-500 mt-2.5">
                     <span className="flex items-center gap-1 font-medium">
                       <span>📍</span> {job.location}
                     </span>
                     {(job.salary_min || job.salary_max) && (
-                      <span className="font-extrabold text-slate-800 flex items-center gap-1 text-xs">
+                      <span className="font-extrabold text-slate-800 flex items-center gap-1">
                         <span>💰</span> {formatSalary(job)}
                       </span>
                     )}
@@ -453,7 +536,7 @@ export default function JobSearchPage() {
                         rel="noreferrer"
                         className="text-xs font-semibold text-emerald-700 hover:underline inline-flex items-center gap-1"
                       >
-                        Teletalk AllJobs
+                        Teletalk
                       </a>
                     )}
                   </div>
@@ -462,9 +545,9 @@ export default function JobSearchPage() {
                     href={job.apply_url || `https://jobs.bdjobs.com/jobsearch.asp?txtSearch=${encodeURIComponent(job.title)}`}
                     target="_blank"
                     rel="noreferrer"
-                    className="px-4 py-2 rounded-xl text-xs font-bold text-white bg-[var(--color-accent-primary)] hover:opacity-90 transition-opacity no-underline shadow-2xs inline-flex items-center gap-1.5"
+                    className="px-3.5 py-1.5 rounded-xl text-xs font-bold text-white bg-[var(--color-accent-primary)] hover:opacity-90 transition-opacity no-underline shadow-2xs inline-flex items-center gap-1.5"
                   >
-                    <span>Apply via Official Portal</span>
+                    <span>Apply via Portal</span>
                     <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
                     </svg>
@@ -474,6 +557,71 @@ export default function JobSearchPage() {
             ))}
           </div>
         )}
+
+        {/* Pagination Controls (Issue #4) */}
+        {totalPages > 1 && (
+          <div className="py-6 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-slate-200">
+            <div className="text-xs text-slate-500 font-medium">
+              Showing page <span className="font-bold text-slate-800">{currentPage}</span> of <span className="font-bold text-slate-800">{totalPages}</span> ({totalJobs} total jobs)
+            </div>
+
+            <div className="flex items-center gap-1.5">
+              {/* Previous Button */}
+              <button
+                type="button"
+                onClick={() => handlePageChange(currentPage - 1)}
+                disabled={currentPage === 1}
+                className="px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition-all cursor-pointer flex items-center gap-1"
+              >
+                <span>&larr;</span> Previous
+              </button>
+
+              {/* Page Numbers */}
+              {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => {
+                // Show first, last, and pages around current page
+                if (
+                  page === 1 ||
+                  page === totalPages ||
+                  (page >= currentPage - 1 && page <= currentPage + 1)
+                ) {
+                  const isActive = page === currentPage;
+                  return (
+                    <button
+                      key={page}
+                      type="button"
+                      onClick={() => handlePageChange(page)}
+                      className={`w-9 h-9 rounded-xl text-xs font-bold transition-all cursor-pointer border ${
+                        isActive
+                          ? 'bg-[#2a5992] text-white border-[#2a5992] shadow-2xs'
+                          : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
+                      }`}
+                    >
+                      {page}
+                    </button>
+                  );
+                } else if (page === currentPage - 2 || page === currentPage + 2) {
+                  return <span key={page} className="px-1 text-slate-400 text-xs">...</span>;
+                }
+                return null;
+              })}
+
+              {/* Next Button */}
+              <button
+                type="button"
+                onClick={() => handlePageChange(currentPage + 1)}
+                disabled={currentPage === totalPages}
+                className="px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition-all cursor-pointer flex items-center gap-1"
+              >
+                Next <span>&rarr;</span>
+              </button>
+            </div>
+          </div>
+        )}
+
+        {/* Hot Jobs Showcase Section (Marquee Circulars in Bangladesh) */}
+        <div className="pt-6 border-t border-slate-200">
+          <HotJobsShowcase />
+        </div>
       </div>
     </div>
   );

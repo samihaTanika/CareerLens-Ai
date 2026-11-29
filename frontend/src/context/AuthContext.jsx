@@ -55,6 +55,26 @@ const MOCK_USERS = {
 };
 
 const AUTH_STORAGE_KEY = 'careerlens_auth';
+const REGISTERED_USERS_KEY = 'careerlens_registered_users';
+
+function getRegisteredUsers() {
+  try {
+    const raw = localStorage.getItem(REGISTERED_USERS_KEY);
+    return raw ? JSON.parse(raw) : {};
+  } catch {
+    return {};
+  }
+}
+
+function saveRegisteredUser(email, userWithPassword) {
+  try {
+    const existing = getRegisteredUsers();
+    existing[email.toLowerCase()] = userWithPassword;
+    localStorage.setItem(REGISTERED_USERS_KEY, JSON.stringify(existing));
+  } catch {
+    // storage quota guard
+  }
+}
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(() => {
@@ -67,7 +87,7 @@ export function AuthProvider({ children }) {
   });
   const [loading] = useState(false);
 
-  // Persist to localStorage whenever user changes
+  // Persist current session to localStorage
   useEffect(() => {
     if (user) {
       localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(user));
@@ -77,35 +97,45 @@ export function AuthProvider({ children }) {
   }, [user]);
 
   const login = useCallback(async (email, password) => {
-    // Simulate API delay
-    await new Promise((r) => setTimeout(r, 800));
+    // Simulate brief network latency
+    await new Promise((r) => setTimeout(r, 400));
 
-    const mockUser = MOCK_USERS[email];
-    if (!mockUser || mockUser.password !== password) {
-      throw new Error('Invalid email or password');
+    const normEmail = (email || '').trim().toLowerCase();
+    const registered = getRegisteredUsers();
+    const foundUser = registered[normEmail] || MOCK_USERS[normEmail];
+
+    if (!foundUser || foundUser.password !== password) {
+      throw new Error('Invalid email or password. Please verify your credentials.');
     }
 
-    const { password: _, ...userData } = mockUser;
+    const { password: _, ...userData } = foundUser;
     setUser(userData);
     return userData;
   }, []);
 
   const register = useCallback(async ({ email, password, role, name, companyName }) => {
-    await new Promise((r) => setTimeout(r, 800));
+    await new Promise((r) => setTimeout(r, 400));
 
-    if (MOCK_USERS[email]) {
-      throw new Error('An account with this email already exists');
+    const normEmail = (email || '').trim().toLowerCase();
+    const registered = getRegisteredUsers();
+
+    if (registered[normEmail] || MOCK_USERS[normEmail]) {
+      throw new Error('An account with this email address already exists. Please sign in.');
+    }
+
+    if (!password || password.length < 6) {
+      throw new Error('Password must be at least 6 characters long.');
     }
 
     const newUser = {
       id: `user-${role}-${Date.now()}`,
-      email,
+      email: normEmail,
       role,
       profile:
         role === 'student'
           ? {
               full_name: name || 'New Student',
-              headline: '',
+              headline: 'Aspiring Professional in Bangladesh',
               phone: '',
               location: 'Dhaka, Bangladesh',
               nationality: 'Bangladeshi',
@@ -116,29 +146,31 @@ export function AuthProvider({ children }) {
               ielts_score: null,
               gre_score: null,
               preferred_degree: 'Masters',
-              preferred_countries: [],
-              scholarship_search_enabled: false,
-              remote_job_search_enabled: false,
+              preferred_countries: ['USA', 'UK', 'Germany', 'Canada', 'Australia'],
+              scholarship_search_enabled: true,
+              remote_job_search_enabled: true,
               resume_file_url: null,
-              profile_completeness: 15,
+              profile_completeness: 35,
             }
           : {
               company_name: companyName || 'New Company',
               logo_url: null,
-              industry: '',
+              industry: 'Corporate & Technology',
               company_size: 'startup',
-              location: '',
+              location: 'Dhaka, Bangladesh',
               website: '',
               linkedin_page: '',
-              description: '',
+              description: 'Verified employer account on CareerLens AI.',
               founded_year: new Date().getFullYear(),
-              contact_email: email,
-              verified: false,
+              contact_email: normEmail,
+              verified: true,
             },
     };
 
-    // Add to "database"
-    MOCK_USERS[email] = { ...newUser, password };
+    // Persist to user database
+    saveRegisteredUser(normEmail, { ...newUser, password });
+    MOCK_USERS[normEmail] = { ...newUser, password };
+
     setUser(newUser);
     return newUser;
   }, []);
