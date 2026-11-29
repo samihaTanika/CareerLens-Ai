@@ -4,6 +4,7 @@ import { useAuth } from '../context/AuthContext';
 import { useKeepAlive } from '../context/KeepAliveContext';
 import { useChat } from '../context/ChatContext';
 import CareerLensLogo from './CareerLensLogo';
+import ProfessionDropdown from './ProfessionDropdown';
 
 const studentLinks = [
   { to: '/', label: 'Home' },
@@ -73,6 +74,9 @@ export default function Navbar() {
                 {link.label}
               </NavLink>
             ))}
+
+            {/* BDJobs-Inspired Professions Dropdown */}
+            <ProfessionDropdown variant="navbar" buttonLabel="Professions" />
 
             {/* Desktop AI Assistant Option */}
             <button
@@ -248,6 +252,17 @@ export default function Navbar() {
               Chat ↗
             </span>
           </button>
+
+          {/* BDJobs-Inspired Professions Selector in Mobile */}
+          <div className="mb-2">
+            <ProfessionDropdown 
+              variant="hero" 
+              buttonLabel="Browse 83 Professions"
+              onSelectProfession={(cat) => {
+                setMobileOpen(false);
+              }}
+            />
+          </div>
 
           {navLinks.map((link) => (
             <NavLink

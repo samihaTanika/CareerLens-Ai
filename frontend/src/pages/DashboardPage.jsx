@@ -5,6 +5,7 @@ import ScoreGauge from '../components/ScoreGauge';
 import SkillTag from '../components/SkillTag';
 import Button from '../components/Button';
 import EmptyState from '../components/EmptyState';
+import ProfessionDropdown from '../components/ProfessionDropdown';
 import { mockAnalysisResult } from '../data/mockAnalysis';
 
 export default function DashboardPage() {
@@ -82,6 +83,7 @@ export default function DashboardPage() {
               </svg>
               Print / Save PDF
             </Button>
+            <ProfessionDropdown variant="navbar" buttonLabel="Explore All 83 Roles" />
             <Button variant="primary" size="sm" to="/analyze" id="dashboard-new-analysis">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="mr-1.5">
                 <line x1="12" y1="5" x2="12" y2="19" />

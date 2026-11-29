@@ -1,5 +1,11 @@
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import Button from '../components/Button';
 import Card from '../components/Card';
+import ProfessionDropdown from '../components/ProfessionDropdown';
+import CategoryBrowser from '../components/CategoryBrowser';
+import DivisionFilterBar from '../components/DivisionFilterBar';
+import HotJobsShowcase from '../components/HotJobsShowcase';
 
 const features = [
   {
@@ -53,10 +59,13 @@ const steps = [
 ];
 
 export default function LandingPage() {
+  const [heroSearch, setHeroSearch] = useState('');
+  const navigate = useNavigate();
+
   return (
     <div className="min-h-screen bg-[var(--color-bg-primary)]">
       {/* Hero Section */}
-      <section className="pt-28 pb-16 sm:pt-36 sm:pb-24 relative overflow-hidden">
+      <section className="pt-28 pb-16 sm:pt-36 sm:pb-20 relative overflow-hidden">
         {/* Soft Ambient Gradient Background */}
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-6xl h-[460px] bg-gradient-to-b from-indigo-100/60 via-emerald-50/30 to-transparent rounded-full blur-3xl pointer-events-none -z-10" />
 
@@ -64,19 +73,74 @@ export default function LandingPage() {
           {/* Market Badge */}
           <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white border border-indigo-100 shadow-2xs text-xs font-semibold text-[var(--color-accent-primary)] mb-6 animate-fade-in">
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-            Complete Bangladesh Job Coverage • 80+ Sectors • Government & Private
+            Complete Bangladesh Job Coverage • 83 Sectors • Government &amp; Private
           </div>
 
           {/* Main Headline */}
           <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight mb-6 max-w-4xl mx-auto leading-[1.15] animate-fade-in">
             Smart Career Intelligence for <br />
-            <span className="gradient-text">Bangladeshi Students & Graduates</span>
+            <span className="gradient-text">Bangladeshi Students &amp; Graduates</span>
           </h1>
 
           {/* Subheading */}
-          <p className="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto mb-10 leading-relaxed animate-fade-in font-normal">
+          <p className="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto mb-8 leading-relaxed animate-fade-in font-normal">
             Upload your CV to discover your <strong>Top 20 matched careers</strong> across Bangladesh (Civil Service, Banking, Tech, RMG, FMCG, Pharma), identify your skill gaps, and explore fully-funded study abroad scholarships.
           </p>
+
+          {/* BDJobs-Style Hero Search & Profession Selector Bar */}
+          <div className="max-w-4xl mx-auto mb-10 p-3 sm:p-4 rounded-2xl bg-white border border-slate-200/90 shadow-xl text-left animate-fade-in">
+            <div className="flex flex-col sm:flex-row items-stretch gap-2.5">
+              {/* Keyword Input */}
+              <div className="relative flex-1">
+                <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm">🔍</span>
+                <input
+                  type="text"
+                  value={heroSearch}
+                  onChange={(e) => setHeroSearch(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' && heroSearch.trim()) {
+                      navigate(`/jobs?search=${encodeURIComponent(heroSearch.trim())}`);
+                    }
+                  }}
+                  placeholder="Search by role or skill (e.g. BCS Admin, Full-Stack, Banking MTO)..."
+                  className="w-full pl-9 pr-3 py-3 bg-slate-50 hover:bg-slate-50/80 focus:bg-white border border-slate-200 rounded-xl text-sm text-slate-800 placeholder-slate-400 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/10 transition-all font-medium"
+                />
+              </div>
+
+              {/* Profession Dropdown Button */}
+              <div className="sm:w-64 shrink-0">
+                <ProfessionDropdown
+                  variant="hero"
+                  buttonLabel="Browse Professions"
+                  onSelectProfession={(cat) => {
+                    navigate(`/jobs?search=${encodeURIComponent(cat.name)}&sector=${cat.is_government ? 'government' : 'private'}`);
+                  }}
+                />
+              </div>
+
+              {/* Search Button */}
+              <button
+                type="button"
+                onClick={() => navigate(`/jobs?search=${encodeURIComponent(heroSearch.trim())}`)}
+                className="px-6 py-3 bg-[#2a5992] hover:bg-[#1e3f68] text-white font-extrabold text-sm rounded-xl transition-all shadow-xs shrink-0 cursor-pointer flex items-center justify-center gap-2"
+              >
+                <span>Search Jobs</span>
+                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                </svg>
+              </button>
+            </div>
+
+            {/* Division Quick Filter Pills (BDJobs Style) */}
+            <div className="mt-3 pt-3 border-t border-slate-100">
+              <DivisionFilterBar
+                selectedDivision="all"
+                onSelectDivision={(div) => {
+                  navigate(`/jobs?division=${div}`);
+                }}
+              />
+            </div>
+          </div>
 
           {/* Action CTAs */}
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 animate-fade-in">
@@ -86,7 +150,7 @@ export default function LandingPage() {
                 <polyline points="17 8 12 3 7 8" />
                 <line x1="12" y1="3" x2="12" y2="15" />
               </svg>
-              Upload CV & Discover Matches
+              Upload CV &amp; Discover Matches
             </Button>
             <Button variant="secondary" size="lg" to="/dashboard" className="w-full sm:w-auto">
               <span>⚡ View Interactive Demo</span>
@@ -96,12 +160,12 @@ export default function LandingPage() {
           {/* Quick Metrics Bar */}
           <div className="mt-14 pt-8 border-t border-slate-200/80 grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 max-w-4xl mx-auto text-center">
             <div className="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-2xs hover:border-indigo-300 transition-colors">
-              <div className="text-2xl sm:text-3xl font-extrabold text-slate-900">80+</div>
+              <div className="text-2xl sm:text-3xl font-extrabold text-slate-900">83</div>
               <div className="text-xs text-slate-500 font-medium mt-1">BD Job Sectors</div>
-              <div className="text-[11px] text-indigo-600 font-semibold mt-0.5">Govt & Private</div>
+              <div className="text-[11px] text-indigo-600 font-semibold mt-0.5">Govt &amp; Private</div>
             </div>
             <div className="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-2xs hover:border-indigo-300 transition-colors">
-              <div className="text-2xl sm:text-3xl font-extrabold text-slate-900">2,500+</div>
+              <div className="text-2xl sm:text-3xl font-extrabold text-slate-900">2,526</div>
               <div className="text-xs text-slate-500 font-medium mt-1">NLP Skills Taxonomy</div>
               <div className="text-[11px] text-emerald-600 font-semibold mt-0.5">56 Industry Domains</div>
             </div>
@@ -111,11 +175,25 @@ export default function LandingPage() {
               <div className="text-[11px] text-slate-500 font-semibold mt-0.5">Ranked with Roadmaps</div>
             </div>
             <div className="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-2xs hover:border-indigo-300 transition-colors">
-              <div className="text-2xl sm:text-3xl font-extrabold text-indigo-700">22+</div>
+              <div className="text-2xl sm:text-3xl font-extrabold text-indigo-700">22</div>
               <div className="text-xs text-slate-500 font-medium mt-1">Global Scholarships</div>
               <div className="text-[11px] text-indigo-600 font-semibold mt-0.5">100% Fully Funded</div>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* BDJobs Category & Industry Browser Section */}
+      <section className="py-12 bg-white border-b border-slate-200/80">
+        <div className="page-container max-w-6xl mx-auto">
+          <CategoryBrowser />
+        </div>
+      </section>
+
+      {/* Hot Jobs & Marquee Employers Section */}
+      <section className="py-12 bg-slate-50/60 border-b border-slate-200/80">
+        <div className="page-container max-w-6xl mx-auto">
+          <HotJobsShowcase />
         </div>
       </section>
 
