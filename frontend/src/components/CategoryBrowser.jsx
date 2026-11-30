@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { popularBdjobsCategories, allJobCategories } from '../data/jobCategoriesData';
+import { popularBdjobsCategories } from '../data/jobCategoriesData';
 
 /**
  * CategoryBrowser — Adapted directly from BDJobs.com (/h/)

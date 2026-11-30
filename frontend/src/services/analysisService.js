@@ -1,11 +1,12 @@
 /**
  * Analysis Service — API Abstraction Layer for CareerLens AI
  *
- * Connects to the FastAPI cloud backend (https://careerlens-backend-gy5k.onrender.com/api/analyze)
- * with robust 45-second cloud timeout handling and fallback to client-side pipeline.
+ * Connects to the FastAPI cloud backend (https://careerlens-backend-gy5k.onrender.com)
+ * for real PDF NLP analysis and live job feed aggregation.
+ * Never returns fake/legacy CV mock data if backend is unavailable.
  */
 
-import { mockAnalysisResult, mockHistoryRecords, getMockAnalysisById } from '../data/mockAnalysis';
+import { getSavedAnalysisHistory, getSavedAnalysisById } from '../utils/cvStorage';
 
 const BACKEND_URL = import.meta.env.VITE_API_URL || 'https://careerlens-backend-gy5k.onrender.com';
 
@@ -27,6 +28,25 @@ export async function checkBackendHealth() {
 }
 
 /**
+ * Fetch supplemental live remote job postings from the backend feed.
+ * Gracefully returns [] if offline so local BD job search never fails.
+ */
+export async function fetchLiveExternalJobs(search = '', limit = 12) {
+  try {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 8000);
+    const url = `${BACKEND_URL}/api/jobs?search=${encodeURIComponent(search || '')}&limit=${limit}`;
+    const res = await fetch(url, { signal: controller.signal });
+    clearTimeout(timeoutId);
+    if (!res.ok) return [];
+    const data = await res.json();
+    return Array.isArray(data?.jobs) ? data.jobs : [];
+  } catch {
+    return [];
+  }
+}
+
+/**
  * Analyze a CV PDF using the CareerLens NLP + Gemini Pipeline.
  *
  * @param {File} resumeFile - The uploaded PDF file
@@ -42,23 +62,22 @@ export async function analyzeResume(resumeFile, onProgress = () => {}) {
   let isDone = false;
   (async () => {
     await delay(1200);
-    if (!isDone) onProgress('nlp_skills', 'PyMuPDF parsed text. Extracting skills with spaCy NLP taxonomy...');
+    if (!isDone) onProgress('nlp_skills', 'Extracting competencies across all 57 Bangladesh industry domains...');
     await delay(1400);
     if (!isDone) onProgress('education_exp', 'Verifying degree level, university pedigree, and experience...');
     await delay(1400);
-    if (!isDone) onProgress('matching', 'Scoring profile across 80+ BD job sectors (Govt & Private)...');
+    if (!isDone) onProgress('matching', 'Scoring profile across 83 BD job sectors (Govt & Private)...');
     await delay(1500);
-    if (!isDone) onProgress('ai_roadmap', 'Matching international scholarships & generating live BDJobs links...');
+    if (!isDone) onProgress('ai_roadmap', 'Matching international scholarships & generating live portal links...');
   })();
 
-  // Try live backend first with generous 45s timeout to handle cloud execution
+  const formData = new FormData();
+  formData.append('file', resumeFile);
+
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 65000); // 65s timeout for cloud cold start + Gemini
+
   try {
-    const formData = new FormData();
-    formData.append('file', resumeFile);
-
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 45000); // 45s timeout for cloud inference
-
     const response = await fetch(`${BACKEND_URL}/api/analyze`, {
       method: 'POST',
       body: formData,
@@ -68,55 +87,34 @@ export async function analyzeResume(resumeFile, onProgress = () => {}) {
     clearTimeout(timeoutId);
     isDone = true;
 
-    if (response.ok) {
-      const data = await response.json();
-      return {
-        ...data,
-        id: `analysis-${Date.now()}`,
-        timestamp: new Date().toISOString(),
-        resumeName: resumeFile.name,
-        resumeSize: resumeFile.size,
-      };
-    } else {
-      console.warn(`Backend returned HTTP ${response.status}: ${await response.text().catch(() => '')}`);
+    if (!response.ok) {
+      const errData = await response.json().catch(() => null);
+      const detail = errData?.detail || `Server responded with status ${response.status}`;
+      throw new Error(detail);
     }
+
+    const data = await response.json();
+    return {
+      ...data,
+      id: `analysis-${Date.now()}`,
+      timestamp: new Date().toISOString(),
+      resumeName: resumeFile.name,
+      resumeSize: resumeFile.size,
+    };
   } catch (err) {
+    clearTimeout(timeoutId);
     isDone = true;
-    console.info('FastAPI backend connection note: Falling back to local trained taxonomy pipeline.', err);
+    if (err.name === 'AbortError') {
+      throw new Error('The AI cloud engine took too long to wake up. Please click Analyze again — it is now warmed up!');
+    }
+    throw new Error(err.message || 'Unable to analyze CV via cloud server. Please check your connection and try again.');
   }
-
-  // Fallback progression steps if backend was unreachable
-  onProgress('extracting', 'Extracting text with PyMuPDF...');
-  await delay(600);
-
-  onProgress('nlp_skills', 'Running spaCy entity & skill extraction (2,500+ skills taxonomy)...');
-  await delay(700);
-
-  onProgress('education_exp', 'Verifying BD university credentials and calculating experience...');
-  await delay(600);
-
-  onProgress('matching', 'Scoring candidate against 80+ Bangladesh job categories (Govt & Private)...');
-  await delay(700);
-
-  onProgress('ai_roadmap', 'Generating Gemini career roadmap & BDJobs live application links...');
-  await delay(800);
-
-  // Return full analysis populated with user's uploaded file metadata
-  return {
-    ...mockAnalysisResult,
-    id: `analysis-${Date.now()}`,
-    timestamp: new Date().toISOString(),
-    resumeName: resumeFile.name,
-    resumeSize: resumeFile.size,
-  };
 }
 
 export async function getAnalysisHistory() {
-  await delay(500);
-  return [...mockHistoryRecords];
+  return getSavedAnalysisHistory();
 }
 
 export async function getAnalysisById(id) {
-  await delay(600);
-  return getMockAnalysisById(id);
+  return getSavedAnalysisById(id);
 }

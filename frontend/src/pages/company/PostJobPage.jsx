@@ -1,12 +1,15 @@
 import { useState } from 'react';
 import Card from '../../components/Card';
 import Button from '../../components/Button';
+import { useAuth } from '../../context/AuthContext';
+import { savePostedJob } from '../../data/mockJobs';
 
 const JOB_TYPES = ['full-time', 'part-time', 'contract', 'internship'];
 const LOCATION_TYPES = ['onsite', 'remote', 'hybrid'];
 const EXP_LEVELS = ['entry', 'mid', 'senior', 'lead'];
 
 export default function PostJobPage() {
+  const { user } = useAuth();
   const [submitted, setSubmitted] = useState(false);
 
   const [form, setForm] = useState({
@@ -39,7 +42,35 @@ export default function PostJobPage() {
       setError('Please fill in all required fields (Job Title, Location, and Description)');
       return;
     }
-    // Mock submission success
+    const splitSkills = (str) =>
+      (str || '')
+        .split(',')
+        .map((s) => s.trim())
+        .filter(Boolean);
+
+    savePostedJob({
+      company_id: user?.id || 'comp-001',
+      company_name: user?.profile?.company_name || 'Verified Employer',
+      title: form.title.trim(),
+      department: form.department.trim() || 'Corporate',
+      job_type: form.job_type,
+      location_type: form.location_type,
+      location: form.location.trim(),
+      salary_min: Number(form.salary_min) || 0,
+      salary_max: Number(form.salary_max) || 0,
+      salary_currency: form.salary_currency,
+      experience_level: form.experience_level,
+      description: form.description.trim(),
+      required_skills: splitSkills(form.required_skills),
+      preferred_skills: splitSkills(form.preferred_skills),
+      education_requirement: form.education_requirement,
+      application_deadline: form.application_deadline,
+      apply_url: form.apply_url.trim() || '',
+      linkedin_url: form.linkedin_url.trim() || '',
+      views_count: 1,
+      applications_count: 0,
+    });
+    setError('');
     setSubmitted(true);
   };
 

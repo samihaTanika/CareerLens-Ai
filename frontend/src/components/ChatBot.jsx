@@ -1,9 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { useChat } from '../context/ChatContext';
-import { mockAnalysisResult } from '../data/mockAnalysis';
-import { mockJobs } from '../data/mockJobs';
-import { mockScholarships } from '../data/mockScholarships';
+import { getLatestCVAnalysis } from '../utils/cvStorage';
 
 export default function ChatBot() {
   const { user } = useAuth();
@@ -12,22 +10,14 @@ export default function ChatBot() {
   const [loading, setLoading] = useState(false);
   const messagesEndRef = useRef(null);
 
-  // Load current analysis context
-  const getContext = () => {
-    try {
-      const stored = localStorage.getItem('careerlens_latest_analysis');
-      if (stored) return JSON.parse(stored);
-    } catch {
-      // fallback
-    }
-    return mockAnalysisResult;
-  };
+  // Load current real CV analysis context (null if no CV uploaded)
+  const getContext = () => getLatestCVAnalysis();
 
   const initialGreeting = {
     role: 'assistant',
     text: `Hello! 👋 I'm **CareerLens AI Assistant**, your personal career strategist for Bangladesh.
 
-I have full context of your profile, top matched career sectors, available **Government & Private jobs**, and **Higher Study Scholarships abroad**.
+I can help you explore **Government & Private jobs**, **Higher Study Scholarships abroad**, and personalized advice once you upload your CV.
 
 How can I help you today? You can choose a quick question below or ask anything!`,
     timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
@@ -73,11 +63,13 @@ How can I help you today? You can choose a quick question below or ask anything!
         body: JSON.stringify({
           message: query,
           history: messages.slice(-4),
-          context: {
-            cv_summary: context.cv_summary,
-            overall_cv_score: context.overall_cv_score,
-            top_categories: context.top_categories?.slice(0, 5),
-          },
+          context: context
+            ? {
+                cv_summary: context.cv_summary,
+                overall_cv_score: context.overall_cv_score,
+                top_categories: context.top_categories?.slice(0, 5),
+              }
+            : null,
         }),
       });
 
@@ -115,148 +107,139 @@ How can I help you today? You can choose a quick question below or ask anything!
 
   const generateLocalAnswer = (query, context, currentUser) => {
     const q = query.toLowerCase();
-    const candidateName = context?.cv_summary?.name || currentUser?.profile?.full_name || 'Candidate';
-    const topRole = context?.top_categories?.[0]?.category_name || 'Banking & Financial Services';
-    const topScore = context?.overall_cv_score || 88;
+    const hasCV = Boolean(context && context.cv_summary);
+    const candidateName = context?.cv_summary?.name || currentUser?.profile?.full_name || 'Job Seeker';
+    const topRole = context?.top_categories?.[0]?.category_name || 'your target career sector';
+    const topScore = context?.overall_cv_score || null;
     const extractedSkills = context?.cv_summary?.extracted_skills || [];
     const missingSkills = context?.top_categories?.[0]?.missing_skills || [];
-    const degree = context?.cv_summary?.education || "Bachelor's / Master's";
+    const degree = context?.cv_summary?.education || 'a recognized Bachelor / Master degree';
 
     // 1. Government Jobs
     if (q.includes('govt') || q.includes('government') || q.includes('bcs') || q.includes('bank') || q.includes('সরকারি') || q.includes('চাকরি')) {
-      const govtJobs = mockJobs.filter((j) => j.is_government);
-      return `🏛️ **Available Government Job Opportunities for You (${candidateName}):**
+      return `🏛️ **Government Job Opportunities in Bangladesh:**
 
-Based on your academic degree (${degree}), you are eligible for prime 9th & 10th grade statutory positions in Bangladesh:
+With ${degree}, graduates are eligible for 9th & 10th grade statutory positions across Bangladesh:
 
-1. **47th BCS Examination (General Cadre: Administration & Police):**
-   - **Grade:** 9th Grade National Pay Scale (৳38,000 - ৳95,000/mo + housing & transport)
-   - **Positions:** Assistant Commissioner & Executive Magistrate, ASP.
-   - **Apply Portal:** [BPSC Teletalk](http://bpsc.teletalk.com.bd)
+1. **47th BCS Examination (General & Education Cadres):**
+   - **Grade:** 9th Grade National Pay Scale (৳38,000 - ৳95,000/mo + housing & allowances)
+   - **Positions:** Admin, Police, Foreign Affairs, Government College Lecturer.
+   - **Apply Portal:** [BPSC Teletalk](https://alljobs.teletalk.com.bd)
 
-2. **Bangladesh Bank Assistant Director (General & Financial Inspection):**
+2. **Bangladesh Bank Assistant Director (General & Research):**
    - **Grade:** 9th Grade + Central Bank Special Allowance (৳42,000 - ৳110,000/mo)
-   - **Key Focus:** Monetary policy, private bank inspection, foreign exchange.
    - **Apply Portal:** [BB eRecruitment](https://erecruitment.bb.org.bd)
 
-3. **Combined 10 State-Owned Commercial Banks (Senior Officer):**
-   - **Banks:** Sonali, Janata, Agrani, Rupali, BKB.
-   - **Openings:** Thousands of annual vacancies for general branch leadership.
+3. **Combined State-Owned Banks & Statutory Bodies:**
+   - Sonali, Janata, Agrani, Rupali Banks, DoICT, PWD, PGCB, and Bangladesh Railways.
 
-4. **DoICT & BCC (ICT Division):**
-   - Assistant Programmer and Assistant Network Engineer roles.
-
-👉 *You can filter directly by **"Government Jobs"** on our Job Search page!*`;
+👉 *Visit the **Job Search** page and choose **"Government Jobs (9th Grade)"** in the sector dropdown!*`;
     }
 
     // 2. Scholarships
     if (q.includes('scholarship') || q.includes('study abroad') || q.includes('higher study') || q.includes('masters') || q.includes('phd') || q.includes('ielts') || q.includes('gre')) {
-      return `🎓 **Study Abroad Scholarships Matched to Your CV Profile:**
-
-Your academic credentials and experience qualify you for these fully-funded programs:
+      return `🎓 **Top Study Abroad Scholarships for Bangladeshi Students:**
 
 1. **Chevening Scholarship (United Kingdom):**
    - **Funding:** 100% Tuition Fees + £1,400 Monthly Living Stipend + Flight Tickets
-   - **Eligibility:** 2+ years work experience (You have ${context?.cv_summary?.experience_years || '7'} years!).
-   - **Deadline:** November 5, 2026
+   - **Eligibility:** Bachelor's degree + 2+ years work experience.${hasCV && context?.cv_summary?.experience_years !== undefined ? ` *(Your CV shows ${context.cv_summary.experience_years} yrs)*` : ''}
 
 2. **Fulbright Foreign Student Program (USA):**
    - **Funding:** Full Tuition + $2,200 Monthly Stipend + Health Insurance
-   - **Best for:** Master's and PhD in STEM, Business, and Social Sciences.
 
 3. **DAAD EPOS (Germany):**
    - **Funding:** Tuition-Free at top German public universities + €934/month.
 
-4. **Australia Awards (Australia):**
-   - **Funding:** Full Tuition + AUD $35,000/year living allowance.
+4. **Australia Awards (Australia) & MEXT (Japan):**
+   - **Funding:** Complete tuition coverage, airfare, and monthly living allowance.
 
-5. **MEXT (Japan) & KGSP (South Korea):**
-   - **Funding:** Generous monthly stipends, zero tuition, no mandatory IELTS if English-medium graduate.
-
-👉 *Check out our **Scholarships** tab to view all 22 verified programs!*`;
+👉 *Check out our **Scholarships** tab to filter all 22+ programs by country and degree level!*`;
     }
 
     // 3. ATS Score & Resume Improvement
     if (q.includes('ats') || q.includes('score') || q.includes('improve') || q.includes('resume') || q.includes('cv')) {
-      return `📄 **Action Plan to Boost Your Resume & ATS Score (Current: ${topScore}%):**
+      return `📄 **Action Plan to Boost Your Resume & ATS Readiness${topScore ? ` (Current: ${topScore}%)` : ''}:**
 
-1. **Add Metrics & Impact Numbers:**
-   - Instead of *"Managed investment portfolios"*, write: *"Managed $190M+ AUM portfolio, achieving a 50% year-over-year asset growth."*
-2. **Close Missing Skill Gaps:**
-   - For your #1 match (**${topRole}**), employers are looking for: ${missingSkills.slice(0, 2).map((s) => `**${typeof s === 'string' ? s : s.skill}**`).join(', ')}.
-3. **Format for ATS Robots:**
-   - Use clean standard headings (*Summary, Professional Experience, Education, Skills, Projects*).
-   - Avoid two-column tables or text boxes which get dropped by legacy parsers.
-4. **Certifications:**
-   - Add local credentials like **JAIBB/AIBB** (Banking), **PMP/Scrum** (Management), or **AWS/Azure** (Tech).`;
+1. **Add Quantifiable Impact:**
+   - Replace generic duties with concrete metrics (e.g., *"Reduced API latency by 35%"*, *"Supervised 120+ undergraduate students"*, or *"Improved production line efficiency by 18%"*).
+${hasCV && missingSkills.length > 0 ? `2. **Close Missing Skill Gaps for ${topRole}:**\n   - Employers commonly seek: ${missingSkills.slice(0, 3).map((s) => `**${typeof s === 'string' ? s : s.skill}**`).join(', ')}.\n` : '2. **Tailor Keywords:** Mirror exact skills from the target job circular in your Skills section.\n'}3. **ATS-Friendly Formatting:**
+   - Use standard headings (*Summary, Experience, Education, Skills, Projects*) in a clean single-column PDF layout.
+4. **Local & Global Certifications:**
+   - Add relevant credentials (e.g., JAIBB for banking, AWS/Azure for tech, IEB for engineering, B.Ed for teaching).`;
     }
 
     // 4. Missing Skills & Roadmap
     if (q.includes('skill') || q.includes('missing') || q.includes('learn') || q.includes('gap') || q.includes('roadmap')) {
-      const missingList = missingSkills.map((s) => `• ${typeof s === 'string' ? s : s.skill}`).join('\n') || '• Advanced Regulatory Reporting\n• Core Enterprise ERP Workflows';
+      if (!hasCV) {
+        return `📄 **No CV Uploaded Yet!**
+
+Upload your CV on the **Upload CV** page so I can analyze your exact competencies against all 83 Bangladesh career sectors and show your missing skills and personalized roadmap.`;
+      }
+      const missingList = missingSkills.map((s) => `• ${typeof s === 'string' ? s : s.skill}`).join('\n') || '• Advanced Domain Workflows';
       return `⚡ **Skills Breakdown for Your Top Match (${topRole}):**
 
-**Skills You Possess:**
-${extractedSkills.slice(0, 6).map((s) => `✓ ${s}`).join(', ')}
+**Skills Identified from Your CV:**
+${extractedSkills.length > 0 ? extractedSkills.slice(0, 8).map((s) => `✓ ${s}`).join(', ') : 'No domain skills extracted yet'}
 
 **High-Priority Skills to Acquire:**
 ${missingList}
 
-**Recommended 3-Step Learning Roadmap:**
-1. Complete a certified online course on the missing critical tools.
-2. Build a documented portfolio project or case study demonstrating practical application.
-3. Add the verified certification badge to your LinkedIn and CV.`;
+**Recommended Steps:**
+1. Build practical proficiency in the missing critical skills above.
+2. Add measurable project outcomes to your CV.
+3. Apply directly via Job Search & official BDJobs/Teletalk links.`;
     }
 
     // 5. Salary Benchmarks
     if (q.includes('salary') || q.includes('pay') || q.includes('bdt') || q.includes('money') || q.includes('বেতন') || q.includes('টাকা')) {
-      return `💰 **Salary Benchmarks for Your Target Roles in Bangladesh:**
+      return `💰 **Salary Benchmarks in the Bangladesh Job Market:**
 
-- **${topRole}:**
-  - **Expected Range:** ৳45,000 – ৳150,000 / month (Mid to Senior level in Dhaka)
-  - **Tier-1 Banks (BRAC, EBL, City Bank):** Senior RM roles reach ৳120,000 – ৳160,000/mo + annual bonuses.
-- **Government Civil Service (9th Grade):**
-  - Basic ৳22,000 + 40-50% House Rent + Medical Allowance = Total ৳38,000 – ৳55,000 / month + government quarters.
-- **Top Tech & FinTech (bKash, Pathao, Samsung R&D):**
-  - Senior Engineers & Product Managers: ৳130,000 – ৳250,000 / month.
-- **Global Remote Roles:**
-  - $60,000 – $140,000 / year (Paid in USD).`;
+- **Software Engineering & IT:** ৳30,000 – ৳65,000/mo (Entry) | ৳80,000 – ৳250,000+/mo (Mid to Senior)
+- **Government Civil Service (9th Grade):** Basic ৳22,000 + allowances = ৳38,000 – ৳55,000/mo + pension benefits
+- **University Lecturer / Academia:** ৳50,000 – ৳110,000/mo across leading universities
+- **Commercial Banking (MTO / PO):** ৳45,000 – ৳85,000/mo (Probation) → ৳90,000 – ৳140,000/mo
+- **Garments / RMG Merchandising & IE:** ৳35,000 – ৳130,000/mo
+- **Global Remote Roles:** $40,000 – $120,000/year (Paid in USD)`;
     }
 
     // 6. Interview Questions
     if (q.includes('interview') || q.includes('question') || q.includes('viva') || q.includes('prep')) {
-      return `❓ **Top 5 Mock Interview Questions for ${topRole}:**
+      return `❓ **Top 5 Common Interview Questions${hasCV ? ` for ${topRole}` : ' in Bangladesh'}:**
 
-1. *"Can you walk us through a time you handled a high-stakes portfolio or project decision under uncertain market conditions?"*
-2. *"How do you tailor financial or technical proposals when communicating with non-technical stakeholders?"*
-3. *"What strategies do you use to stay compliant with Bangladesh Bank and regulatory framework updates?"*
-4. *"Describe a scenario where a client or executive pushed back against your recommendation. How did you negotiate?"*
-5. *"Why are you looking to advance your career with our organization specifically in the current Bangladesh economic landscape?"*
+1. *"Walk us through your academic thesis, final project, or most significant work achievement."*
+2. *"How do you keep your technical and industry knowledge up to date?"*
+3. *"Describe a challenge where you solved a complex problem under a tight deadline."*
+4. *"What value can you contribute to our team within your first 90 days?"*
+5. *"Why do you want to build your career with our organization?"*
 
-💡 *Framework Tip:* Answer using **STAR** (Situation → Task → Action → Result with numbers).`;
+💡 *Tip:* Structure answers using the **STAR** method (Situation → Task → Action → Result).`;
     }
 
     // Default Fallback
+    if (!hasCV) {
+      return `Hello **${candidateName}**! I understand you're asking about **"${query}"**.
+
+No CV is uploaded yet, so I'm answering in general Bangladesh career mode. You can:
+- 📄 **Upload Your CV** for personalized career matching and skill gap roadmaps.
+- 💼 **Search Jobs** across 100+ curated & live openings (BDJobs, Teletalk, LinkedIn, Remote).
+- 🎓 **Explore 22+ Scholarships** for Master's & PhD study abroad.
+
+Try asking: *"What government jobs are available?"*, *"What is the salary range in Dhaka?"*, or *"Best scholarships abroad?"*`;
+    }
+
     return `I understand you're asking about **"${query}"**!
 
-Here is what CareerLens AI recommends for **${candidateName}**:
-- Your profile is currently matched **${topScore}%** with **${topRole}**.
-- You have **${extractedSkills.length} verified competencies** on record.
-- You qualify for **Government 9th Grade examinations** and **22+ verified study abroad scholarships**.
+Here is your current CareerLens summary for **${candidateName}**:
+- Top matched sector: **${topRole}** (${topScore}% fit)
+- Verified skills extracted: **${extractedSkills.length}**
 
-Feel free to ask me specifically about:
-- *"What government jobs can I apply for right now?"*
-- *"How do I prepare for a bank or tech interview?"*
-- *"What are the best scholarships in UK, Germany, or USA?"*
-- *"How do I fix missing skills on my CV?"*`;
+Feel free to ask about government jobs, missing skills, interview prep, or study abroad scholarships!`;
   };
 
   const renderFormattedText = (text) => {
     // Simple markdown-style bold and bullet formatter
     const lines = text.split('\n');
     return lines.map((line, idx) => {
-      // Bold replacer
-      let formatted = line;
       const parts = line.split(/(\*\*.*?\*\*)/g);
       const elements = parts.map((part, pIdx) => {
         if (part.startsWith('**') && part.endsWith('**')) {
@@ -369,10 +352,22 @@ Feel free to ask me specifically about:
             </div>
 
           {/* Quick Context Pill */}
-          <div className="bg-indigo-50/70 border-b border-indigo-100/80 px-4 py-2 flex items-center justify-between text-[11px] text-slate-600 font-medium shrink-0">
-            <span>CV Context: <strong className="text-slate-800">{getContext()?.cv_summary?.name || 'Verified Profile'}</strong></span>
-            <span className="text-[var(--color-accent-primary)] font-bold">{getContext()?.overall_cv_score || 88}% Match</span>
-          </div>
+          {(() => {
+            const activeCtx = getContext();
+            return (
+              <div className="bg-indigo-50/70 border-b border-indigo-100/80 px-4 py-2 flex items-center justify-between text-[11px] text-slate-600 font-medium shrink-0">
+                <span>
+                  CV Context:{' '}
+                  <strong className="text-slate-800">
+                    {activeCtx?.cv_summary?.name || 'No CV Uploaded'}
+                  </strong>
+                </span>
+                <span className="text-[var(--color-accent-primary)] font-bold">
+                  {activeCtx ? `${activeCtx.overall_cv_score || 0}% Match` : 'General Mode'}
+                </span>
+              </div>
+            );
+          })()}
 
           {/* Messages Area */}
           <div className="flex-1 overflow-y-auto p-4 space-y-3.5 bg-slate-50/50">

@@ -2,8 +2,9 @@ import { useState, useMemo, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import Card from '../../components/Card';
 import Button from '../../components/Button';
-import { useAuth } from '../../context/AuthContext';
 import { getMatchingJobs } from '../../data/mockJobs';
+import { getLatestCVAnalysis } from '../../utils/cvStorage';
+import { fetchLiveExternalJobs } from '../../services/analysisService';
 import HotJobsShowcase from '../../components/HotJobsShowcase';
 
 const PROFESSIONS = [
@@ -22,6 +23,10 @@ const PROFESSIONS = [
   { id: 'merchandiser', label: '👔 Garments & Textile Merchandiser' },
   { id: 'doctor', label: '💊 Doctor, Nurse & Pharmacist' },
   { id: 'legal', label: '⚖️ Legal Advisor & Magistrate' },
+  { id: 'hospitality', label: '🏨 Hospitality, Hotel & Tourism' },
+  { id: 'agro', label: '🌾 Agro, Food & Fisheries' },
+  { id: 'design', label: '🎨 Design, UI/UX & Multimedia' },
+  { id: 'customer_support', label: '🎧 Customer Support & BPO' },
 ];
 
 const SECTORS = [
@@ -72,9 +77,9 @@ const ITEMS_PER_PAGE = 10;
 
 export default function JobSearchPage() {
   const [searchParams, setSearchParams] = useSearchParams();
-  const { user } = useAuth();
-  const rawSkills = user?.profile?.skills;
-  const userSkills = useMemo(() => rawSkills || [], [rawSkills]);
+  // Only match against an actually uploaded CV (zero CV suggestions when no CV was uploaded)
+  const latestCV = useMemo(() => getLatestCVAnalysis(), []);
+  const userSkills = useMemo(() => latestCV?.cv_summary?.extracted_skills || [], [latestCV]);
 
   // Read initial query params
   const initialSearch = searchParams.get('search') || '';
@@ -90,14 +95,31 @@ export default function JobSearchPage() {
   const [typeFilter, setTypeFilter] = useState('all');
   const [salaryTier, setSalaryTier] = useState('all');
   const [currentPage, setCurrentPage] = useState(1);
+  const [liveExternalJobs, setLiveExternalJobs] = useState([]);
 
-  // Sync state if URL changes
+  // Sync state whenever URL search params change (including resetting to /jobs)
   useEffect(() => {
-    if (searchParams.get('search') !== null) setSearch(searchParams.get('search') || '');
-    if (searchParams.get('sector')) setSectorFilter(searchParams.get('sector'));
-    if (searchParams.get('profession')) setProfessionFilter(searchParams.get('profession'));
-    if (searchParams.get('division')) setDivisionFilter(searchParams.get('division'));
+    setSearch(searchParams.get('search') || '');
+    setSectorFilter(searchParams.get('sector') || 'all');
+    setProfessionFilter(searchParams.get('profession') || 'all');
+    setDivisionFilter(searchParams.get('division') || 'all');
   }, [searchParams]);
+
+  // Fetch supplemental live remote job postings asynchronously when backend is online
+  useEffect(() => {
+    let active = true;
+    const timer = setTimeout(() => {
+      fetchLiveExternalJobs(search, 12).then((jobs) => {
+        if (active && jobs.length > 0) {
+          setLiveExternalJobs(jobs);
+        }
+      });
+    }, 300);
+    return () => {
+      active = false;
+      clearTimeout(timer);
+    };
+  }, [search]);
 
   // Reset to page 1 whenever any filter or search changes
   useEffect(() => {
@@ -115,7 +137,7 @@ export default function JobSearchPage() {
       type: typeFilter,
     };
 
-    let result = getMatchingJobs(userSkills, filters);
+    let result = getMatchingJobs(userSkills, filters, liveExternalJobs);
 
     // Apply Salary Tier Filter
     if (salaryTier !== 'all') {
@@ -126,7 +148,21 @@ export default function JobSearchPage() {
     }
 
     return result;
-  }, [userSkills, search, sectorFilter, professionFilter, divisionFilter, expFilter, typeFilter, salaryTier]);
+  }, [userSkills, liveExternalJobs, search, sectorFilter, professionFilter, divisionFilter, expFilter, typeFilter, salaryTier]);
+
+  // Build external portal search query string
+  const portalSearchKeyword = useMemo(() => {
+    if (search.trim()) return search.trim();
+    if (professionFilter !== 'all') {
+      const label = PROFESSIONS.find((p) => p.id === professionFilter)?.label || professionFilter;
+      return label.replace(/[^\w\s&/()-]/g, '').trim();
+    }
+    return 'Bangladesh';
+  }, [search, professionFilter]);
+
+  const bdjobsSearchUrl = `https://bdjobs.com/h/jobs/?txtKeyword=${encodeURIComponent(portalSearchKeyword)}`;
+  const linkedinSearchUrl = `https://www.linkedin.com/jobs/search/?keywords=${encodeURIComponent(portalSearchKeyword)}&location=Bangladesh`;
+  const teletalkUrl = 'https://alljobs.teletalk.com.bd/';
 
   // Pagination calculation
   const totalJobs = allFilteredJobs.length;
@@ -136,6 +172,8 @@ export default function JobSearchPage() {
   const paginatedJobs = allFilteredJobs.slice(startIndex, endIndex);
 
   const formatSalary = (job) => {
+    if (job.salary_label) return job.salary_label;
+    if (!job.salary_min && !job.salary_max) return 'Negotiable / Competitive';
     const symbol = job.salary_currency === 'USD' ? '$' : '৳';
     const min = job.salary_min?.toLocaleString();
     const max = job.salary_max?.toLocaleString();
@@ -391,8 +429,8 @@ export default function JobSearchPage() {
           </div>
         </Card>
 
-        {/* Results Counter & Pagination Status */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-1 text-xs sm:text-sm text-slate-500">
+        {/* Results Counter & Live Portal Aggregator Strip */}
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pt-1 text-xs sm:text-sm text-slate-500">
           <div>
             Total Matching Jobs: <span className="font-extrabold text-slate-900">{totalJobs}</span>
             {totalPages > 1 && (
@@ -400,21 +438,76 @@ export default function JobSearchPage() {
                 (Page {currentPage} of {totalPages})
               </span>
             )}
+            {liveExternalJobs.length > 0 && (
+              <span className="ml-2 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-bold border border-emerald-200">
+                +{liveExternalJobs.length} Live Remote Feed
+              </span>
+            )}
           </div>
-          <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-            <span>Verified Bangladesh portals (BDJobs, Teletalk AllJobs, LinkedIn BD)</span>
+
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-xs font-semibold text-slate-500">Live Portal Search:</span>
+            <a
+              href={bdjobsSearchUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="px-2.5 py-1 rounded-lg bg-rose-50 text-[#b71c1c] border border-rose-200 text-[11px] font-bold hover:bg-[#b71c1c] hover:text-white transition-all no-underline"
+            >
+              BDJobs ↗
+            </a>
+            <a
+              href={linkedinSearchUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="px-2.5 py-1 rounded-lg bg-[#0077b5]/10 text-[#0077b5] border border-[#0077b5]/30 text-[11px] font-bold hover:bg-[#0077b5] hover:text-white transition-all no-underline"
+            >
+              LinkedIn BD ↗
+            </a>
+            <a
+              href={teletalkUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-bold hover:bg-emerald-600 hover:text-white transition-all no-underline"
+            >
+              Teletalk AllJobs ↗
+            </a>
           </div>
         </div>
 
         {/* Job Listings Grid */}
         {totalJobs === 0 ? (
-          <Card className="p-12 text-center border border-slate-200 bg-white shadow-xs">
+          <Card className="p-10 sm:p-12 text-center border border-slate-200 bg-white shadow-xs">
             <div className="text-4xl mb-3">🔍</div>
-            <h3 className="text-lg font-bold text-slate-900 mb-1">No vacancies match your filter combination</h3>
-            <p className="text-xs sm:text-sm text-slate-500 mb-4 max-w-md mx-auto">
-              We couldn&apos;t find positions matching all your selected criteria. Try broadening your profession, division, or sector filter.
+            <h3 className="text-lg font-bold text-slate-900 mb-1">No exact local circular matches this filter combination</h3>
+            <p className="text-xs sm:text-sm text-slate-500 mb-5 max-w-lg mx-auto">
+              Broaden your filters below or search <strong className="text-slate-700">&ldquo;{portalSearchKeyword}&rdquo;</strong> directly across live Bangladesh &amp; international portals:
             </p>
+            <div className="flex flex-wrap items-center justify-center gap-2.5 mb-5">
+              <a
+                href={bdjobsSearchUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="px-4 py-2 rounded-xl bg-rose-50 text-[#b71c1c] border border-rose-200 text-xs font-bold hover:bg-[#b71c1c] hover:text-white transition-all no-underline"
+              >
+                Search on BDJobs ↗
+              </a>
+              <a
+                href={linkedinSearchUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="px-4 py-2 rounded-xl bg-[#0077b5]/10 text-[#0077b5] border border-[#0077b5]/30 text-xs font-bold hover:bg-[#0077b5] hover:text-white transition-all no-underline"
+              >
+                Search on LinkedIn BD ↗
+              </a>
+              <a
+                href={teletalkUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="px-4 py-2 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold hover:bg-emerald-600 hover:text-white transition-all no-underline"
+              >
+                Visit Teletalk AllJobs ↗
+              </a>
+            </div>
             <Button variant="secondary" size="sm" onClick={clearAllFilters}>
               Reset All Filters
             </Button>
@@ -450,6 +543,12 @@ export default function JobSearchPage() {
                       {job.job_type}
                     </span>
 
+                    {job.is_live_external && (
+                      <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sky-50 text-sky-700 border border-sky-200">
+                        Live Feed
+                      </span>
+                    )}
+
                     {job.match_score > 0 && (
                       <span className="ml-auto px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-indigo-50 text-[var(--color-accent-primary)] border border-indigo-200">
                         {job.match_score}% CV Match
@@ -470,7 +569,7 @@ export default function JobSearchPage() {
                     <span className="flex items-center gap-1 font-medium">
                       <span>📍</span> {job.location}
                     </span>
-                    {(job.salary_min || job.salary_max) && (
+                    {(job.salary_label || job.salary_min || job.salary_max) && (
                       <span className="font-extrabold text-slate-800 flex items-center gap-1">
                         <span>💰</span> {formatSalary(job)}
                       </span>
@@ -518,31 +617,29 @@ export default function JobSearchPage() {
 
                 {/* Card Footer Actions */}
                 <div className="flex items-center justify-between gap-3 mt-4 pt-4 border-t border-slate-100">
-                  <div className="flex items-center gap-2">
-                    {job.linkedin_url && (
-                      <a
-                        href={job.linkedin_url}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="text-xs font-semibold text-[#0077b5] hover:underline inline-flex items-center gap-1"
-                      >
-                        LinkedIn
-                      </a>
-                    )}
+                  <div className="flex items-center gap-2.5">
+                    <a
+                      href={`https://www.linkedin.com/jobs/search/?keywords=${encodeURIComponent(job.title)}&location=${encodeURIComponent(job.country === 'Bangladesh' ? 'Bangladesh' : 'Worldwide')}`}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="text-xs font-semibold text-[#0077b5] hover:underline inline-flex items-center gap-1"
+                    >
+                      LinkedIn ↗
+                    </a>
                     {job.is_government && (
                       <a
-                        href="http://alljobs.teletalk.com.bd"
+                        href="https://alljobs.teletalk.com.bd/"
                         target="_blank"
                         rel="noreferrer"
                         className="text-xs font-semibold text-emerald-700 hover:underline inline-flex items-center gap-1"
                       >
-                        Teletalk
+                        Teletalk ↗
                       </a>
                     )}
                   </div>
 
                   <a
-                    href={job.apply_url || `https://jobs.bdjobs.com/jobsearch.asp?txtSearch=${encodeURIComponent(job.title)}`}
+                    href={job.apply_url || `https://bdjobs.com/h/jobs/?txtKeyword=${encodeURIComponent(job.title)}`}
                     target="_blank"
                     rel="noreferrer"
                     className="px-3.5 py-1.5 rounded-xl text-xs font-bold text-white bg-[var(--color-accent-primary)] hover:opacity-90 transition-opacity no-underline shadow-2xs inline-flex items-center gap-1.5"

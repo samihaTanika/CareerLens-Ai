@@ -1880,7 +1880,1214 @@ export const mockJobs = [
     profession: 'hr',
   },
 
+  // =========================================================================
+  // 🏨 HOSPITALITY, AGRO, DESIGN, BPO, LEGAL, MEDICAL, NGO, ENGINEERING & GOVT EXPANSION
+  // =========================================================================
+  {
+    id: 'job-exp-001',
+    company_id: 'comp-sonargaon',
+    company_name: 'Pan Pacific Sonargaon Dhaka',
+    title: 'Front Office & Guest Relations Executive',
+    department: 'Hospitality / Travel & Tourism',
+    job_type: 'full-time',
+    location_type: 'onsite',
+    location: 'Karwan Bazar, Dhaka',
+    country: 'Bangladesh',
+    salary_min: 35000,
+    salary_max: 55000,
+    salary_currency: 'BDT',
+    experience_level: 'entry',
+    description: 'Deliver luxury hospitality check-in, VIP concierge coordination, reservation management, and F&B guest satisfaction at one of Dhaka’s premier five-star hotels.',
+    required_skills: ['Hospitality Management', 'Front Office Operations', 'Customer Service', 'English Communication', 'Opera PMS'],
+    preferred_skills: ['F&B Service', 'Multilingual Communication'],
+    education_requirement: 'Bachelor in Tourism & Hospitality Management (THM) or BBA',
+    application_deadline: '2026-12-20',
+    apply_url: 'https://bdjobs.com/h/jobs/?txtKeyword=Hospitality%20Hotel',
+    status: 'active',
+    source: 'private',
+    posted_at: '2026-11-18',
+    is_government: false,
+    sector: 'private',
+    profession: 'hospitality',
+  },
+  {
+    id: 'job-exp-002',
+    company_id: 'comp-sharetrip',
+    company_name: 'ShareTrip Limited',
+    title: 'Travel Operations & GDS Ticketing Specialist',
+    department: 'Hospitality / Travel & Tourism',
+    job_type: 'full-time',
+    location_type: 'onsite',
+    location: 'Banani, Dhaka',
+    country: 'Bangladesh',
+    salary_min: 32000,
+    salary_max: 52000,
+    salary_currency: 'BDT',
+    experience_level: 'junior',
+    description: 'Manage international air ticketing via Amadeus/Sabre GDS, holiday package planning, visa processing assistance, and corporate travel accounts.',
+    required_skills: ['Tourism & Travel Management', 'GDS (Amadeus / Sabre)', 'Ticketing', 'Customer Support'],
+    preferred_skills: ['CRM', 'Holiday Packaging'],
+    education_requirement: 'Bachelor degree in Tourism, Hospitality, or Business',
+    application_deadline: '2026-12-22',
+    apply_url: 'https://bdjobs.com/h/jobs/?txtKeyword=Travel%20Tourism',
+    status: 'active',
+    source: 'private',
+    posted_at: '2026-11-19',
+    is_government: false,
+    sector: 'private',
+    profession: 'hospitality',
+  },
+  {
+    id: 'job-exp-003',
+    company_id: 'comp-aci-agro',
+    company_name: 'ACI Agribusiness',
+    title: 'Territory Agronomist & Crop Protection Officer',
+    department: 'Agro (Plant / Animal / Fisheries)',
+    job_type: 'full-time',
+    location_type: 'onsite',
+    location: 'Rajshahi & Rangpur Division',
+    country: 'Bangladesh',
+    salary_min: 35000,
+    salary_max: 60000,
+    salary_currency: 'BDT',
+    experience_level: 'entry',
+    description: 'Conduct farmer field demonstrations, advise on hybrid seeds, fertilizer dosage, IPM crop protection, and dealer channel expansion across northern Bangladesh.',
+    required_skills: ['Agronomy', 'Crop Science', 'Integrated Pest Management (IPM)', 'Soil Testing', 'Agrochemical Sales'],
+    preferred_skills: ['Dealer Channel Management', 'Rural Development'],
+    education_requirement: 'BSc in Agriculture from BAU, SAU, BSMRAU, or PSTU',
+    application_deadline: '2026-12-18',
+    apply_url: 'https://bdjobs.com/h/jobs/?txtKeyword=Agronomist%20Agriculture',
+    status: 'active',
+    source: 'private',
+    posted_at: '2026-11-20',
+    is_government: false,
+    sector: 'private',
+    profession: 'agro',
+  },
+  {
+    id: 'job-exp-004',
+    company_id: 'comp-kazi-farms',
+    company_name: 'Kazi Farms Group',
+    title: 'Food Quality Control & Fisheries Technical Officer',
+    department: 'Agro-based / Food Processing',
+    job_type: 'full-time',
+    location_type: 'onsite',
+    location: 'Gazipur, Dhaka & Khulna Division',
+    country: 'Bangladesh',
+    salary_min: 38000,
+    salary_max: 65000,
+    salary_currency: 'BDT',
+    experience_level: 'junior',
+    description: 'Oversee HACCP / ISO 22000 food processing compliance, cold-chain hygiene, feed nutrition analysis, and aquaculture/poultry biosecurity audits.',
+    required_skills: ['Food Safety', 'HACCP', 'ISO 22000', 'Aquaculture / Fisheries', 'Quality Control'],
+    preferred_skills: ['Microbiology', 'Nutrition Analysis'],
+    education_requirement: 'BSc/MSc in Food Engineering, Fisheries, Animal Husbandry, or Microbiology',
+    application_deadline: '2026-12-25',
+    apply_url: 'https://bdjobs.com/h/jobs/?txtKeyword=Food%20Quality%20Agriculture',
+    status: 'active',
+    source: 'private',
+    posted_at: '2026-11-21',
+    is_government: false,
+    sector: 'private',
+    profession: 'agro',
+  },
+  {
+    id: 'job-exp-005',
+    company_id: 'comp-vivasoft',
+    company_name: 'Vivasoft Limited',
+    title: 'Senior Product & UI/UX Designer',
+    department: 'Design / Creative / Multimedia',
+    job_type: 'full-time',
+    location_type: 'hybrid',
+    location: 'Banani, Dhaka',
+    country: 'Bangladesh',
+    salary_min: 70000,
+    salary_max: 130000,
+    salary_currency: 'BDT',
+    experience_level: 'mid',
+    description: 'Design intuitive enterprise SaaS dashboards, design systems in Figma, interactive user flows, and responsive web/mobile experiences for international clients.',
+    required_skills: ['UI/UX Design', 'Figma', 'Design Systems', 'Wireframing', 'User Research'],
+    preferred_skills: ['Adobe Illustrator', 'Prototyping', 'HTML/CSS'],
+    education_requirement: 'Bachelor in CSE, Graphic Design, Fine Arts, or proven portfolio',
+    application_deadline: '2026-12-20',
+    apply_url: 'https://bdjobs.com/h/jobs/?txtKeyword=UI%20UX%20Designer',
+    status: 'active',
+    source: 'private',
+    posted_at: '2026-11-22',
+    linkedin_url: 'https://www.linkedin.com/company/vivasoftlimited',
+    is_government: false,
+    sector: 'private',
+    profession: 'design',
+  },
+  {
+    id: 'job-exp-006',
+    company_id: 'comp-10ms',
+    company_name: '10 Minute School',
+    title: 'Motion Graphics & Video Content Designer',
+    department: 'Design / Creative / Multimedia',
+    job_type: 'full-time',
+    location_type: 'onsite',
+    location: 'Mohakhali, Dhaka',
+    country: 'Bangladesh',
+    salary_min: 35000,
+    salary_max: 65000,
+    salary_currency: 'BDT',
+    experience_level: 'junior',
+    description: 'Create engaging animated educational videos, social media reels, and campaign creatives using After Effects, Premiere Pro, Photoshop, and Illustrator.',
+    required_skills: ['Graphic Design', 'Adobe Photoshop', 'Adobe Illustrator', 'After Effects', 'Video Editing'],
+    preferred_skills: ['Motion Graphics', 'Storyboarding'],
+    education_requirement: 'Graduate in any discipline with strong multimedia portfolio',
+    application_deadline: '2026-12-24',
+    apply_url: 'https://bdjobs.com/h/jobs/?txtKeyword=Graphic%20Designer%20Video',
+    status: 'active',
+    source: 'private',
+    posted_at: '2026-11-22',
+    is_government: false,
+    sector: 'private',
+    profession: 'design',
+  },
+  {
+    id: 'job-exp-007',
+    company_id: 'comp-genex',
+    company_name: 'Genex Infosys PLC',
+    title: 'Customer Experience & Technical Support Executive (BPO)',
+    department: 'Customer Service / BPO',
+    job_type: 'full-time',
+    location_type: 'onsite',
+    location: 'Nikunja-2, Dhaka & Chattogram Division',
+    country: 'Bangladesh',
+    salary_min: 22000,
+    salary_max: 38000,
+    salary_currency: 'BDT',
+    experience_level: 'entry',
+    description: 'Resolve omnichannel customer queries via voice, live chat, and email for telecom and fintech partners while maintaining SLA targets and CRM logs.',
+    required_skills: ['Customer Support', 'Call Center Operations', 'Complaint Resolution', 'CRM', 'Bilingual Communication'],
+    preferred_skills: ['Zendesk', 'Technical Support'],
+    education_requirement: 'Bachelor degree or Final Year Undergraduate (Freshers encouraged)',
+    application_deadline: '2026-12-28',
+    apply_url: 'https://bdjobs.com/h/jobs/?txtKeyword=Customer%20Service%20Support',
+    status: 'active',
+    source: 'private',
+    posted_at: '2026-11-23',
+    is_government: false,
+    sector: 'private',
+    profession: 'customer_support',
+  },
+  {
+    id: 'job-exp-008',
+    company_id: 'comp-daraz',
+    company_name: 'Daraz Bangladesh (Alibaba Group)',
+    title: 'Seller Support & E-Commerce Operations Specialist',
+    department: 'Customer Service / BPO',
+    job_type: 'full-time',
+    location_type: 'hybrid',
+    location: 'Banani, Dhaka',
+    country: 'Bangladesh',
+    salary_min: 30000,
+    salary_max: 50000,
+    salary_currency: 'BDT',
+    experience_level: 'entry',
+    description: 'Assist marketplace merchants with catalog onboarding, order escalation resolution, logistics SLA monitoring, and seller training workshops.',
+    required_skills: ['Customer Service', 'E-Commerce Operations', 'Excel', 'Stakeholder Communication'],
+    preferred_skills: ['Freshdesk', 'Data Analysis'],
+    education_requirement: 'Bachelor degree in Business, Marketing, or any discipline',
+    application_deadline: '2026-12-26',
+    apply_url: 'https://bdjobs.com/h/jobs/?txtKeyword=Customer%20Support%20Operations',
+    status: 'active',
+    source: 'private',
+    posted_at: '2026-11-23',
+    is_government: false,
+    sector: 'private',
+    profession: 'customer_support',
+  },
+  {
+    id: 'job-exp-009',
+    company_id: 'comp-bkash-legal',
+    company_name: 'bKash Limited',
+    title: 'Manager — Corporate Legal, Regulatory & Contract Compliance',
+    department: 'Law / Legal Affairs',
+    job_type: 'full-time',
+    location_type: 'onsite',
+    location: 'Gulshan-1, Dhaka',
+    country: 'Bangladesh',
+    salary_min: 95000,
+    salary_max: 155000,
+    salary_currency: 'BDT',
+    experience_level: 'mid',
+    description: 'Draft and vet commercial agreements, ensure Bangladesh Bank MFS regulatory compliance, advise on corporate governance, and represent corporate legal interests.',
+    required_skills: ['Contract Law', 'Corporate Law', 'Legal Drafting', 'Regulatory Compliance', 'Vetting'],
+    preferred_skills: ['Bangladesh Bank Regulations', 'Arbitration', 'Bar Council Advocate'],
+    education_requirement: 'LLB (Honours) and LLM from DU, CU, RU, NLU, or UK Bar-at-Law',
+    application_deadline: '2026-12-22',
+    apply_url: 'https://bdjobs.com/h/jobs/?txtKeyword=Legal%20Advisor%20Officer',
+    status: 'active',
+    source: 'private',
+    posted_at: '2026-11-24',
+    linkedin_url: 'https://www.linkedin.com/company/bkash-limited',
+    is_government: false,
+    sector: 'private',
+    profession: 'legal',
+  },
+  {
+    id: 'job-exp-010',
+    company_id: 'comp-bjs',
+    company_name: 'Bangladesh Judicial Service Commission (BJSC)',
+    title: 'Assistant Judge (18th BJS Examination)',
+    department: 'Law / Judiciary (Government)',
+    job_type: 'full-time',
+    location_type: 'onsite',
+    location: 'Nationwide District Courts, Bangladesh',
+    country: 'Bangladesh',
+    salary_min: 42000,
+    salary_max: 95000,
+    salary_currency: 'BDT',
+    experience_level: 'entry',
+    description: 'Judicial magistracy and civil court adjudication service across Bangladesh districts under the Bangladesh Judicial Service Pay Scale.',
+    required_skills: ['Constitutional Law', 'Civil Litigation', 'Criminal Litigation', 'Legal Research', 'Bangladesh Penal Code'],
+    preferred_skills: ['Analytical Writing', 'Bangla & English Drafting'],
+    education_requirement: '4-year LLB (Honours) or LLM with minimum 2nd class / CGPA 2.5',
+    application_deadline: '2026-12-30',
+    apply_url: 'https://alljobs.teletalk.com.bd/',
+    status: 'active',
+    source: 'government',
+    govt_grade: 'Judicial Service Grade',
+    posted_at: '2026-11-24',
+    is_government: true,
+    sector: 'government',
+    profession: 'legal',
+  },
+  {
+    id: 'job-exp-011',
+    company_id: 'comp-evercare',
+    company_name: 'Evercare Hospital Dhaka',
+    title: 'Medical Officer — Emergency & Internal Medicine',
+    department: 'Medical / Healthcare',
+    job_type: 'full-time',
+    location_type: 'onsite',
+    location: 'Bashundhara R/A, Dhaka',
+    country: 'Bangladesh',
+    salary_min: 55000,
+    salary_max: 85000,
+    salary_currency: 'BDT',
+    experience_level: 'junior',
+    description: 'Provide acute triage, inpatient clinical monitoring, diagnostic coordination, and patient counseling alongside senior consultants.',
+    required_skills: ['MBBS', 'BMDC Registration', 'Patient Care', 'Emergency Medicine', 'Clinical Diagnosis'],
+    preferred_skills: ['ICU Management', 'ACL/BLS Certified'],
+    education_requirement: 'MBBS with active BMDC permanent registration and 1+ yr post-internship',
+    application_deadline: '2026-12-21',
+    apply_url: 'https://bdjobs.com/h/jobs/?txtKeyword=Medical%20Officer%20Doctor',
+    status: 'active',
+    source: 'private',
+    posted_at: '2026-11-25',
+    is_government: false,
+    sector: 'private',
+    profession: 'doctor',
+  },
+  {
+    id: 'job-exp-012',
+    company_id: 'comp-dghs',
+    company_name: 'Directorate General of Health Services (DGHS / 48th Special BCS)',
+    title: 'Assistant Surgeon / Medical Officer (9th Grade BCS Health)',
+    department: 'Medical / Government Health Cadre',
+    job_type: 'full-time',
+    location_type: 'onsite',
+    location: 'Nationwide Upazila Health Complexes, Bangladesh',
+    country: 'Bangladesh',
+    salary_min: 38000,
+    salary_max: 85000,
+    salary_currency: 'BDT',
+    experience_level: 'entry',
+    description: 'Primary and secondary public healthcare delivery, maternal & child health supervision, and epidemiological reporting across Bangladesh districts.',
+    required_skills: ['MBBS', 'Public Health', 'Clinical Care', 'Epidemiology', 'BMDC Registration'],
+    preferred_skills: ['Community Medicine'],
+    education_requirement: 'MBBS / BDS from BMDC-recognized Medical College',
+    application_deadline: '2026-12-30',
+    apply_url: 'https://alljobs.teletalk.com.bd/',
+    status: 'active',
+    source: 'government',
+    govt_grade: '9th Grade (BCS Health)',
+    posted_at: '2026-11-25',
+    is_government: true,
+    sector: 'government',
+    profession: 'doctor',
+  },
+  {
+    id: 'job-exp-013',
+    company_id: 'comp-incepta',
+    company_name: 'Incepta Pharmaceuticals Ltd.',
+    title: 'Executive — Quality Assurance (cGMP) & Regulatory Affairs',
+    department: 'Pharmaceuticals & Healthcare',
+    job_type: 'full-time',
+    location_type: 'onsite',
+    location: 'Savar, Dhaka',
+    country: 'Bangladesh',
+    salary_min: 40000,
+    salary_max: 68000,
+    salary_currency: 'BDT',
+    experience_level: 'entry',
+    description: 'Monitor sterile and solid dosage manufacturing compliance under WHO cGMP and DGDA guidelines, conduct batch record review, and execute stability validation.',
+    required_skills: ['cGMP', 'Quality Assurance', 'DGDA', 'HPLC', 'Pharmaceutical Validation'],
+    preferred_skills: ['Regulatory Affairs', 'ISO 9001'],
+    education_requirement: 'B.Pharm / M.Pharm from DU, JU, NSU, BRACU, or EWU',
+    application_deadline: '2026-12-23',
+    apply_url: 'https://bdjobs.com/h/jobs/?txtKeyword=Pharmaceutical%20QA%20Pharmacist',
+    status: 'active',
+    source: 'private',
+    posted_at: '2026-11-25',
+    is_government: false,
+    sector: 'private',
+    profession: 'doctor',
+  },
+  {
+    id: 'job-exp-014',
+    company_id: 'comp-desco',
+    company_name: 'Dhaka Electric Supply Company Limited (DESCO)',
+    title: 'Assistant Engineer (Electrical / Substation & Grid)',
+    department: 'Energy / Power & Fuel',
+    job_type: 'full-time',
+    location_type: 'onsite',
+    location: 'Uttara / Mirpur, Dhaka',
+    country: 'Bangladesh',
+    salary_min: 52000,
+    salary_max: 88000,
+    salary_currency: 'BDT',
+    experience_level: 'entry',
+    description: 'Operate and maintain 33/11 kV substations, SCADA distribution automation, protection relays, and smart grid feeder reliability across Dhaka.',
+    required_skills: ['Electrical Engineering', 'Substation Design', 'Power System', 'SCADA', 'Protection Relay'],
+    preferred_skills: ['AutoCAD Electrical', 'PLC', 'ETAP'],
+    education_requirement: 'BSc in Electrical & Electronic Engineering (EEE) with CGPA 3.0+',
+    application_deadline: '2026-12-27',
+    apply_url: 'https://alljobs.teletalk.com.bd/',
+    status: 'active',
+    source: 'government',
+    govt_grade: 'Utility 9th Grade Equivalent',
+    posted_at: '2026-11-26',
+    is_government: true,
+    sector: 'government',
+    profession: 'engineer',
+  },
+  {
+    id: 'job-exp-015',
+    company_id: 'comp-summit-power',
+    company_name: 'Summit Power International',
+    title: 'Plant Mechanical & Power Generation Engineer',
+    department: 'Energy / Power & Fuel',
+    job_type: 'full-time',
+    location_type: 'onsite',
+    location: 'Narayanganj / Gazipur, Dhaka Division',
+    country: 'Bangladesh',
+    salary_min: 55000,
+    salary_max: 95000,
+    salary_currency: 'BDT',
+    experience_level: 'junior',
+    description: 'Manage heavy fuel oil and gas turbine maintenance, preventive overhauls, boiler thermodynamics monitoring, and HSE plant safety compliance.',
+    required_skills: ['Mechanical Engineering', 'Plant Maintenance', 'Thermodynamics', 'Boiler Operation', 'Preventive Maintenance'],
+    preferred_skills: ['AutoCAD', 'SolidWorks', 'ISO 14001'],
+    education_requirement: 'BSc in Mechanical Engineering (ME) from BUET, KUET, RUET, CUET, or IUT',
+    application_deadline: '2026-12-24',
+    apply_url: 'https://bdjobs.com/h/jobs/?txtKeyword=Power%20Mechanical%20Engineer',
+    status: 'active',
+    source: 'private',
+    posted_at: '2026-11-26',
+    is_government: false,
+    sector: 'private',
+    profession: 'engineer',
+  },
+  {
+    id: 'job-exp-016',
+    company_id: 'comp-pwd',
+    company_name: 'Public Works Department (PWD) & LGED',
+    title: 'Sub-Assistant Engineer / Assistant Civil Engineer',
+    department: 'Engineering / Construction (Government)',
+    job_type: 'full-time',
+    location_type: 'onsite',
+    location: 'Nationwide Divisions (Dhaka, Chattogram, Khulna, Sylhet)',
+    country: 'Bangladesh',
+    salary_min: 28000,
+    salary_max: 58000,
+    salary_currency: 'BDT',
+    experience_level: 'entry',
+    description: 'Prepare BOQ estimates, supervise public infrastructure construction, verify BNBC structural standards, and manage e-GP tendering.',
+    required_skills: ['Civil Engineering', 'AutoCAD', 'BOQ', 'Estimation', 'BNBC', 'e-GP'],
+    preferred_skills: ['ETABS', 'Surveying'],
+    education_requirement: 'BSc or Diploma in Civil Engineering from recognized university/polytechnic',
+    application_deadline: '2026-12-29',
+    apply_url: 'https://alljobs.teletalk.com.bd/',
+    status: 'active',
+    source: 'government',
+    govt_grade: '9th / 10th Grade Govt',
+    posted_at: '2026-11-26',
+    is_government: true,
+    sector: 'government',
+    profession: 'engineer',
+  },
+  {
+    id: 'job-exp-017',
+    company_id: 'comp-vitti',
+    company_name: 'Vitti Sthapati Brindo Ltd.',
+    title: 'Project Architect & Interior BIM Designer',
+    department: 'Engineer / Architect',
+    job_type: 'full-time',
+    location_type: 'onsite',
+    location: 'Dhanmondi, Dhaka',
+    country: 'Bangladesh',
+    salary_min: 45000,
+    salary_max: 85000,
+    salary_currency: 'BDT',
+    experience_level: 'junior',
+    description: 'Develop architectural concept models, RAJUK approval drawings, Revit BIM coordination, and sustainable building facades.',
+    required_skills: ['Architecture', 'AutoCAD', 'Revit', 'SketchUp', 'BNBC Building Code'],
+    preferred_skills: ['Lumion', 'V-Ray', 'Interior Design'],
+    education_requirement: 'B.Arch from BUET, AUST, KU, SUST, or BRACU',
+    application_deadline: '2026-12-25',
+    apply_url: 'https://bdjobs.com/h/jobs/?txtKeyword=Architect%20AutoCAD',
+    status: 'active',
+    source: 'private',
+    posted_at: '2026-11-27',
+    is_government: false,
+    sector: 'private',
+    profession: 'engineer',
+  },
+  {
+    id: 'job-exp-018',
+    company_id: 'comp-bitopi',
+    company_name: 'Bitopi Group (RMG Export)',
+    title: 'Senior Merchandiser — Woven & Knitwear Apparel',
+    department: 'Garments / Textile Merchandising',
+    job_type: 'full-time',
+    location_type: 'onsite',
+    location: 'Gulshan / Savar, Dhaka',
+    country: 'Bangladesh',
+    salary_min: 55000,
+    salary_max: 95000,
+    salary_currency: 'BDT',
+    experience_level: 'mid',
+    description: 'Manage European & US apparel buyers (H&M, Zara, PVH), lead garment costing, T&A calendar tracking, fabric sourcing, and pre-shipment inspection.',
+    required_skills: ['Merchandising', 'Apparel Costing', 'Buyer Communication', 'Tech Pack', 'Time & Action (T&A)'],
+    preferred_skills: ['Fabric Sourcing', 'Woven & Knit Garments', 'AQL 1.5'],
+    education_requirement: 'BSc in Textile Engineering (BUTEX) or BBA / MBA',
+    application_deadline: '2026-12-24',
+    apply_url: 'https://bdjobs.com/h/jobs/?txtKeyword=Merchandiser%20Garments',
+    status: 'active',
+    source: 'private',
+    posted_at: '2026-11-27',
+    is_government: false,
+    sector: 'private',
+    profession: 'merchandiser',
+  },
+  {
+    id: 'job-exp-019',
+    company_id: 'comp-hameem',
+    company_name: 'Ha-Meem Group',
+    title: 'Assistant Manager — Garments Quality Assurance & Compliance',
+    department: 'Garments / Textile Merchandising',
+    job_type: 'full-time',
+    location_type: 'onsite',
+    location: 'Tongi / Ashulia, Dhaka Division',
+    country: 'Bangladesh',
+    salary_min: 48000,
+    salary_max: 80000,
+    salary_currency: 'BDT',
+    experience_level: 'mid',
+    description: 'Supervise inline/final AQL 2.5 garment inspections, BSCI/WRAP social compliance audits, and defect root-cause reduction across denim sewing lines.',
+    required_skills: ['Quality Control', 'AQL Inspection', 'Garments Compliance', 'BSCI / OEKO-TEX', 'Denim Manufacturing'],
+    preferred_skills: ['Six Sigma', 'SMV / IE'],
+    education_requirement: 'BSc in Textile Engineering / IPE / Garments Manufacturing',
+    application_deadline: '2026-12-26',
+    apply_url: 'https://bdjobs.com/h/jobs/?txtKeyword=Garments%20Quality%20Textile',
+    status: 'active',
+    source: 'private',
+    posted_at: '2026-11-27',
+    is_government: false,
+    sector: 'private',
+    profession: 'merchandiser',
+  },
+  {
+    id: 'job-exp-020',
+    company_id: 'comp-unilever-sc',
+    company_name: 'Unilever Bangladesh Limited',
+    title: 'Supply Chain & Procurement Logistics Executive',
+    department: 'Commercial / Supply Chain',
+    job_type: 'full-time',
+    location_type: 'hybrid',
+    location: 'Gulshan-2, Dhaka & Chattogram Port',
+    country: 'Bangladesh',
+    salary_min: 65000,
+    salary_max: 110000,
+    salary_currency: 'BDT',
+    experience_level: 'junior',
+    description: 'Optimize FMCG demand forecasting, import customs clearance at Chattogram Port, vendor sourcing, and cold/dry warehouse inventory levels.',
+    required_skills: ['Supply Chain Management', 'Procurement', 'Logistics', 'Inventory Management', 'Import / Export'],
+    preferred_skills: ['SAP MM', 'Demand Planning', 'Excel'],
+    education_requirement: 'BBA / MBA or BSc in IPE from BUET, IBA, BUP, or NSU',
+    application_deadline: '2026-12-28',
+    apply_url: 'https://bdjobs.com/h/jobs/?txtKeyword=Supply%20Chain%20Procurement',
+    status: 'active',
+    source: 'private',
+    posted_at: '2026-11-28',
+    linkedin_url: 'https://www.linkedin.com/company/unilever',
+    is_government: false,
+    sector: 'private',
+    profession: 'marketing',
+  },
+  {
+    id: 'job-exp-021',
+    company_id: 'comp-brac-ngo',
+    company_name: 'BRAC (Development Programs)',
+    title: 'Monitoring & Evaluation (M&E) and Field Project Officer',
+    department: 'NGO / Social Development',
+    job_type: 'full-time',
+    location_type: 'onsite',
+    location: 'Sylhet, Cox’s Bazar (Chattogram) & Dhaka',
+    country: 'Bangladesh',
+    salary_min: 48000,
+    salary_max: 78000,
+    salary_currency: 'BDT',
+    experience_level: 'junior',
+    description: 'Design KoboToolbox field surveys, track donor KPIs (USAID/FCDO/UNICEF), conduct impact evaluations, and prepare monthly project reporting.',
+    required_skills: ['Monitoring & Evaluation (M&E)', 'KoboToolbox', 'Project Management', 'Donor Reporting', 'SPSS / Stata'],
+    preferred_skills: ['Grant Management', 'Logical Framework (LFA)'],
+    education_requirement: 'Master in Development Studies, Economics, Sociology, or Statistics',
+    application_deadline: '2026-12-28',
+    apply_url: 'https://bdjobs.com/h/jobs/?txtKeyword=NGO%20Development%20Monitoring',
+    status: 'active',
+    source: 'private',
+    posted_at: '2026-11-28',
+    linkedin_url: 'https://www.linkedin.com/company/brac',
+    is_government: false,
+    sector: 'private',
+    profession: 'researcher',
+  },
+  {
+    id: 'job-exp-022',
+    company_id: 'comp-save-children',
+    company_name: 'Save the Children in Bangladesh',
+    title: 'Humanitarian Program Coordinator — Education & Child Protection',
+    department: 'NGO / Social Development',
+    job_type: 'full-time',
+    location_type: 'onsite',
+    location: 'Cox’s Bazar, Chattogram Division',
+    country: 'Bangladesh',
+    salary_min: 80000,
+    salary_max: 130000,
+    salary_currency: 'BDT',
+    experience_level: 'mid',
+    description: 'Lead child-friendly learning center operations, coordinate UN cluster partners, oversee field teams, and ensure safeguarding & donor compliance.',
+    required_skills: ['Program Management', 'Child Protection', 'Humanitarian Response', 'Donor Reporting', 'Stakeholder Coordination'],
+    preferred_skills: ['Proposal Writing', 'WASH'],
+    education_requirement: 'Master in Social Sciences, Public Policy, or Development Studies',
+    application_deadline: '2026-12-27',
+    apply_url: 'https://bdjobs.com/h/jobs/?txtKeyword=NGO%20Program%20Coordinator',
+    status: 'active',
+    source: 'private',
+    posted_at: '2026-11-28',
+    is_government: false,
+    sector: 'private',
+    profession: 'researcher',
+  },
+  {
+    id: 'job-exp-023',
+    company_id: 'comp-dailystar',
+    company_name: 'The Daily Star',
+    title: 'Business & Tech Staff Reporter / Content Editor',
+    department: 'Media / Journalism & Communications',
+    job_type: 'full-time',
+    location_type: 'onsite',
+    location: 'Karwan Bazar, Dhaka',
+    country: 'Bangladesh',
+    salary_min: 35000,
+    salary_max: 60000,
+    salary_currency: 'BDT',
+    experience_level: 'entry',
+    description: 'Cover startup ecosystems, fintech policy, and economic developments across Bangladesh with verified investigative reporting and sharp digital storytelling.',
+    required_skills: ['Journalism', 'News Writing', 'Editing', 'Investigative Reporting', 'Digital Media'],
+    preferred_skills: ['SEO Writing', 'English Proficiency'],
+    education_requirement: 'Bachelor/Master in Mass Communication & Journalism, English, or Economics',
+    application_deadline: '2026-12-26',
+    apply_url: 'https://bdjobs.com/h/jobs/?txtKeyword=Journalism%20Content%20Media',
+    status: 'active',
+    source: 'private',
+    posted_at: '2026-11-28',
+    is_government: false,
+    sector: 'private',
+    profession: 'marketing',
+  },
+  {
+    id: 'job-exp-024',
+    company_id: 'comp-chaldal',
+    company_name: 'Chaldal.com',
+    title: 'Data Scientist & Supply Demand Forecaster',
+    department: 'Data Science / AI / Analytics',
+    job_type: 'full-time',
+    location_type: 'hybrid',
+    location: 'Banani, Dhaka',
+    country: 'Bangladesh',
+    salary_min: 80000,
+    salary_max: 145000,
+    salary_currency: 'BDT',
+    experience_level: 'mid',
+    description: 'Build time-series forecasting models for grocery inventory routing across Dhaka & Chattogram dark stores using Python, SQL, and PyTorch/Scikit-Learn.',
+    required_skills: ['Python', 'Machine Learning', 'SQL', 'Data Analysis', 'Pandas', 'Time Series Forecasting'],
+    preferred_skills: ['Power BI', 'Apache Spark', 'Docker'],
+    education_requirement: 'BSc/MSc in CSE, Statistics, Applied Math, or Data Science',
+    application_deadline: '2026-12-29',
+    apply_url: 'https://bdjobs.com/h/jobs/?txtKeyword=Data%20Scientist%20Python',
+    status: 'active',
+    source: 'private',
+    posted_at: '2026-11-28',
+    is_government: false,
+    sector: 'private',
+    profession: 'developer',
+  },
+  {
+    id: 'job-exp-025',
+    company_id: 'comp-selise',
+    company_name: 'SELISE Digital Platforms',
+    title: 'Cybersecurity & Cloud Security Analyst',
+    department: 'IT & Telecommunication',
+    job_type: 'full-time',
+    location_type: 'hybrid',
+    location: 'Dhanmondi, Dhaka',
+    country: 'Bangladesh',
+    salary_min: 75000,
+    salary_max: 135000,
+    salary_currency: 'BDT',
+    experience_level: 'mid',
+    description: 'Conduct VAPT security assessments, SOC monitoring, AWS/Azure IAM hardening, and ISO 27001 security compliance audits for European enterprise apps.',
+    required_skills: ['Cybersecurity', 'Penetration Testing', 'OWASP', 'AWS Security', 'Network Security'],
+    preferred_skills: ['CISSP / CEH', 'SIEM', 'Linux'],
+    education_requirement: 'BSc in CSE, Software Engineering, or Cybersecurity',
+    application_deadline: '2026-12-29',
+    apply_url: 'https://bdjobs.com/h/jobs/?txtKeyword=Cybersecurity%20Network',
+    status: 'active',
+    source: 'private',
+    posted_at: '2026-11-29',
+    is_government: false,
+    sector: 'private',
+    profession: 'developer',
+  },
+  {
+    id: 'job-exp-026',
+    company_id: 'comp-ssl',
+    company_name: 'SSL Wireless',
+    title: 'QA Automation & FinTech Testing Engineer',
+    department: 'IT & Telecommunication',
+    job_type: 'full-time',
+    location_type: 'onsite',
+    location: 'Eskaton, Dhaka',
+    country: 'Bangladesh',
+    salary_min: 45000,
+    salary_max: 85000,
+    salary_currency: 'BDT',
+    experience_level: 'junior',
+    description: 'Automate API and payment gateway regression suites with Selenium, Cypress, Postman, and JMeter for SSLCOMMERZ banking integrations.',
+    required_skills: ['Software Testing', 'QA Automation', 'Selenium', 'Cypress', 'API Testing', 'Postman'],
+    preferred_skills: ['JMeter', 'CI/CD'],
+    education_requirement: 'BSc in CSE, SWE, or IT',
+    application_deadline: '2026-12-29',
+    apply_url: 'https://bdjobs.com/h/jobs/?txtKeyword=QA%20SQA%20Testing',
+    status: 'active',
+    source: 'private',
+    posted_at: '2026-11-29',
+    is_government: false,
+    sector: 'private',
+    profession: 'developer',
+  },
+  {
+    id: 'job-exp-027',
+    company_id: 'comp-rail',
+    company_name: 'Bangladesh Railway & Ministry of Railways',
+    title: 'Sub-Assistant Engineer (Signal, Telecom & Mechanical)',
+    department: 'Government Engineering & Telecom',
+    job_type: 'full-time',
+    location_type: 'onsite',
+    location: 'Rajshahi, Chattogram, Dhaka & Khulna Division',
+    country: 'Bangladesh',
+    salary_min: 28000,
+    salary_max: 55000,
+    salary_currency: 'BDT',
+    experience_level: 'entry',
+    description: 'Maintain railway interlocking signaling networks, fiber optic telecom lines, and locomotive mechanical systems nationwide.',
+    required_skills: ['Telecommunication', 'Electrical Engineering', 'Mechanical Engineering', 'Signal Maintenance'],
+    preferred_skills: ['Fiber Optics', 'PLC'],
+    education_requirement: 'Diploma in Electrical, Electronics, Mechanical, or Power Engineering',
+    application_deadline: '2026-12-30',
+    apply_url: 'https://alljobs.teletalk.com.bd/',
+    status: 'active',
+    source: 'government',
+    govt_grade: '10th Grade Govt',
+    posted_at: '2026-11-29',
+    is_government: true,
+    sector: 'government',
+    profession: 'engineer',
+  },
+  {
+    id: 'job-exp-028',
+    company_id: 'comp-primary',
+    company_name: 'Directorate of Primary Education (DPE)',
+    title: 'Assistant Teacher — Government Primary School',
+    department: 'Education / Academic Training (Government)',
+    job_type: 'full-time',
+    location_type: 'onsite',
+    location: 'Nationwide Upazilas (Barishal, Rangpur, Mymensingh, Sylhet, Dhaka)',
+    country: 'Bangladesh',
+    salary_min: 22000,
+    salary_max: 42000,
+    salary_currency: 'BDT',
+    experience_level: 'entry',
+    description: 'Deliver foundational primary education across Bangla, English, Mathematics, and Science in government primary schools nationwide.',
+    required_skills: ['Primary Teaching', 'Pedagogy', 'Classroom Management', 'Bangla & Math', 'Lesson Planning'],
+    preferred_skills: ['DPEd / C-in-Ed'],
+    education_requirement: 'Bachelor / Honours degree in any discipline with minimum 2nd class/CGPA 2.25',
+    application_deadline: '2026-12-31',
+    apply_url: 'https://alljobs.teletalk.com.bd/',
+    status: 'active',
+    source: 'government',
+    govt_grade: '13th Grade Govt Scale',
+    posted_at: '2026-11-29',
+    is_government: true,
+    sector: 'government',
+    profession: 'teacher',
+  },
+  {
+    id: 'job-exp-029',
+    company_id: 'comp-scholastica',
+    company_name: 'Scholastica & Sunbeams English Medium School',
+    title: 'O-Level / A-Level Mathematics & Physics Teacher',
+    department: 'Education / Academic Training',
+    job_type: 'full-time',
+    location_type: 'onsite',
+    location: 'Uttara / Dhanmondi, Dhaka',
+    country: 'Bangladesh',
+    salary_min: 42000,
+    salary_max: 75000,
+    salary_currency: 'BDT',
+    experience_level: 'junior',
+    description: 'Teach Cambridge IGCSE & A-Level Mathematics and Physics, prepare lab practicals, and mentor students for board examinations.',
+    required_skills: ['Teaching', 'Mathematics', 'Physics', 'Cambridge Curriculum', 'Classroom Engagement'],
+    preferred_skills: ['IELTS', 'E-Learning Tools'],
+    education_requirement: 'BSc/MSc in Physics, Mathematics, or Engineering from reputed university',
+    application_deadline: '2026-12-26',
+    apply_url: 'https://bdjobs.com/h/jobs/?txtKeyword=Teacher%20School%20Physics',
+    status: 'active',
+    source: 'private',
+    posted_at: '2026-11-29',
+    is_government: false,
+    sector: 'private',
+    profession: 'teacher',
+  },
+  {
+    id: 'job-exp-030',
+    company_id: 'comp-citybank',
+    company_name: 'The City Bank PLC',
+    title: 'Management Trainee Officer (MTO) — Corporate & Digital Banking',
+    department: 'Bank / Non-Bank Fin. Institution',
+    job_type: 'full-time',
+    location_type: 'onsite',
+    location: 'Gulshan, Dhaka & Sylhet / Chattogram',
+    country: 'Bangladesh',
+    salary_min: 65000,
+    salary_max: 95000,
+    salary_currency: 'BDT',
+    experience_level: 'entry',
+    description: 'Fast-track leadership rotation across corporate credit risk, American Express card division, treasury, and branch banking operations.',
+    required_skills: ['Banking', 'Financial Analysis', 'Credit Risk', 'Excel', 'Business Communication'],
+    preferred_skills: ['Corporate Finance', 'Leadership'],
+    education_requirement: 'Fresh BBA/MBA/Economics/CSE/Engineering graduates with CGPA 3.3+',
+    application_deadline: '2026-12-28',
+    apply_url: 'https://bdjobs.com/h/jobs/?txtKeyword=MTO%20Bank%20Management%20Trainee',
+    status: 'active',
+    source: 'private',
+    posted_at: '2026-11-29',
+    linkedin_url: 'https://www.linkedin.com/company/the-city-bank-limited',
+    is_government: false,
+    sector: 'private',
+    profession: 'banker',
+  },
+  {
+    id: 'job-exp-031',
+    company_id: 'comp-idlc',
+    company_name: 'IDLC Finance PLC',
+    title: 'Credit Risk & SME Finance Analyst (NBFI)',
+    department: 'Bank / Non-Bank Fin. Institution',
+    job_type: 'full-time',
+    location_type: 'onsite',
+    location: 'Motijheel, Dhaka & Bogura (Rajshahi)',
+    country: 'Bangladesh',
+    salary_min: 45000,
+    salary_max: 78000,
+    salary_currency: 'BDT',
+    experience_level: 'junior',
+    description: 'Evaluate SME lease/term loan proposals, perform cash-flow financial modeling, and manage CIB regulatory reporting for Bangladesh’s largest NBFI.',
+    required_skills: ['Credit Analysis', 'Financial Modeling', 'NBFI Operations', 'Accounting', 'Excel'],
+    preferred_skills: ['SME Banking', 'Risk Management'],
+    education_requirement: 'BBA/MBA in Finance or Accounting',
+    application_deadline: '2026-12-25',
+    apply_url: 'https://bdjobs.com/h/jobs/?txtKeyword=Credit%20Analyst%20NBFI%20Finance',
+    status: 'active',
+    source: 'private',
+    posted_at: '2026-11-29',
+    is_government: false,
+    sector: 'private',
+    profession: 'banker',
+  },
+  {
+    id: 'job-exp-032',
+    company_id: 'comp-summit-admin',
+    company_name: 'Summit Group Bangladesh',
+    title: 'Executive Secretary & Corporate Office Administrator',
+    department: 'Administration & Operations',
+    job_type: 'full-time',
+    location_type: 'onsite',
+    location: 'Karwan Bazar, Dhaka',
+    country: 'Bangladesh',
+    salary_min: 40000,
+    salary_max: 68000,
+    salary_currency: 'BDT',
+    experience_level: 'junior',
+    description: 'Coordinate C-suite board calendars, draft executive minutes, manage vendor procurement paperwork, and streamline office administration.',
+    required_skills: ['Office Administration', 'Executive Assistant', 'MS Office', 'Business Writing', 'Scheduling'],
+    preferred_skills: ['Event Coordination', 'SAP'],
+    education_requirement: 'Bachelor / Master in Management, English, or Business Administration',
+    application_deadline: '2026-12-27',
+    apply_url: 'https://bdjobs.com/h/jobs/?txtKeyword=Admin%20Executive%20Secretary',
+    status: 'active',
+    source: 'private',
+    posted_at: '2026-11-29',
+    is_government: false,
+    sector: 'private',
+    profession: 'hr',
+  },
 ];
+
+const POSTED_JOBS_KEY = 'careerlens_posted_jobs';
+
+export function getPostedJobs() {
+  try {
+    const raw = typeof localStorage !== 'undefined' ? localStorage.getItem(POSTED_JOBS_KEY) : null;
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+export function savePostedJob(jobData) {
+  try {
+    const existing = getPostedJobs();
+    const newJob = {
+      ...jobData,
+      id: `posted-${Date.now()}`,
+      status: 'active',
+      posted_at: new Date().toISOString().slice(0, 10),
+      source: 'private',
+      is_government: false,
+      sector: jobData.location_type === 'remote' ? 'remote' : 'private',
+      country: jobData.location_type === 'remote' ? 'Remote Worldwide' : 'Bangladesh',
+    };
+    const updated = [newJob, ...existing];
+    localStorage.setItem(POSTED_JOBS_KEY, JSON.stringify(updated));
+    return newJob;
+  } catch {
+    return null;
+  }
+}
+
+export function getAllAvailableJobs(extraExternalJobs = []) {
+  const posted = getPostedJobs();
+  const seenIds = new Set();
+  const merged = [];
+  for (const j of [...posted, ...mockJobs, ...(extraExternalJobs || [])]) {
+    if (j && j.id && !seenIds.has(j.id)) {
+      seenIds.add(j.id);
+      merged.push(j);
+    }
+  }
+  return merged;
+}
+
+const SEARCH_STOP_WORDS = new Set([
+  'and', 'or', 'in', 'of', 'for', 'the', 'at', 'to', 'a', 'an', 'on', 'with',
+  'non', 'general', 'affairs', 'services', 'service', 'sector', 'sectors',
+  'cadre', 'cadres', 'grade', '9th', '10th', 'social', 'heavy', 'institutes',
+  'bodies', 'autonomous', 'jobs', 'job', 'bangladesh', 'bd'
+]);
+
+const SEARCH_SYNONYMS = {
+  it: ['software', 'developer', 'react', 'python', 'java', 'node', 'cloud', 'devops', 'telecom', 'network', 'cyber', 'sqa', 'ict', 'programmer', 'frontend', 'backend', 'full stack'],
+  telecommunication: ['telecom', 'network', 'rf', '4g', '5g', 'robi', 'grameenphone', 'banglalink', 'btcl', 'signal', 'fiber', 'software'],
+  software: ['developer', 'engineer', 'frontend', 'backend', 'react', 'python', 'java', 'node', 'programmer', 'sqa', 'devops'],
+  accounting: ['accountant', 'accounting', 'finance', 'tax', 'vat', 'audit', 'chartered', 'acca', 'payroll', 'treasury', 'budget'],
+  finance: ['finance', 'accountant', 'accounting', 'bank', 'nbfi', 'tax', 'audit', 'credit', 'treasury', 'investment', 'mto'],
+  marketing: ['marketing', 'sales', 'brand', 'digital marketing', 'seo', 'growth', 'territory', 'business development', 'mpo', 'commercial', 'key account'],
+  sales: ['sales', 'marketing', 'territory', 'mpo', 'business development', 'key account', 'commercial', 'dealer', 'fmcg'],
+  commercial: ['commercial', 'sales', 'marketing', 'supply chain', 'procurement', 'import', 'export', 'logistics'],
+  engineer: ['engineer', 'engineering', 'civil', 'electrical', 'mechanical', 'eee', 'ipe', 'architect', 'autocad', 'etabs', 'substation', 'sub-assistant'],
+  engineering: ['engineer', 'engineering', 'civil', 'electrical', 'mechanical', 'eee', 'ipe', 'software', 'textile', 'industrial'],
+  architect: ['architect', 'architecture', 'autocad', 'revit', 'civil', 'interior', 'design'],
+  garments: ['garment', 'textile', 'merchandis', 'apparel', 'rmg', 'dyeing', 'spinning', 'knit', 'woven', 'aql', 'denim'],
+  textile: ['textile', 'garment', 'merchandis', 'apparel', 'rmg', 'dyeing', 'spinning', 'knit', 'woven', 'fabric'],
+  merchandising: ['merchandis', 'garment', 'textile', 'apparel', 'rmg', 'costing', 'buyer'],
+  bank: ['bank', 'mto', 'probationary', 'credit', 'assistant director', 'senior officer', 'fintech', 'nbfi', 'branch', 'loan', 'idlc'],
+  nbfi: ['bank', 'nbfi', 'idlc', 'credit', 'finance', 'lease'],
+  government: ['government', 'bcs', 'teletalk', 'bangladesh bank', 'bpsc', 'cadre', 'ministry', 'public', 'doict', 'pgcb', 'desco', 'pwd', 'railway', 'dpe', 'assistant engineer'],
+  govt: ['government', 'bcs', 'teletalk', 'bangladesh bank', 'bpsc', 'cadre', 'ministry', 'public', 'doict', 'pgcb', 'desco', 'pwd', 'railway'],
+  bcs: ['bcs', 'cadre', 'government', 'bpsc', 'teletalk', 'magistrate', 'assistant surgeon', 'lecturer'],
+  medical: ['medical', 'doctor', 'mbbs', 'nurse', 'hospital', 'surgeon', 'pharma', 'clinical', 'health', 'epidemiolog'],
+  pharmaceuticals: ['pharma', 'cgmp', 'dgda', 'hplc', 'mpo', 'medical', 'pharmacist', 'quality assurance', 'square', 'incepta'],
+  pharma: ['pharma', 'cgmp', 'dgda', 'mpo', 'medical', 'pharmacist', 'square', 'incepta'],
+  ngo: ['ngo', 'development', 'brac', 'undp', 'icddr', 'save the children', 'humanitarian', 'm&e', 'field', 'donor', 'project coordinator'],
+  development: ['ngo', 'development', 'brac', 'save the children', 'humanitarian', 'm&e', 'research', 'business development'],
+  supply: ['supply chain', 'logistics', 'procurement', 'sourcing', 'import', 'export', 'warehouse', 'inventory'],
+  chain: ['supply chain', 'logistics', 'procurement', 'warehouse', 'inventory'],
+  education: ['lecturer', 'professor', 'teacher', 'faculty', 'academic', 'university', 'college', 'school', 'instructor', 'educat', 'curriculum', 'dpe', 'ntrca'],
+  training: ['teacher', 'lecturer', 'professor', 'trainer', 'academic', 'education', 'school', 'university'],
+  lecturer: ['lecturer', 'professor', 'faculty', 'academic', 'university', 'college', 'teacher'],
+  teacher: ['teacher', 'lecturer', 'school', 'educat', 'primary', 'pedagogy', 'curriculum'],
+  professor: ['professor', 'lecturer', 'faculty', 'academic', 'university', 'research'],
+  hospitality: ['hospitality', 'hotel', 'tourism', 'travel', 'front office', 'guest', 'sonargaon', 'culinary', 'f&b'],
+  travel: ['travel', 'tourism', 'hospitality', 'hotel', 'gds', 'ticketing', 'sharetrip'],
+  tourism: ['tourism', 'travel', 'hospitality', 'hotel', 'front office'],
+  agro: ['agro', 'agricult', 'agronom', 'crop', 'food', 'fisheries', 'livestock', 'poultry', 'kazi', 'aci', 'pran'],
+  plant: ['agro', 'agronom', 'crop', 'plant', 'mechanical', 'power'],
+  animal: ['agro', 'livestock', 'poultry', 'veterinary', 'kazi'],
+  fisheries: ['fisheries', 'aquaculture', 'agro', 'food'],
+  food: ['food', 'haccp', 'iso 22000', 'nutrition', 'agro', 'pran', 'kazi'],
+  design: ['design', 'ui/ux', 'figma', 'graphic', 'photoshop', 'illustrator', 'motion', 'video', 'architect'],
+  creative: ['design', 'graphic', 'creative', 'multimedia', 'motion', 'video', 'photoshop', 'ui/ux'],
+  multimedia: ['multimedia', 'video', 'motion', 'after effects', 'graphic', 'design', 'media'],
+  law: ['law', 'legal', 'llb', 'llm', 'advocate', 'judge', 'judicial', 'contract', 'compliance', 'vetting'],
+  legal: ['legal', 'law', 'llb', 'llm', 'advocate', 'judge', 'contract', 'compliance'],
+  customer: ['customer', 'support', 'bpo', 'call center', 'helpdesk', 'crm', 'genex', 'daraz'],
+  bpo: ['bpo', 'customer', 'support', 'call center', 'genex'],
+  support: ['support', 'customer', 'bpo', 'helpdesk', 'technical support'],
+  hr: ['hr', 'human resource', 'talent', 'recruit', 'payroll', 'people', 'hrbp', 'admin'],
+  research: ['research', 'scientist', 'epidemiolog', 'icddr', 'm&e', 'data', 'professor', 'lecturer'],
+  data: ['data', 'analytics', 'scientist', 'machine learning', 'sql', 'python', 'power bi', 'forecasting'],
+  media: ['media', 'journal', 'reporter', 'editor', 'content', 'digital', 'daily star', 'public relations'],
+  power: ['power', 'energy', 'desco', 'summit power', 'pgcb', 'substation', 'electrical', 'power bi'],
+  energy: ['energy', 'power', 'desco', 'summit', 'electrical', 'solar'],
+};
+
+function termMatches(text, term) {
+  if (!term) return false;
+  // Require word boundary match for short tokens/abbreviations so 'it'/'ca'/'hr' never match substrings inside words
+  if (term.length <= 4) {
+    const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return new RegExp(`\\b${escaped}\\b`, 'i').test(text);
+  }
+  return text.includes(term);
+}
+
+function normalizeQueryTokens(rawQuery) {
+  const cleaned = rawQuery
+    .toLowerCase()
+    .replace(/[/&(),.\-_+:]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  const tokens = cleaned
+    .split(' ')
+    .filter((t) => t.length >= 2 && !SEARCH_STOP_WORDS.has(t));
+  return { cleaned, tokens };
+}
+
+function scoreSearchQuery(job, rawQuery) {
+  const q = rawQuery.toLowerCase().trim();
+  if (!q) return { matched: true, relevance: 0 };
+
+  const headerText = `${job.title} ${job.department || ''} ${job.profession || ''}`.toLowerCase();
+  const searchable = `${headerText} ${job.company_name} ${job.description} ${(job.required_skills || []).join(' ')} ${(job.preferred_skills || []).join(' ')} ${job.location || ''} ${job.sector || ''}`.toLowerCase();
+
+  // Direct full-phrase match
+  if (termMatches(searchable, q)) {
+    return { matched: true, relevance: termMatches(headerText, q) ? 80 : 50 };
+  }
+
+  const { tokens } = normalizeQueryTokens(rawQuery);
+  if (tokens.length === 0) return { matched: true, relevance: 0 };
+
+  let matchedTokenCount = 0;
+  let synonymHits = 0;
+  let headerBonus = 0;
+
+  for (const tok of tokens) {
+    if (termMatches(searchable, tok)) {
+      matchedTokenCount += 1;
+      if (termMatches(headerText, tok)) headerBonus += 15;
+      continue;
+    }
+    const aliases = SEARCH_SYNONYMS[tok];
+    if (aliases && aliases.some((alias) => termMatches(searchable, alias))) {
+      matchedTokenCount += 1;
+      synonymHits += 1;
+      if (aliases.some((alias) => termMatches(headerText, alias))) headerBonus += 8;
+      continue;
+    }
+    if (tok === 'government' || tok === 'govt' || tok === 'bcs') {
+      if (job.is_government) {
+        matchedTokenCount += 1;
+        synonymHits += 1;
+        headerBonus += 10;
+      }
+    }
+  }
+
+  if (matchedTokenCount === 0) {
+    return { matched: false, relevance: 0 };
+  }
+
+  const isCompoundCategory = /[/&(),]/.test(rawQuery);
+  if (tokens.length === 1 || isCompoundCategory) {
+    const score = matchedTokenCount * 20 + headerBonus - synonymHits * 2;
+    return { matched: true, relevance: Math.max(5, score) };
+  }
+
+  const requiredMin = tokens.length <= 2 ? tokens.length : Math.ceil(tokens.length * 0.6);
+  if (matchedTokenCount >= requiredMin) {
+    const score = matchedTokenCount * 25 + headerBonus - synonymHits * 3;
+    return { matched: true, relevance: Math.max(5, score) };
+  }
+
+  return { matched: false, relevance: 0 };
+}
+
+/**
+ * Filter and rank jobs for a user.
+ * When userSkills is empty (no CV uploaded), match_score is 0 (no fake CV suggestions).
+ */
+export function getMatchingJobs(userSkills = [], filters = {}, extraExternalJobs = []) {
+  const hasCVSkills = Array.isArray(userSkills) && userSkills.length > 0;
+  const normUserSkills = hasCVSkills ? userSkills.map((s) => s.toLowerCase()) : [];
+  const allJobs = getAllAvailableJobs(extraExternalJobs);
+
+  return allJobs
+    .map((job) => {
+      if (job.status && job.status !== 'active') return null;
+
+      // Job Type (Full-time, Part-time, Internship, etc.)
+      if (filters.type && filters.type !== 'all' && job.job_type !== filters.type) return null;
+
+      // Location Mode (Onsite, Remote, Hybrid)
+      if (filters.location_type && filters.location_type !== 'all' && job.location_type !== filters.location_type) return null;
+
+      // Experience Level (Entry/Fresher, Junior, Mid, Senior)
+      if (filters.experience_level && filters.experience_level !== 'all' && job.experience_level !== filters.experience_level) return null;
+
+      // Sector / Job Nature (Government, Private, Remote)
+      if (filters.sector && filters.sector !== 'all') {
+        if (filters.sector === 'government' && !job.is_government) return null;
+        if (filters.sector === 'private' && (job.is_government || job.location_type === 'remote')) return null;
+        if (filters.sector === 'remote' && job.location_type !== 'remote') return null;
+      }
+
+      if (filters.remote_only && job.location_type !== 'remote') return null;
+      if (filters.exclude_bangladesh && job.country === 'Bangladesh') return null;
+      if (filters.government_only && !job.is_government) return null;
+
+      // Division Filter
+      if (filters.division && filters.division !== 'all') {
+        if (filters.division === 'remote') {
+          if (job.location_type !== 'remote') return null;
+        } else {
+          const divLower = filters.division.toLowerCase();
+          const jobLoc = (job.location || '').toLowerCase();
+          const matchDiv = jobLoc.includes(divLower) || jobLoc.includes('nationwide') || jobLoc.includes('all districts');
+          if (!matchDiv) return null;
+        }
+      }
+
+      // Profession Dropdown Filter
+      if (filters.profession && filters.profession !== 'all') {
+        const prof = filters.profession.toLowerCase();
+        const searchable = `${job.title} ${job.department || ''} ${job.profession || ''} ${(job.required_skills || []).join(' ')}`.toLowerCase();
+
+        if (prof === 'teacher') {
+          if (!searchable.includes('teacher') && !searchable.includes('educat') && !searchable.includes('school')) return null;
+        } else if (prof === 'lecturer') {
+          if (!searchable.includes('lecturer') && !searchable.includes('faculty') && !searchable.includes('college')) return null;
+        } else if (prof === 'professor') {
+          if (!searchable.includes('professor') && !searchable.includes('faculty')) return null;
+        } else if (prof === 'researcher') {
+          if (!searchable.includes('research') && !searchable.includes('scientist') && !searchable.includes('epidemiolog') && !searchable.includes('monitoring')) return null;
+        } else if (prof === 'developer') {
+          if (!searchable.includes('developer') && !searchable.includes('software') && !searchable.includes('frontend') && !searchable.includes('backend') && !searchable.includes('programmer') && !searchable.includes('data scientist') && !searchable.includes('cybersecurity') && !searchable.includes('qa')) return null;
+        } else if (prof === 'engineer') {
+          if (!searchable.includes('engineer') && !searchable.includes('architect')) return null;
+        } else if (prof === 'accountant') {
+          if (!searchable.includes('account') && !searchable.includes('tax') && !searchable.includes('audit') && !searchable.includes('vat') && !searchable.includes('finance')) return null;
+        } else if (prof === 'hr') {
+          if (!searchable.includes('human resource') && !searchable.includes('hr') && !searchable.includes('talent') && !searchable.includes('recruit') && !searchable.includes('admin')) return null;
+        } else if (prof === 'banker') {
+          if (!searchable.includes('bank') && !searchable.includes('probationary officer') && !searchable.includes('credit') && !searchable.includes('assistant director') && !searchable.includes('nbfi')) return null;
+        } else if (prof === 'govt_officer') {
+          if (!job.is_government && !searchable.includes('bcs') && !searchable.includes('cadre') && !searchable.includes('magistrate')) return null;
+        } else if (prof === 'marketing') {
+          if (!searchable.includes('market') && !searchable.includes('sales') && !searchable.includes('brand') && !searchable.includes('commercial') && !searchable.includes('supply chain') && !searchable.includes('journal')) return null;
+        } else if (prof === 'merchandiser') {
+          if (!searchable.includes('merchandis') && !searchable.includes('garment') && !searchable.includes('textile') && !searchable.includes('apparel')) return null;
+        } else if (prof === 'doctor') {
+          if (!searchable.includes('doctor') && !searchable.includes('nurse') && !searchable.includes('medical') && !searchable.includes('pharma') && !searchable.includes('surgeon')) return null;
+        } else if (prof === 'legal') {
+          if (!searchable.includes('legal') && !searchable.includes('law') && !searchable.includes('judge') && !searchable.includes('magistrate')) return null;
+        } else if (prof === 'hospitality') {
+          if (!searchable.includes('hospitality') && !searchable.includes('hotel') && !searchable.includes('travel') && !searchable.includes('tourism')) return null;
+        } else if (prof === 'agro') {
+          if (!searchable.includes('agro') && !searchable.includes('agricult') && !searchable.includes('food') && !searchable.includes('fisheries')) return null;
+        } else if (prof === 'design') {
+          if (!searchable.includes('design') && !searchable.includes('ui/ux') && !searchable.includes('graphic') && !searchable.includes('video') && !searchable.includes('multimedia')) return null;
+        } else if (prof === 'customer_support') {
+          if (!searchable.includes('customer') && !searchable.includes('bpo') && !searchable.includes('support') && !searchable.includes('service')) return null;
+        } else {
+          if (!searchable.includes(prof)) return null;
+        }
+      }
+
+      // Quick Fresher / Internship filters
+      if (filters.fresher_only && job.experience_level !== 'entry') return null;
+      if (filters.internship_only && job.job_type !== 'internship') return null;
+
+      // Tokenized & Synonym-Aware Keyword Search
+      let searchRelevance = 0;
+      if (filters.search) {
+        const { matched, relevance } = scoreSearchQuery(job, filters.search);
+        if (!matched) return null;
+        searchRelevance = relevance;
+      }
+
+      // Only compute CV Match Score when a real CV / skill list is provided!
+      const allSkills = [...(job.required_skills || []), ...(job.preferred_skills || [])];
+      const matchedSkills = hasCVSkills
+        ? userSkills.filter((s) => allSkills.some((js) => js.toLowerCase() === s.toLowerCase()))
+        : [];
+      const missedRequired = hasCVSkills
+        ? (job.required_skills || []).filter((s) => !normUserSkills.includes(s.toLowerCase()))
+        : [];
+
+      let matchScore = 0;
+      if (hasCVSkills && allSkills.length > 0) {
+        const skillRatio = matchedSkills.length / Math.min(allSkills.length, 6);
+        matchScore = Math.min(96, Math.max(35, Math.round(skillRatio * 100)));
+      }
+
+      return {
+        ...job,
+        match_score: matchScore,
+        matched_skills: matchedSkills,
+        missing_skills: missedRequired,
+        _search_relevance: searchRelevance,
+      };
+    })
+    .filter(Boolean)
+    .sort((a, b) => {
+      if (b._search_relevance !== a._search_relevance) {
+        return b._search_relevance - a._search_relevance;
+      }
+      if (hasCVSkills && b.match_score !== a.match_score) {
+        return b.match_score - a.match_score;
+      }
+      return (b.posted_at || '').localeCompare(a.posted_at || '');
+    });
+}
 
 export const mockCompanies = [
   {
@@ -1982,141 +3189,6 @@ export const mockCompanies = [
     verified: true,
   }
 ];
-
-/**
- * Filter and get matching jobs for a user based on their skills, sector, profession, and division.
- */
-export function getMatchingJobs(userSkills = [], filters = {}) {
-  const normUserSkills = (userSkills || []).map((s) => s.toLowerCase());
-
-  return mockJobs
-    .filter((job) => {
-      if (job.status !== 'active') return false;
-
-      // Job Type (Full-time, Part-time, Internship, etc.)
-      if (filters.type && filters.type !== 'all' && job.job_type !== filters.type) return false;
-
-      // Location Mode (Onsite, Remote, Hybrid)
-      if (filters.location_type && filters.location_type !== 'all' && job.location_type !== filters.location_type) return false;
-
-      // Experience Level (Entry/Fresher, Junior, Mid, Senior)
-      if (filters.experience_level && filters.experience_level !== 'all' && job.experience_level !== filters.experience_level) return false;
-
-      // Sector / Job Nature (Government, Private, Remote)
-      if (filters.sector && filters.sector !== 'all') {
-        if (filters.sector === 'government' && !job.is_government) return false;
-        if (filters.sector === 'private' && (job.is_government || job.location_type === 'remote')) return false;
-        if (filters.sector === 'remote' && job.location_type !== 'remote') return false;
-      }
-
-      if (filters.remote_only && job.location_type !== 'remote') return false;
-      if (filters.exclude_bangladesh && job.country === 'Bangladesh') return false;
-      if (filters.government_only && !job.is_government) return false;
-
-      // Division Filter
-      if (filters.division && filters.division !== 'all') {
-        if (filters.division === 'remote') {
-          if (job.location_type !== 'remote') return false;
-        } else {
-          const divLower = filters.division.toLowerCase();
-          const jobLoc = (job.location || '').toLowerCase();
-          const matchDiv = jobLoc.includes(divLower) || jobLoc.includes('nationwide') || jobLoc.includes('all districts');
-          if (!matchDiv) return false;
-        }
-      }
-
-      // Profession Dropdown Filter
-      if (filters.profession && filters.profession !== 'all') {
-        const prof = filters.profession.toLowerCase();
-        const searchable = `${job.title} ${job.department || ''} ${job.profession || ''} ${(job.required_skills || []).join(' ')}`.toLowerCase();
-        
-        if (prof === 'teacher') {
-          if (!searchable.includes('teacher') && !searchable.includes('educator') && !searchable.includes('school')) return false;
-        } else if (prof === 'lecturer') {
-          if (!searchable.includes('lecturer') && !searchable.includes('faculty') && !searchable.includes('college')) return false;
-        } else if (prof === 'professor') {
-          if (!searchable.includes('professor') && !searchable.includes('faculty')) return false;
-        } else if (prof === 'researcher') {
-          if (!searchable.includes('research') && !searchable.includes('scientist') && !searchable.includes('epidemiolog')) return false;
-        } else if (prof === 'developer') {
-          if (!searchable.includes('developer') && !searchable.includes('software') && !searchable.includes('frontend') && !searchable.includes('backend') && !searchable.includes('programmer')) return false;
-        } else if (prof === 'engineer') {
-          if (!searchable.includes('engineer')) return false;
-        } else if (prof === 'accountant') {
-          if (!searchable.includes('account') && !searchable.includes('tax') && !searchable.includes('audit') && !searchable.includes('vat') && !searchable.includes('finance')) return false;
-        } else if (prof === 'hr') {
-          if (!searchable.includes('human resource') && !searchable.includes('hr') && !searchable.includes('talent acquisition') && !searchable.includes('recruitment')) return false;
-        } else if (prof === 'banker') {
-          if (!searchable.includes('bank') && !searchable.includes('probationary officer') && !searchable.includes('credit analyst') && !searchable.includes('assistant director')) return false;
-        } else if (prof === 'govt_officer') {
-          if (!job.is_government && !searchable.includes('bcs') && !searchable.includes('cadre') && !searchable.includes('magistrate')) return false;
-        } else if (prof === 'marketing') {
-          if (!searchable.includes('market') && !searchable.includes('sales') && !searchable.includes('brand') && !searchable.includes('commercial')) return false;
-        } else if (prof === 'merchandiser') {
-          if (!searchable.includes('merchandis') && !searchable.includes('garment') && !searchable.includes('textile') && !searchable.includes('apparel')) return false;
-        } else if (prof === 'doctor') {
-          if (!searchable.includes('doctor') && !searchable.includes('nurse') && !searchable.includes('medical') && !searchable.includes('pharma')) return false;
-        } else if (prof === 'legal') {
-          if (!searchable.includes('legal') && !searchable.includes('law') && !searchable.includes('judge') && !searchable.includes('magistrate')) return false;
-        } else {
-          if (!searchable.includes(prof)) return false;
-        }
-      }
-
-      // Quick Fresher / Internship filters
-      if (filters.fresher_only && job.experience_level !== 'entry') return false;
-      if (filters.internship_only && job.job_type !== 'internship') return false;
-
-      // Keyword Search
-      if (filters.search) {
-        const q = filters.search.toLowerCase().trim();
-        const searchable = `${job.title} ${job.company_name} ${job.description} ${(job.required_skills || []).join(' ')} ${job.department || ''} ${job.location || ''}`.toLowerCase();
-        
-        // Smart query aliases (e.g. "lecturer" matches jobs with Lecturer, Professor, College, Faculty)
-        let matchesQuery = searchable.includes(q);
-        if (!matchesQuery && q === 'lecturer') {
-          matchesQuery = searchable.includes('professor') || searchable.includes('academic') || searchable.includes('faculty');
-        } else if (!matchesQuery && q === 'teacher') {
-          matchesQuery = searchable.includes('school') || searchable.includes('educat') || searchable.includes('lecturer');
-        } else if (!matchesQuery && q === 'professor') {
-          matchesQuery = searchable.includes('lecturer') || searchable.includes('academic');
-        } else if (!matchesQuery && q === 'hr') {
-          matchesQuery = searchable.includes('human resource') || searchable.includes('talent');
-        }
-        
-        if (!matchesQuery) return false;
-      }
-
-      return true;
-    })
-    .map((job) => {
-      const allSkills = [...job.required_skills, ...(job.preferred_skills || [])];
-      const matchedSkills = (userSkills || []).filter((s) =>
-        allSkills.some((js) => js.toLowerCase() === s.toLowerCase())
-      );
-      const missedRequired = (job.required_skills || []).filter(
-        (s) => !normUserSkills.includes(s.toLowerCase())
-      );
-
-      // Score calculation
-      let matchScore = 55;
-      if (allSkills.length > 0 && userSkills && userSkills.length > 0) {
-        const skillRatio = matchedSkills.length / Math.min(allSkills.length, 6);
-        matchScore = Math.min(96, Math.max(40, Math.round(skillRatio * 100)));
-      } else if (job.is_government) {
-        // Government entry level matches are broader
-        matchScore = 75;
-      }
-
-      return {
-        ...job,
-        match_score: matchScore,
-        matched_skills: matchedSkills,
-        missing_skills: missedRequired,
-      };
-    })
-    .sort((a, b) => b.match_score - a.match_score);
-}
 
 export function getRemoteJobs(userSkills = []) {
   return getMatchingJobs(userSkills, { remote_only: true, exclude_bangladesh: true });

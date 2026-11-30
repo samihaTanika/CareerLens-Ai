@@ -654,8 +654,18 @@ export const mockScholarships = [
 
 /**
  * Match scholarships to a student profile or analyzed CV.
+ * Returns match_score: 0 when no CV/profile input is provided.
  */
 export function getMatchingScholarships(profile, filters = {}) {
+  const hasInputProfile = Boolean(
+    profile &&
+    (profile.experience_years !== undefined ||
+      (profile.skills && profile.skills.length > 0) ||
+      (profile.education && profile.education.length > 0) ||
+      profile.gpa ||
+      profile.ielts_score)
+  );
+
   const gpa = profile?.education?.[0]?.gpa || profile?.gpa || 3.5;
   const userIelts = profile?.ielts_score || profile?.ielts || null;
   const expYears = profile?.experience_years || (Array.isArray(profile?.experience) ? profile.experience.length : 0);
@@ -675,6 +685,10 @@ export function getMatchingScholarships(profile, filters = {}) {
       return true;
     })
     .map((sch) => {
+      if (!hasInputProfile) {
+        return { ...sch, match_score: 0 };
+      }
+
       let matchScore = 55; // Base eligibility score
 
       // GPA check

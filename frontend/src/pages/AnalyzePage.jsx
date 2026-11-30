@@ -4,6 +4,7 @@ import FileUpload from '../components/FileUpload';
 import Button from '../components/Button';
 import Card from '../components/Card';
 import { analyzeResume } from '../services/analysisService';
+import { saveLatestCVAnalysis } from '../utils/cvStorage';
 
 export default function AnalyzePage() {
   const navigate = useNavigate();
@@ -51,12 +52,8 @@ export default function AnalyzePage() {
       setCurrentStep(5);
       await new Promise((r) => setTimeout(r, 400));
 
-      // Save to localStorage so Scholarships, Jobs, and Chatbot have full access
-      try {
-        localStorage.setItem('careerlens_latest_analysis', JSON.stringify(result));
-      } catch (e) {
-        // Storage quota guard
-      }
+      // Save to localStorage so Scholarships, Jobs, History, and Chatbot use the real uploaded CV
+      saveLatestCVAnalysis(result);
 
       // Navigate to dashboard with analysis data
       navigate('/dashboard', { state: { analysis: result } });

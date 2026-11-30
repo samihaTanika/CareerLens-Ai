@@ -1,22 +1,32 @@
 import { useState } from 'react';
-import { useLocation, Link } from 'react-router-dom';
+import { useLocation, useNavigate, Link } from 'react-router-dom';
 import Card from '../components/Card';
 import ScoreGauge from '../components/ScoreGauge';
-import SkillTag from '../components/SkillTag';
 import Button from '../components/Button';
 import EmptyState from '../components/EmptyState';
 import ProfessionDropdown from '../components/ProfessionDropdown';
-import { mockAnalysisResult } from '../data/mockAnalysis';
+import { getLatestCVAnalysis, clearLatestCVAnalysis, isLegacyTestCV } from '../utils/cvStorage';
 
 export default function DashboardPage() {
   const location = useLocation();
+  const navigate = useNavigate();
+  const [cleared, setCleared] = useState(false);
 
-  // Get analysis data from navigation state, or fall back to our verified model result
-  const analysis = location.state?.analysis || mockAnalysisResult;
+  // Only show analysis for an actually uploaded CV (never fall back to fake mock data)
+  const navAnalysis = location.state?.analysis && !isLegacyTestCV(location.state.analysis)
+    ? location.state.analysis
+    : null;
+  const analysis = cleared ? null : (navAnalysis || getLatestCVAnalysis());
 
   const [selectedCategoryIndex, setSelectedCategoryIndex] = useState(0);
   const [activeTab, setActiveTab] = useState('overview'); // 'overview' | 'skills' | 'jobs'
   const [showAllCategories, setShowAllCategories] = useState(false);
+
+  const handleClearCV = () => {
+    clearLatestCVAnalysis();
+    setCleared(true);
+    navigate('/dashboard', { replace: true, state: {} });
+  };
 
   const formatText = (str) => {
     if (!str) return '';
@@ -28,9 +38,9 @@ export default function DashboardPage() {
       <div className="min-h-screen pt-28 pb-20 bg-[var(--color-bg-primary)]">
         <div className="page-container">
           <EmptyState
-            title="No Analysis Found"
-            description="Upload your CV to see your top 5 matched Bangladesh job categories and tailored career intelligence."
-            actionLabel="Upload CV"
+            title="No CV Analyzed Yet"
+            description="Upload your CV in PDF format to receive personalized Bangladesh career matches, skill gap roadmaps, and matched job suggestions. No suggestions are shown until you provide a CV."
+            actionLabel="Upload Your CV"
             actionTo="/analyze"
           />
         </div>
@@ -84,6 +94,14 @@ export default function DashboardPage() {
               Print / Save PDF
             </Button>
             <ProfessionDropdown variant="navbar" buttonLabel="Explore All 83 Roles" />
+            <button
+              type="button"
+              onClick={handleClearCV}
+              className="px-3 py-2 rounded-xl text-xs font-bold text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 transition-colors cursor-pointer"
+              title="Clear uploaded CV and reset suggestions"
+            >
+              Clear CV
+            </button>
             <Button variant="primary" size="sm" to="/analyze" id="dashboard-new-analysis">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="mr-1.5">
                 <line x1="12" y1="5" x2="12" y2="19" />
@@ -152,18 +170,6 @@ export default function DashboardPage() {
               <div className="p-4 rounded-xl bg-indigo-50/50 border border-indigo-100/70 text-sm leading-relaxed text-slate-700">
                 <span className="font-bold text-[var(--color-accent-primary)] mr-1.5">Executive Summary:</span>
                 {analysis.overall_summary}
-              </div>
-
-              {/* Extracted Skills Preview */}
-              <div>
-                <div className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">
-                  NLP Identified Skills
-                </div>
-                <div className="flex flex-wrap gap-1.5">
-                  {(cvSummary.extracted_skills || []).map((skill) => (
-                    <SkillTag key={skill} skill={skill} variant="neutral" />
-                  ))}
-                </div>
               </div>
             </div>
 

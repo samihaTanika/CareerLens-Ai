@@ -18,8 +18,8 @@ const features = [
   },
   {
     icon: '🔍',
-    title: '2,500+ Skills NLP Taxonomy',
-    description: 'Trained on 56 distinct domains covering Bangladesh-specific competencies (BNBC, cGMP, PPR, TallyPrime, BSTI) plus modern tech stacks.',
+    title: 'Multi-Industry Skill Matching',
+    description: 'Generalized across 57 Bangladesh domains covering Civil Service, Banking, Engineering, Teaching, RMG, Healthcare, Law, and Modern Tech.',
   },
   {
     icon: '🤖',
@@ -46,8 +46,8 @@ const steps = [
   },
   {
     num: '02',
-    title: 'Comprehensive Taxonomy Matching',
-    desc: 'Our algorithms match your capabilities across 80+ Bangladesh career sectors and 2,500+ skills, generating ATS readiness scores.',
+    title: 'Comprehensive Bangladesh Matching',
+    desc: 'Our algorithms match your capabilities across 83 Bangladesh career sectors (Govt, Private & Remote), generating ATS readiness scores.',
   },
   {
     num: '03',
@@ -129,22 +129,17 @@ export default function LandingPage() {
               </svg>
               Upload CV &amp; Discover Matches
             </Button>
-            <Button variant="secondary" size="lg" to="/dashboard" className="w-full sm:w-auto">
-              <span>⚡ View Interactive Demo</span>
+            <Button variant="secondary" size="lg" to="/jobs" className="w-full sm:w-auto">
+              <span>🔍 Browse All Jobs</span>
             </Button>
           </div>
 
           {/* Quick Metrics Bar */}
-          <div className="mt-14 pt-8 border-t border-slate-200/80 grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 max-w-4xl mx-auto text-center">
+          <div className="mt-14 pt-8 border-t border-slate-200/80 grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 max-w-3xl mx-auto text-center">
             <div className="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-2xs hover:border-indigo-300 transition-colors">
               <div className="text-2xl sm:text-3xl font-extrabold text-slate-900">83</div>
               <div className="text-xs text-slate-500 font-medium mt-1">BD Job Sectors</div>
               <div className="text-[11px] text-indigo-600 font-semibold mt-0.5">Govt &amp; Private</div>
-            </div>
-            <div className="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-2xs hover:border-indigo-300 transition-colors">
-              <div className="text-2xl sm:text-3xl font-extrabold text-slate-900">2,526</div>
-              <div className="text-xs text-slate-500 font-medium mt-1">NLP Skills Taxonomy</div>
-              <div className="text-[11px] text-emerald-600 font-semibold mt-0.5">56 Industry Domains</div>
             </div>
             <div className="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-2xs hover:border-indigo-300 transition-colors">
               <div className="text-2xl sm:text-3xl font-extrabold text-emerald-700">Top 20</div>
@@ -298,7 +293,7 @@ export default function LandingPage() {
               <p className="text-sm text-slate-600 mb-6 leading-relaxed">
                 Verified international remote positions paying in USD / EUR with flexible hours for engineering, design, and growth roles.
               </p>
-              <Button variant="secondary" size="sm" to="/jobs/remote" className="w-full">
+              <Button variant="secondary" size="sm" to="/jobs?sector=remote" className="w-full">
                 Browse Global Remote Jobs →
               </Button>
             </Card>
@@ -328,10 +323,10 @@ export default function LandingPage() {
                 <Button
                   variant="ghost"
                   size="lg"
-                  to="/dashboard"
+                  to="/jobs"
                   className="w-full sm:w-auto text-white hover:bg-white/10 border border-white/20"
                 >
-                  Explore Live Demo
+                  Browse Job Openings
                 </Button>
               </div>
             </div>

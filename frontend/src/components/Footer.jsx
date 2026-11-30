@@ -52,7 +52,7 @@ export default function Footer() {
                 { to: '/analyze', label: 'Upload CV' },
                 { to: '/dashboard', label: 'Career Dashboard' },
                 { to: '/jobs', label: 'Job Search' },
-                { to: '/jobs/remote', label: 'Remote Jobs' },
+                { to: '/jobs?sector=remote', label: 'Remote Jobs' },
                 { to: '/scholarships', label: 'Scholarships' },
                 { to: '/history', label: 'Analysis History' },
               ].map((link) => (

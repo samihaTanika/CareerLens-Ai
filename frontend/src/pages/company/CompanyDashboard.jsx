@@ -1,39 +1,14 @@
 import Card from '../../components/Card';
 import Button from '../../components/Button';
 import { useAuth } from '../../context/AuthContext';
-import { mockJobs } from '../../data/mockJobs';
+import { mockJobs, getPostedJobs } from '../../data/mockJobs';
 
 export default function CompanyDashboard() {
-  const { user, logout } = useAuth();
+  const { user } = useAuth();
   const profile = user?.profile || {};
 
-  // Simulate company's own jobs
-  const companyJobs = mockJobs.filter((j) => j.company_id === 'comp-001').concat([
-    {
-      id: 'my-job-001',
-      title: 'Junior Frontend Developer',
-      job_type: 'full-time',
-      location_type: 'onsite',
-      location: 'Dhaka, Bangladesh',
-      status: 'active',
-      posted_at: '2026-09-28',
-      application_deadline: '2026-11-01',
-      views_count: 145,
-      applications_count: 23,
-    },
-    {
-      id: 'my-job-002',
-      title: 'QA Automation Engineer',
-      job_type: 'full-time',
-      location_type: 'hybrid',
-      location: 'Dhaka, Bangladesh',
-      status: 'closed',
-      posted_at: '2026-08-15',
-      application_deadline: '2026-09-15',
-      views_count: 289,
-      applications_count: 67,
-    },
-  ]);
+  // Combine employer's posted jobs with company jobs
+  const companyJobs = [...getPostedJobs(), ...mockJobs.filter((j) => j.company_id === 'comp-001')];
 
   const activeJobs = companyJobs.filter((j) => j.status === 'active');
   const closedJobs = companyJobs.filter((j) => j.status === 'closed');

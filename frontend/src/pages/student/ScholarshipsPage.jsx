@@ -2,31 +2,25 @@ import { useState, useMemo } from 'react';
 import Card from '../../components/Card';
 import { useAuth } from '../../context/AuthContext';
 import { getMatchingScholarships, getScholarshipCountries, getScholarshipDegreeLevels } from '../../data/mockScholarships';
+import { getLatestCVAnalysis } from '../../utils/cvStorage';
 
 export default function ScholarshipsPage() {
   const { user } = useAuth();
   const rawProfile = user?.profile;
-  
+
   const analysisProfile = useMemo(() => {
-    try {
-      const stored = localStorage.getItem('careerlens_latest_analysis');
-      if (stored) {
-        const parsed = JSON.parse(stored);
-        return {
-          education: [{ gpa: 3.6 }],
-          gpa: 3.6,
-          experience_years: parsed.cv_summary?.experience_years || 2,
-          skills: parsed.cv_summary?.extracted_skills || [],
-          name: parsed.cv_summary?.name,
-        };
-      }
-    } catch {
-      // ignore
-    }
-    return null;
+    const parsed = getLatestCVAnalysis();
+    if (!parsed) return null;
+    return {
+      education: [{ gpa: 3.6 }],
+      gpa: 3.6,
+      experience_years: parsed.cv_summary?.experience_years ?? 0,
+      skills: parsed.cv_summary?.extracted_skills || [],
+      name: parsed.cv_summary?.name,
+    };
   }, []);
 
-  const profile = useMemo(() => rawProfile || analysisProfile || {}, [rawProfile, analysisProfile]);
+  const profile = useMemo(() => analysisProfile || rawProfile || {}, [analysisProfile, rawProfile]);
 
   const [enabled, setEnabled] = useState(profile.scholarship_search_enabled ?? true);
   const [search, setSearch] = useState('');
@@ -154,7 +148,7 @@ export default function ScholarshipsPage() {
             {/* Results count */}
             <p className="text-sm text-slate-500 font-medium">
               {scholarships.length} scholarship program{scholarships.length !== 1 ? 's' : ''} available
-              {user ? ' • Ranked by your academic & CV profile fit' : ''}
+              {(analysisProfile || user) ? ' • Ranked by your academic & CV profile fit' : ''}
             </p>
 
             {/* Scholarship Cards */}

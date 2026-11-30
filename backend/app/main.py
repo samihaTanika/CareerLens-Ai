@@ -14,7 +14,7 @@ from fastapi import FastAPI, File, UploadFile, HTTPException, Body
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from typing import Optional, List, Dict, Any
-from .nlp_engine import analyze_cv_complete, generate_chat_response, job_categories, skills_taxonomy
+from .nlp_engine import analyze_cv_complete, generate_chat_response, fetch_live_jobs_feed, job_categories, skills_taxonomy
 
 START_TIME = time.time()
 PUBLIC_BACKEND_URL = os.environ.get("RENDER_EXTERNAL_URL", "https://careerlens-backend-gy5k.onrender.com")
@@ -83,6 +83,7 @@ def root():
             "/api/ping",
             "/api/analyze",
             "/api/categories",
+            "/api/jobs",
             "/api/scholarships",
             "/api/chat",
             "/api/demo-analysis"
@@ -118,6 +119,14 @@ def get_demo_analysis():
 def get_categories():
     """Returns all 80+ Bangladesh job market taxonomy categories (Government + Private)."""
     return {"total": len(job_categories), "categories": job_categories}
+
+
+@app.get("/api/jobs")
+async def get_live_jobs(search: Optional[str] = "", limit: int = 12):
+    """Fetches live remote job listings from external public feeds to supplement BD openings."""
+    loop = asyncio.get_event_loop()
+    jobs = await loop.run_in_executor(None, lambda: fetch_live_jobs_feed(search or "", limit))
+    return {"total": len(jobs), "jobs": jobs}
 
 
 @app.get("/api/scholarships")

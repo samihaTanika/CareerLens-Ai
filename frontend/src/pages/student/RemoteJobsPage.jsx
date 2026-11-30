@@ -3,11 +3,12 @@ import Card from '../../components/Card';
 import Button from '../../components/Button';
 import { useAuth } from '../../context/AuthContext';
 import { getRemoteJobs } from '../../data/mockJobs';
+import { getLatestCVAnalysis } from '../../utils/cvStorage';
 
 export default function RemoteJobsPage() {
   const { user } = useAuth();
-  const rawSkills = user?.profile?.skills;
-  const userSkills = useMemo(() => rawSkills || [], [rawSkills]);
+  const latestCV = useMemo(() => getLatestCVAnalysis(), []);
+  const userSkills = useMemo(() => latestCV?.cv_summary?.extracted_skills || [], [latestCV]);
   const [search, setSearch] = useState('');
 
   const jobs = useMemo(() => {
