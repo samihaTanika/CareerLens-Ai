@@ -7,12 +7,12 @@
 export const mockAnalysisResult = {
   "id": "analysis-bd-001",
   "timestamp": "2026-10-29T18:36:16.355Z",
-  "resumeName": "Richard_Williams_CV.pdf",
+  "resumeName": "Candidate_CV.pdf",
   "resumeSize": 184320,
   "cv_summary": {
-    "name": "Richard Williams",
-    "email": "RichardWilliams@gmail.com",
-    "phone": "(770) 625-9669",
+    "name": "Tanvir Hasan",
+    "email": "tanvir.hasan@example.com",
+    "phone": "+880 1712345678",
     "education": "Master's Degree (BBA / Finance)",
     "universities": [
       "Louisiana State University"
@@ -1074,7 +1074,7 @@ export const mockAnalysisResult = {
 export const mockHistoryRecords = [
   {
     "id": "analysis-bd-001",
-    "fileName": "Richard_Williams_CV.pdf",
+    "fileName": "Tanvir_Hasan_CV.pdf",
     "analyzedAt": "2026-10-29T18:06:16.355Z",
     "overallScore": 88,
     "topRole": "Banking & Financial Services",

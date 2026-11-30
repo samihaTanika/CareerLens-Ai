@@ -66,15 +66,6 @@ export default function AnalyzePage() {
     }
   }, [file, loading, navigate]);
 
-  const handleQuickDemo = () => {
-    // Create a mock File object for demo
-    const mockFile = new File(['mock content'], 'Richard_Williams_CV.pdf', {
-      type: 'application/pdf',
-    });
-    setFile(mockFile);
-    setError('');
-  };
-
   return (
     <div className="min-h-screen pt-28 pb-20 bg-[var(--color-bg-primary)]">
       <div className="page-container max-w-4xl mx-auto">
@@ -94,22 +85,11 @@ export default function AnalyzePage() {
 
         {/* Upload Card */}
         <Card className="p-5 sm:p-8 md:p-10 mb-8 border border-slate-200/90 shadow-sm relative overflow-hidden bg-white">
-          <div className="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-slate-100 pb-5">
-            <div>
-              <h2 className="text-xl font-bold text-slate-900">Upload Your Resume (PDF)</h2>
-              <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
-                Maximum file size: 10MB • Standard single or multi-page PDF
-              </p>
-            </div>
-            {!file && !loading && (
-              <button
-                type="button"
-                onClick={handleQuickDemo}
-                className="text-xs font-semibold text-[var(--color-accent-primary)] hover:text-indigo-800 flex items-center gap-1.5 self-start sm:self-auto py-1.5 px-3 rounded-xl bg-indigo-50 border border-indigo-100 transition-colors cursor-pointer"
-              >
-                ⚡ Use Sample CV (Richard Williams)
-              </button>
-            )}
+          <div className="mb-6 border-b border-slate-100 pb-5">
+            <h2 className="text-xl font-bold text-slate-900">Upload Your Resume (PDF)</h2>
+            <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
+              Maximum file size: 10MB • Standard single or multi-page PDF
+            </p>
           </div>
 
           {!loading ? (

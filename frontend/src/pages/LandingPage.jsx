@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Button from '../components/Button';
 import Card from '../components/Card';
-import ProfessionDropdown from '../components/ProfessionDropdown';
 import CategoryBrowser from '../components/CategoryBrowser';
 import HotJobsShowcase from '../components/HotJobsShowcase';
 
@@ -86,8 +85,8 @@ export default function LandingPage() {
             Upload your CV to discover your <strong>Top 20 matched careers</strong> across Bangladesh (Civil Service, Banking, Tech, RMG, FMCG, Pharma), identify your skill gaps, and explore fully-funded study abroad scholarships.
           </p>
 
-          {/* BDJobs-Style Hero Search & Profession Selector Bar */}
-          <div className="max-w-4xl mx-auto mb-10 p-3 sm:p-4 rounded-2xl bg-white border border-slate-200/90 shadow-xl text-left animate-fade-in">
+          {/* Hero Job Search Bar */}
+          <div className="max-w-2xl mx-auto mb-10 p-3 sm:p-3.5 rounded-2xl bg-white border border-slate-200/90 shadow-xl text-left animate-fade-in">
             <div className="flex flex-col sm:flex-row items-stretch gap-2.5">
               {/* Keyword Input */}
               <div className="relative flex-1">
@@ -103,17 +102,6 @@ export default function LandingPage() {
                   }}
                   placeholder="Search by role or skill (e.g. BCS Admin, Full-Stack, Banking MTO)..."
                   className="w-full pl-9 pr-3 py-3 bg-slate-50 hover:bg-slate-50/80 focus:bg-white border border-slate-200 rounded-xl text-sm text-slate-800 placeholder-slate-400 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/10 transition-all font-medium"
-                />
-              </div>
-
-              {/* Profession Dropdown Button */}
-              <div className="sm:w-64 shrink-0">
-                <ProfessionDropdown
-                  variant="hero"
-                  buttonLabel="Browse Professions"
-                  onSelectProfession={(cat) => {
-                    navigate(`/jobs?search=${encodeURIComponent(cat.name)}&sector=${cat.is_government ? 'government' : 'private'}`);
-                  }}
                 />
               </div>
 
