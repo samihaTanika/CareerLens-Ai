@@ -1,12 +1,13 @@
 /**
- * Reusable Card component with soft soothing border and modern elevation.
+ * Reusable Card primitive styled with Linear-inspired hairline borders and calibrated surfaces.
  */
 export default function Card({ children, className = '', hover = false, id, ...props }) {
   return (
     <div
       className={`
-        bg-white border border-slate-200/75 rounded-2xl shadow-xs transition-all duration-200
-        ${hover ? 'hover:border-indigo-300 hover:shadow-md hover:-translate-y-0.5' : ''}
+        bg-[var(--color-bg-card)] border border-[var(--color-border-default)] rounded-xl
+        shadow-[var(--shadow-card)] transition-all duration-150
+        ${hover ? 'hover:border-[var(--color-border-strong)] hover:bg-[var(--color-bg-card-hover)] hover:shadow-[var(--shadow-card-hover)]' : ''}
         ${className}
       `}
       id={id}

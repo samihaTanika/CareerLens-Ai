@@ -891,7 +891,7 @@ export const mockJobs = [
     is_government: false,
     sector: 'remote',
   }
-,
+  ,
   {
     id: 'job-govt-009',
     company_id: 'comp-govt-bjsc',

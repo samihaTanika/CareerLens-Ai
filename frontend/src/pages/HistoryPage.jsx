@@ -47,7 +47,7 @@ export default function HistoryPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen pt-28 pb-20 bg-[var(--color-bg-primary)]">
+      <div className="min-h-screen pt-22 sm:pt-24 pb-20 bg-[var(--color-bg-primary)]">
         <div className="page-container">
           <LoadingSpinner message="Loading analysis history..." />
         </div>
@@ -56,12 +56,12 @@ export default function HistoryPage() {
   }
 
   return (
-    <div className="min-h-screen pt-28 pb-20 bg-[var(--color-bg-primary)]">
+    <div className="min-h-screen pt-22 sm:pt-24 pb-20 bg-[var(--color-bg-primary)]">
       <div className="page-container max-w-6xl mx-auto">
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8 animate-fade-in">
           <div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+            <h1 className="text-2xl sm:text-3xl font-semibold text-slate-900 tracking-tight">
               CV Analysis History
             </h1>
             <p className="text-sm text-slate-500 mt-1">

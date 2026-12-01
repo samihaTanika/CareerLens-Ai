@@ -64,19 +64,19 @@ export default function AnalyzePage() {
   }, [file, loading, navigate]);
 
   return (
-    <div className="min-h-screen pt-28 pb-20 bg-[var(--color-bg-primary)]">
+    <div className="min-h-screen pt-22 sm:pt-24 pb-20 bg-[var(--color-bg-primary)]">
       <div className="page-container max-w-4xl mx-auto">
         {/* Header */}
-        <div className="text-center mb-10 animate-fade-in">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-indigo-100 shadow-2xs text-xs font-semibold text-[var(--color-accent-primary)] mb-4">
-            <span className="w-2 h-2 rounded-full bg-[var(--color-accent-primary)] animate-pulse" />
-            AI Resume Analyzer • Bangladesh & Global Careers
+        <div className="text-center mb-8 sm:mb-10 animate-fade-in">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--color-bg-card)] border border-[var(--color-border-default)] text-[11px] font-mono-meta text-[var(--color-text-muted)] mb-4">
+            <span className="w-1.5 h-1.5 rounded-full bg-[var(--color-accent-primary)]" />
+            AI Resume Analyzer &middot; Bangladesh &amp; Global
           </div>
-          <h1 className="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight mb-4">
-            Discover Your <span className="gradient-text">Top Career Sectors</span>
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-[-0.03em] leading-[1.1] mb-4 linear-hero-headline">
+            Discover your top career sectors
           </h1>
-          <p className="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
-            Upload your CV in PDF format. Our NLP engine extracts your competencies, evaluates your academic background, and ranks your top 20 best-fit job categories across Bangladesh government & private sectors, plus higher study scholarships abroad.
+          <p className="text-sm sm:text-base text-[var(--color-text-muted)] max-w-2xl mx-auto leading-relaxed">
+            Upload your CV in PDF format. Our NLP engine extracts your competencies, evaluates your academic background, and ranks your top 20 best-fit job categories across Bangladesh public &amp; private sectors.
           </p>
         </div>
 
@@ -114,7 +114,7 @@ export default function AnalyzePage() {
                   size="lg"
                   onClick={handleAnalyze}
                   disabled={!file || loading}
-                  className="w-full sm:w-auto min-w-[260px] shadow-md shadow-indigo-500/20"
+                  className="w-full sm:w-auto sm:min-w-[260px]"
                 >
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mr-2">
                     <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
@@ -149,17 +149,15 @@ export default function AnalyzePage() {
                   return (
                     <div
                       key={st.title}
-                      className={`flex items-center gap-3.5 p-3.5 rounded-xl border transition-all ${
-                        isDone
+                      className={`flex items-center gap-3.5 p-3.5 rounded-xl border transition-all ${isDone
                           ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
                           : isCurrent
-                          ? 'bg-indigo-50 border-indigo-200 text-indigo-900 shadow-xs'
-                          : 'bg-slate-50 border-slate-100 text-slate-400 opacity-70'
-                      }`}
+                            ? 'bg-indigo-50 border-indigo-200 text-indigo-900 shadow-xs'
+                            : 'bg-slate-50 border-slate-100 text-slate-400 opacity-70'
+                        }`}
                     >
-                      <div className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${
-                        isDone ? 'bg-emerald-200 text-emerald-900' : isCurrent ? 'bg-indigo-600 text-white' : 'bg-slate-200 text-slate-600'
-                      }`}>
+                      <div className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${isDone ? 'bg-emerald-200 text-emerald-900' : isCurrent ? 'bg-indigo-600 text-white' : 'bg-slate-200 text-slate-600'
+                        }`}>
                         {isDone ? '✓' : idx + 1}
                       </div>
                       <div className="flex-1 min-w-0">

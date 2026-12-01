@@ -35,7 +35,7 @@ export default function DashboardPage() {
 
   if (!analysis || !analysis.top_categories || analysis.top_categories.length === 0) {
     return (
-      <div className="min-h-screen pt-28 pb-20 bg-[var(--color-bg-primary)]">
+      <div className="min-h-screen pt-22 sm:pt-24 pb-20 bg-[var(--color-bg-primary)]">
         <div className="page-container">
           <EmptyState
             title="No CV Analyzed Yet"
@@ -52,7 +52,7 @@ export default function DashboardPage() {
   const cvSummary = analysis.cv_summary || {};
 
   return (
-    <div className="min-h-screen pt-28 pb-20 bg-[var(--color-bg-primary)]">
+    <div className="min-h-screen pt-22 sm:pt-24 pb-20 bg-[var(--color-bg-primary)]">
       <div className="page-container space-y-8">
         {/* Top Header & Actions */}
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b border-slate-200/80 pb-6 animate-fade-in">
@@ -61,7 +61,7 @@ export default function DashboardPage() {
               <span className="w-2 h-2 rounded-full bg-emerald-600 animate-pulse" />
               NLP Analysis & AI Matching Complete
             </div>
-            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">
+            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-semibold text-slate-900 tracking-tight">
               Career Intelligence Dashboard
             </h1>
             <p className="text-sm text-slate-500 mt-1">
@@ -119,11 +119,11 @@ export default function DashboardPage() {
             <div className="lg:col-span-8 space-y-6">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div className="flex items-center gap-4">
-                  <div className="w-14 h-14 rounded-2xl bg-indigo-50 border border-indigo-100 flex items-center justify-center text-xl font-extrabold text-[var(--color-accent-primary)] shrink-0 shadow-2xs">
+                  <div className="w-14 h-14 rounded-2xl bg-indigo-50 border border-indigo-100 flex items-center justify-center text-xl font-semibold text-[var(--color-accent-primary)] shrink-0 shadow-2xs">
                     {(cvSummary.name || 'C').charAt(0)}
                   </div>
                   <div>
-                    <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900">
+                    <h2 className="text-xl sm:text-2xl font-semibold text-slate-900">
                       {cvSummary.name || 'Candidate Profile'}
                     </h2>
                     <div className="flex flex-wrap items-center gap-3 text-xs sm:text-sm text-slate-500 mt-1 font-medium">
@@ -205,7 +205,7 @@ export default function DashboardPage() {
                   Showing {showAllCategories ? analysis.top_categories.length : Math.min(5, analysis.top_categories.length)} of {analysis.top_categories.length} Sectors
                 </span>
               </div>
-              <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+              <h2 className="text-xl sm:text-2xl font-semibold text-slate-900 tracking-tight">
                 Matched Career Sectors in Bangladesh
               </h2>
               <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
@@ -233,11 +233,10 @@ export default function DashboardPage() {
           </div>
 
           {/* Clean Segmented Tab Strip */}
-          <div className={`grid gap-3 transition-all ${
-            showAllCategories
+          <div className={`grid gap-3 transition-all ${showAllCategories
               ? 'grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4'
               : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-5'
-          }`}>
+            }`}>
             {(showAllCategories ? analysis.top_categories : analysis.top_categories.slice(0, 5)).map((cat, idx) => {
               const actualIdx = analysis.top_categories.findIndex(c => (c.category_id || c.category_name) === (cat.category_id || cat.category_name));
               const isSelected = selectedCategoryIndex === (actualIdx !== -1 ? actualIdx : idx);
@@ -246,19 +245,17 @@ export default function DashboardPage() {
                   key={cat.category_id || idx}
                   type="button"
                   onClick={() => setSelectedCategoryIndex(actualIdx !== -1 ? actualIdx : idx)}
-                  className={`text-left p-4 rounded-2xl transition-all duration-200 relative cursor-pointer border ${
-                    isSelected
+                  className={`text-left p-4 rounded-2xl transition-all duration-200 relative cursor-pointer border ${isSelected
                       ? 'bg-white border-[var(--color-accent-primary)] ring-2 ring-indigo-500/20 shadow-sm -translate-y-0.5'
                       : 'bg-white border-slate-200/80 hover:border-slate-300 hover:bg-slate-50/50'
-                  }`}
+                    }`}
                 >
                   <div className="flex items-center justify-between mb-2">
                     <span
-                      className={`text-xs font-extrabold px-2.5 py-0.5 rounded-full ${
-                        isSelected
+                      className={`text-xs font-semibold px-2.5 py-0.5 rounded-full ${isSelected
                           ? 'bg-indigo-100 text-[var(--color-accent-primary)]'
                           : 'bg-slate-100 text-slate-600'
-                      }`}
+                        }`}
                     >
                       Rank #{cat.rank || idx + 1}
                     </span>
@@ -292,7 +289,7 @@ export default function DashboardPage() {
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-[var(--color-accent-primary)] hover:bg-indigo-50/70 border border-indigo-200 transition-all shadow-2xs cursor-pointer"
               >
                 <span>Explore All Top {analysis.top_categories.length} Bangladesh Career Sectors (Government & Private)</span>
-                <span className="px-2 py-0.5 rounded-md bg-indigo-100 text-xs font-extrabold text-[var(--color-accent-primary)]">
+                <span className="px-2 py-0.5 rounded-md bg-indigo-100 text-xs font-semibold text-[var(--color-accent-primary)]">
                   +{analysis.top_categories.length - 5} More
                 </span>
                 <span>▼</span>
@@ -319,7 +316,7 @@ export default function DashboardPage() {
                   {formatText(selectedCategory.demand_level || 'High')} Demand in BD
                 </span>
               </div>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+              <h2 className="text-2xl sm:text-3xl font-semibold text-slate-900 tracking-tight">
                 {selectedCategory.category_name}
               </h2>
               <p className="text-sm text-slate-600 mt-1.5 max-w-3xl leading-relaxed">
@@ -331,12 +328,12 @@ export default function DashboardPage() {
             <div className="p-4 rounded-2xl bg-slate-50 border border-slate-100 flex items-center gap-4 shrink-0">
               <div>
                 <div className="text-xs text-slate-400 font-semibold uppercase tracking-wider">Expected Salary in BD</div>
-                <div className="text-base sm:text-xl font-extrabold text-slate-900 mt-0.5">
+                <div className="text-base sm:text-xl font-semibold text-slate-900 mt-0.5">
                   ৳{selectedCategory.salary_range?.min?.toLocaleString()} - ৳{selectedCategory.salary_range?.max?.toLocaleString()}
                   <span className="text-xs font-normal text-slate-500"> / month</span>
                 </div>
               </div>
-              <div className="w-12 h-12 rounded-xl bg-indigo-100 text-[var(--color-accent-primary)] flex items-center justify-center text-lg font-extrabold shadow-2xs">
+              <div className="w-12 h-12 rounded-xl bg-indigo-100 text-[var(--color-accent-primary)] flex items-center justify-center text-lg font-semibold shadow-2xs">
                 {selectedCategory.match_percentage}%
               </div>
             </div>
@@ -353,11 +350,10 @@ export default function DashboardPage() {
                 key={tab.id}
                 type="button"
                 onClick={() => setActiveTab(tab.id)}
-                className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer border whitespace-nowrap shrink-0 ${
-                  activeTab === tab.id
+                className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer border whitespace-nowrap shrink-0 ${activeTab === tab.id
                     ? 'bg-indigo-50 text-[var(--color-accent-primary)] border-indigo-200 shadow-2xs'
                     : 'bg-white text-slate-600 border-transparent hover:bg-slate-50'
-                }`}
+                  }`}
               >
                 {tab.label}
               </button>
@@ -395,7 +391,7 @@ export default function DashboardPage() {
                   <h4 className="text-sm font-bold text-slate-900">Ready to search live openings?</h4>
                   <p className="text-xs text-slate-500 mt-0.5">Explore direct verified listings on leading job portals.</p>
                 </div>
-                <div className="flex items-center gap-3">
+                <div className="flex flex-wrap items-center gap-2.5">
                   {selectedCategory.application_links?.bdjobs && (
                     <a
                       href={selectedCategory.application_links.bdjobs}
@@ -490,15 +486,14 @@ export default function DashboardPage() {
                       return (
                         <span
                           key={skillName}
-                          className={`px-3 py-1 rounded-lg text-xs font-semibold border flex items-center gap-1.5 shadow-2xs ${
-                            priority === 'critical'
+                          className={`px-3 py-1 rounded-lg text-xs font-semibold border flex items-center gap-1.5 shadow-2xs ${priority === 'critical'
                               ? 'bg-white text-rose-800 border-rose-200'
                               : 'bg-white text-amber-800 border-amber-200'
-                          }`}
+                            }`}
                         >
                           <span>+ {skillName}</span>
                           {priority === 'critical' && (
-                            <span className="text-[10px] font-extrabold uppercase bg-rose-600 text-white px-1.5 py-0.2 rounded">
+                            <span className="text-[10px] font-semibold uppercase bg-rose-600 text-white px-1.5 py-0.2 rounded">
                               Req
                             </span>
                           )}
@@ -538,7 +533,7 @@ export default function DashboardPage() {
                 <h3 className="text-lg font-bold text-slate-900">
                   Live Openings in Bangladesh ({selectedCategory.active_jobs?.length || 0})
                 </h3>
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                   {selectedCategory.application_links?.bdjobs && (
                     <a
                       href={selectedCategory.application_links.bdjobs}
@@ -612,7 +607,7 @@ export default function DashboardPage() {
                           href={job.apply_url || selectedCategory.application_links?.bdjobs}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="px-4 py-1.5 rounded-xl gradient-bg text-white text-xs font-bold hover:opacity-90 transition-opacity ml-auto no-underline shadow-2xs"
+                          className="px-4 py-1.5 rounded-lg linear-cta text-xs font-bold hover:opacity-90 transition-opacity ml-auto no-underline shadow-2xs"
                         >
                           Apply Now ↗
                         </a>
@@ -631,7 +626,7 @@ export default function DashboardPage() {
                     href={selectedCategory.application_links?.bdjobs}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-block mt-3 px-4 py-2 rounded-xl gradient-bg text-white text-xs font-bold no-underline shadow-xs"
+                    className="inline-block mt-3 px-4 py-2 rounded-lg linear-cta text-xs font-bold no-underline shadow-xs"
                   >
                     View Live Postings on BDJobs ↗
                   </a>
@@ -651,7 +646,7 @@ export default function DashboardPage() {
                 <div className="inline-flex items-center gap-2 px-3 py-0.5 rounded-full bg-indigo-50 border border-indigo-200 text-[var(--color-accent-primary)] text-xs font-bold mb-1">
                   <span>🎓</span> Higher Education Grants Matched to Your CV
                 </div>
-                <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+                <h2 className="text-xl sm:text-2xl font-semibold text-slate-900 tracking-tight">
                   Top Recommended Scholarships for Higher Studies Abroad
                 </h2>
                 <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
@@ -680,7 +675,7 @@ export default function DashboardPage() {
                         {sch.funding_type || 'Fully Funded'}
                       </span>
                       <div className="text-right">
-                        <span className="text-xs font-extrabold text-[var(--color-accent-primary)]">
+                        <span className="text-xs font-semibold text-[var(--color-accent-primary)]">
                           {sch.match_score}% Fit
                         </span>
                       </div>
@@ -729,7 +724,7 @@ export default function DashboardPage() {
                         href={sch.application_url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="px-3 py-1 rounded-xl gradient-bg text-white text-xs font-bold hover:opacity-90 transition-opacity no-underline shadow-2xs"
+                        className="px-3 py-1 rounded-lg linear-cta text-xs font-bold hover:opacity-90 transition-opacity no-underline shadow-2xs"
                       >
                         Apply ↗
                       </a>
@@ -750,7 +745,7 @@ export default function DashboardPage() {
             <div className="flex items-center gap-4">
               <span className="text-3xl p-3 rounded-2xl bg-indigo-50 border border-indigo-100 shrink-0">🎓</span>
               <div>
-                <div className="text-base font-extrabold text-slate-900 group-hover:text-indigo-600 transition-colors">
+                <div className="text-base font-semibold text-slate-900 group-hover:text-indigo-600 transition-colors">
                   Verified Study Abroad Scholarships for Bangladeshi Students
                 </div>
                 <div className="text-xs sm:text-sm text-slate-500 mt-0.5">

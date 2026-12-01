@@ -1,14 +1,10 @@
 import { Link } from 'react-router-dom';
 
 /**
- * Reusable Button component with light, soothing variants.
+ * Reusable Button primitive styled after Linear's restrained high-contrast UI system.
  *
- * @param {'primary'|'secondary'|'ghost'|'danger'} variant
+ * @param {'primary'|'accent'|'secondary'|'ghost'|'danger'} variant
  * @param {'sm'|'md'|'lg'} size
- * @param {boolean} loading
- * @param {boolean} disabled
- * @param {string} to - If provided, renders as a Link
- * @param {string} href - If provided, renders as an anchor
  */
 export default function Button({
   children,
@@ -23,32 +19,34 @@ export default function Button({
   ...props
 }) {
   const baseStyles =
-    'inline-flex items-center justify-center gap-2 font-semibold rounded-xl transition-all duration-200 no-underline cursor-pointer select-none';
+    'inline-flex items-center justify-center gap-2 font-medium tracking-[-0.01em] rounded-lg transition-all duration-150 no-underline cursor-pointer select-none whitespace-nowrap';
 
   const variantStyles = {
     primary:
-      'gradient-bg text-white shadow-sm hover:opacity-95 hover:shadow-md hover:shadow-indigo-500/20 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed border-0',
+      'bg-[var(--color-cta-bg)] text-[var(--color-cta-text)] hover:bg-[var(--color-cta-hover)] border border-transparent shadow-xs active:scale-[0.985] disabled:opacity-45 disabled:cursor-not-allowed',
+    accent:
+      'bg-[var(--color-accent-primary)] text-white hover:bg-[var(--color-accent-primary-hover)] border border-transparent shadow-xs active:scale-[0.985] disabled:opacity-45 disabled:cursor-not-allowed',
     secondary:
-      'bg-white text-[var(--color-text-primary)] border border-slate-200 hover:bg-slate-50 hover:border-slate-300 shadow-xs active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed',
+      'bg-[var(--color-bg-card)] text-[var(--color-text-primary)] border border-[var(--color-border-default)] hover:bg-[var(--color-bg-secondary)] hover:border-[var(--color-border-strong)] active:scale-[0.985] disabled:opacity-45 disabled:cursor-not-allowed',
     ghost:
-      'bg-transparent text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:bg-slate-100/80 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed border-0',
+      'bg-transparent text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-bg-secondary)] active:scale-[0.985] disabled:opacity-45 disabled:cursor-not-allowed border border-transparent',
     danger:
-      'bg-red-50 text-red-700 border border-red-200 hover:bg-red-100 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed',
+      'bg-rose-500/10 text-rose-700 dark:text-rose-400 border border-rose-500/20 hover:bg-rose-500/15 active:scale-[0.985] disabled:opacity-45 disabled:cursor-not-allowed',
   };
 
   const sizeStyles = {
-    sm: 'px-3.5 py-1.5 text-xs',
-    md: 'px-5 py-2.5 text-sm',
-    lg: 'px-6 py-3 text-base',
+    sm: 'px-3 py-1.5 text-xs',
+    md: 'px-4 py-2 text-[13px]',
+    lg: 'px-5 py-2.5 text-sm',
   };
 
-  const classes = `${baseStyles} ${variantStyles[variant]} ${sizeStyles[size]} ${className}`;
+  const classes = `${baseStyles} ${variantStyles[variant] || variantStyles.primary} ${sizeStyles[size] || sizeStyles.md} ${className}`;
 
   const content = (
     <>
       {loading && (
-        <svg className="animate-spin w-4 h-4" viewBox="0 0 24 24" fill="none">
-          <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+        <svg className="animate-spin w-3.5 h-3.5" viewBox="0 0 24 24" fill="none">
+          <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="3.5" />
           <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
         </svg>
       )}

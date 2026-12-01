@@ -9,49 +9,49 @@ import HotJobsShowcase from '../../components/HotJobsShowcase';
 
 const PROFESSIONS = [
   { id: 'all', label: 'All Professions & Disciplines' },
-  { id: 'lecturer', label: '🏛️ Lecturer (College & University)' },
-  { id: 'professor', label: '🔬 Professor & Faculty' },
-  { id: 'teacher', label: '🎓 Teacher (School & Primary)' },
-  { id: 'researcher', label: '🧪 Researcher & Scientist' },
-  { id: 'developer', label: '💻 Software Engineer & Developer' },
-  { id: 'engineer', label: '⚙️ Engineer (Civil / Electrical / Mechanical)' },
-  { id: 'accountant', label: '💰 Accountant & Corporate Tax' },
-  { id: 'hr', label: '👥 HR & Talent Acquisition' },
-  { id: 'banker', label: '🏦 Banker (MTO / PO / Credit Analyst)' },
-  { id: 'govt_officer', label: '🏛️ BCS & Government Cadre' },
-  { id: 'marketing', label: '📈 Marketing & Commercial Sales' },
-  { id: 'merchandiser', label: '👔 Garments & Textile Merchandiser' },
-  { id: 'doctor', label: '💊 Doctor, Nurse & Pharmacist' },
-  { id: 'legal', label: '⚖️ Legal Advisor & Magistrate' },
-  { id: 'hospitality', label: '🏨 Hospitality, Hotel & Tourism' },
-  { id: 'agro', label: '🌾 Agro, Food & Fisheries' },
-  { id: 'design', label: '🎨 Design, UI/UX & Multimedia' },
-  { id: 'customer_support', label: '🎧 Customer Support & BPO' },
+  { id: 'lecturer', label: 'Lecturer (College & University)' },
+  { id: 'professor', label: 'Professor & Faculty' },
+  { id: 'teacher', label: 'Teacher (School & Primary)' },
+  { id: 'researcher', label: 'Researcher & Scientist' },
+  { id: 'developer', label: 'Software Engineer & Developer' },
+  { id: 'engineer', label: 'Engineer (Civil / Electrical / Mechanical)' },
+  { id: 'accountant', label: 'Accountant & Corporate Tax' },
+  { id: 'hr', label: 'HR & Talent Acquisition' },
+  { id: 'banker', label: 'Banker (MTO / PO / Credit Analyst)' },
+  { id: 'govt_officer', label: 'BCS & Government Cadre' },
+  { id: 'marketing', label: 'Marketing & Commercial Sales' },
+  { id: 'merchandiser', label: 'Garments & Textile Merchandiser' },
+  { id: 'doctor', label: 'Doctor, Nurse & Pharmacist' },
+  { id: 'legal', label: 'Legal Advisor & Magistrate' },
+  { id: 'hospitality', label: 'Hospitality, Hotel & Tourism' },
+  { id: 'agro', label: 'Agro, Food & Fisheries' },
+  { id: 'design', label: 'Design, UI/UX & Multimedia' },
+  { id: 'customer_support', label: 'Customer Support & BPO' },
 ];
 
 const SECTORS = [
   { id: 'all', label: 'All Sectors & Job Nature' },
-  { id: 'government', label: '🏛️ Government Jobs (9th Grade)' },
-  { id: 'private', label: '💼 Private Enterprise' },
-  { id: 'remote', label: '🌍 Remote Worldwide' },
+  { id: 'government', label: 'Government Jobs (9th Grade)' },
+  { id: 'private', label: 'Private Enterprise' },
+  { id: 'remote', label: 'Remote Worldwide' },
 ];
 
 const DIVISIONS = [
-  { id: 'all', label: '📍 All Bangladesh (Nationwide)' },
-  { id: 'dhaka', label: '📍 Dhaka Division' },
-  { id: 'chattogram', label: '📍 Chattogram Division' },
-  { id: 'sylhet', label: '📍 Sylhet Division' },
-  { id: 'khulna', label: '📍 Khulna Division' },
-  { id: 'rajshahi', label: '📍 Rajshahi Division' },
-  { id: 'barishal', label: '📍 Barishal Division' },
-  { id: 'rangpur', label: '📍 Rangpur Division' },
-  { id: 'mymensingh', label: '📍 Mymensingh Division' },
-  { id: 'remote', label: '🌍 Remote / Overseas' },
+  { id: 'all', label: 'All Bangladesh (Nationwide)' },
+  { id: 'dhaka', label: 'Dhaka Division' },
+  { id: 'chattogram', label: 'Chattogram Division' },
+  { id: 'sylhet', label: 'Sylhet Division' },
+  { id: 'khulna', label: 'Khulna Division' },
+  { id: 'rajshahi', label: 'Rajshahi Division' },
+  { id: 'barishal', label: 'Barishal Division' },
+  { id: 'rangpur', label: 'Rangpur Division' },
+  { id: 'mymensingh', label: 'Mymensingh Division' },
+  { id: 'remote', label: 'Remote / Overseas' },
 ];
 
 const EXP_LEVELS = [
   { id: 'all', label: 'All Experience Levels' },
-  { id: 'entry', label: '🎓 Fresher / Entry-Level (0-1 yr)' },
+  { id: 'entry', label: 'Fresher / Entry-Level (0-1 yr)' },
   { id: 'junior', label: 'Junior (1-2 yrs)' },
   { id: 'mid', label: 'Mid-Level (2-4 yrs)' },
   { id: 'senior', label: 'Senior / Lead (5+ yrs)' },
@@ -62,7 +62,7 @@ const JOB_TYPES = [
   { id: 'full-time', label: 'Full-Time' },
   { id: 'part-time', label: 'Part-Time' },
   { id: 'contract', label: 'Contractual' },
-  { id: 'internship', label: '💼 Internship (Student-Friendly)' },
+  { id: 'internship', label: 'Internship (Student-Friendly)' },
 ];
 
 const SALARY_TIERS = [
@@ -220,30 +220,30 @@ export default function JobSearchPage() {
   );
 
   return (
-    <div className="min-h-screen pt-28 pb-20 bg-[var(--color-bg-primary)]">
-      <div className="page-container max-w-7xl mx-auto space-y-6">
+    <div className="min-h-screen pt-22 sm:pt-24 pb-20 bg-[var(--color-bg-primary)]">
+      <div className="page-container space-y-6">
         {/* Header */}
         <div className="animate-fade-in">
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
             <div>
-              <div className="inline-flex items-center gap-2 px-3 py-0.5 rounded-full bg-indigo-50 border border-indigo-200 text-[var(--color-accent-primary)] text-xs font-bold mb-1.5">
-                <span>🇧🇩</span> Bangladesh &amp; Global Career Navigator
-              </div>
-              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">
-                Verified Job Vacancies in Bangladesh
+              <span className="text-[11px] font-mono-meta uppercase tracking-wider text-[var(--color-accent-primary)] block mb-1">
+                Vacancies Directory
+              </span>
+              <h1 className="text-2xl sm:text-3xl font-semibold text-[var(--color-text-primary)] tracking-tight">
+                Bangladesh &amp; Global Job Search
               </h1>
-              <p className="text-xs sm:text-sm text-slate-500 mt-1">
-                Showing <span className="font-bold text-slate-800">{totalJobs > 0 ? startIndex + 1 : 0}–{Math.min(endIndex, totalJobs)}</span> of <span className="font-bold text-slate-800">{totalJobs}</span> matching positions
-                {userSkills.length > 0 ? ' • Ranked by your CV match score' : ''}
+              <p className="text-xs sm:text-[13px] text-[var(--color-text-muted)] mt-1">
+                Showing <span className="font-mono-meta font-medium text-[var(--color-text-primary)]">{totalJobs > 0 ? startIndex + 1 : 0}–{Math.min(endIndex, totalJobs)}</span> of <span className="font-mono-meta font-medium text-[var(--color-text-primary)]">{totalJobs}</span> positions
+                {userSkills.length > 0 ? ' · Ranked by uploaded CV alignment' : ''}
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
-              <Button variant="secondary" size="sm" to="/scholarships" className="text-xs sm:text-sm">
-                🎓 Study Abroad Scholarships (22)
+            <div className="flex flex-wrap items-center gap-2">
+              <Button variant="secondary" size="sm" to="/scholarships">
+                Scholarships (22)
               </Button>
-              <Button variant="primary" size="sm" to="/analyze" className="text-xs sm:text-sm">
-                ⚡ Upload CV for Matching
+              <Button variant="primary" size="sm" to="/analyze">
+                Upload CV
               </Button>
             </div>
           </div>
@@ -432,7 +432,7 @@ export default function JobSearchPage() {
         {/* Results Counter & Live Portal Aggregator Strip */}
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pt-1 text-xs sm:text-sm text-slate-500">
           <div>
-            Total Matching Jobs: <span className="font-extrabold text-slate-900">{totalJobs}</span>
+            Total Matching Jobs: <span className="font-semibold text-slate-900">{totalJobs}</span>
             {totalPages > 1 && (
               <span className="ml-2 text-slate-400">
                 (Page {currentPage} of {totalPages})
@@ -518,9 +518,8 @@ export default function JobSearchPage() {
               <Card
                 key={job.id}
                 hover
-                className={`p-6 border bg-white shadow-xs flex flex-col justify-between group transition-all ${
-                  job.is_government ? 'border-emerald-200/90' : 'border-slate-200'
-                }`}
+                className={`p-6 border bg-white shadow-xs flex flex-col justify-between group transition-all ${job.is_government ? 'border-emerald-200/90' : 'border-slate-200'
+                  }`}
               >
                 <div>
                   {/* Top Badges */}
@@ -550,7 +549,7 @@ export default function JobSearchPage() {
                     )}
 
                     {job.match_score > 0 && (
-                      <span className="ml-auto px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-indigo-50 text-[var(--color-accent-primary)] border border-indigo-200">
+                      <span className="ml-auto px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-50 text-[var(--color-accent-primary)] border border-indigo-200">
                         {job.match_score}% CV Match
                       </span>
                     )}
@@ -570,7 +569,7 @@ export default function JobSearchPage() {
                       <span>📍</span> {job.location}
                     </span>
                     {(job.salary_label || job.salary_min || job.salary_max) && (
-                      <span className="font-extrabold text-slate-800 flex items-center gap-1">
+                      <span className="font-semibold text-slate-800 flex items-center gap-1">
                         <span>💰</span> {formatSalary(job)}
                       </span>
                     )}
@@ -596,11 +595,10 @@ export default function JobSearchPage() {
                         return (
                           <span
                             key={skill}
-                            className={`px-2 py-0.5 rounded-md text-[11px] font-medium border ${
-                              isMatch
+                            className={`px-2 py-0.5 rounded-md text-[11px] font-medium border ${isMatch
                                 ? 'bg-emerald-50 text-emerald-800 border-emerald-300 font-bold'
                                 : 'bg-slate-50 text-slate-600 border-slate-200'
-                            }`}
+                              }`}
                           >
                             {skill}
                           </span>
@@ -642,11 +640,11 @@ export default function JobSearchPage() {
                     href={job.apply_url || `https://bdjobs.com/h/jobs/?txtKeyword=${encodeURIComponent(job.title)}`}
                     target="_blank"
                     rel="noreferrer"
-                    className="px-3.5 py-1.5 rounded-xl text-xs font-bold text-white bg-[var(--color-accent-primary)] hover:opacity-90 transition-opacity no-underline shadow-2xs inline-flex items-center gap-1.5"
+                    className="px-3 py-1.5 rounded-lg text-xs linear-cta no-underline inline-flex items-center gap-1.5"
                   >
                     <span>Apply via Portal</span>
-                    <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                    <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
                     </svg>
                   </a>
                 </div>
@@ -655,27 +653,26 @@ export default function JobSearchPage() {
           </div>
         )}
 
-        {/* Pagination Controls (Issue #4) */}
+        {/* Pagination Controls */}
         {totalPages > 1 && (
-          <div className="py-6 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-slate-200">
-            <div className="text-xs text-slate-500 font-medium">
-              Showing page <span className="font-bold text-slate-800">{currentPage}</span> of <span className="font-bold text-slate-800">{totalPages}</span> ({totalJobs} total jobs)
+          <div className="py-6 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-[var(--color-border-default)]">
+            <div className="text-xs text-[var(--color-text-muted)] font-mono-meta">
+              Page {currentPage} of {totalPages} ({totalJobs} total)
             </div>
 
-            <div className="flex items-center gap-1.5">
+            <div className="flex flex-wrap items-center justify-center gap-1.5">
               {/* Previous Button */}
               <button
                 type="button"
                 onClick={() => handlePageChange(currentPage - 1)}
                 disabled={currentPage === 1}
-                className="px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition-all cursor-pointer flex items-center gap-1"
+                className="px-3 py-1.5 rounded-lg border border-[var(--color-border-default)] bg-[var(--color-bg-card)] text-xs font-medium text-[var(--color-text-primary)] hover:bg-[var(--color-bg-secondary)] disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer flex items-center gap-1"
               >
-                <span>&larr;</span> Previous
+                <span>&larr;</span> Prev
               </button>
 
               {/* Page Numbers */}
               {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => {
-                // Show first, last, and pages around current page
                 if (
                   page === 1 ||
                   page === totalPages ||
@@ -687,17 +684,16 @@ export default function JobSearchPage() {
                       key={page}
                       type="button"
                       onClick={() => handlePageChange(page)}
-                      className={`w-9 h-9 rounded-xl text-xs font-bold transition-all cursor-pointer border ${
-                        isActive
-                          ? 'bg-[#2a5992] text-white border-[#2a5992] shadow-2xs'
-                          : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
-                      }`}
+                      className={`w-8 h-8 rounded-lg text-xs font-mono-meta transition-colors cursor-pointer border ${isActive
+                          ? 'linear-cta border-transparent'
+                          : 'bg-[var(--color-bg-card)] text-[var(--color-text-secondary)] border-[var(--color-border-default)] hover:bg-[var(--color-bg-secondary)]'
+                        }`}
                     >
                       {page}
                     </button>
                   );
                 } else if (page === currentPage - 2 || page === currentPage + 2) {
-                  return <span key={page} className="px-1 text-slate-400 text-xs">...</span>;
+                  return <span key={page} className="px-1 text-[var(--color-text-faint)] text-xs">...</span>;
                 }
                 return null;
               })}
@@ -707,7 +703,7 @@ export default function JobSearchPage() {
                 type="button"
                 onClick={() => handlePageChange(currentPage + 1)}
                 disabled={currentPage === totalPages}
-                className="px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition-all cursor-pointer flex items-center gap-1"
+                className="px-3 py-1.5 rounded-lg border border-[var(--color-border-default)] bg-[var(--color-bg-card)] text-xs font-medium text-[var(--color-text-primary)] hover:bg-[var(--color-bg-secondary)] disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer flex items-center gap-1"
               >
                 Next <span>&rarr;</span>
               </button>

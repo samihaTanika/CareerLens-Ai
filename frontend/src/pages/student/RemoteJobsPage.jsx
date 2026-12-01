@@ -24,7 +24,7 @@ export default function RemoteJobsPage() {
   }, [userSkills, search]);
 
   return (
-    <div className="min-h-screen pt-28 pb-20 bg-[var(--color-bg-primary)]">
+    <div className="min-h-screen pt-22 sm:pt-24 pb-20 bg-[var(--color-bg-primary)]">
       <div className="page-container max-w-7xl mx-auto space-y-6">
         {/* Header */}
         <div className="animate-fade-in">
@@ -34,7 +34,7 @@ export default function RemoteJobsPage() {
                 <span className="w-2 h-2 rounded-full bg-emerald-600 animate-pulse" />
                 Remote Opportunities — Global Employers Hiring in Bangladesh
               </div>
-              <h1 className="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+              <h1 className="text-2xl sm:text-4xl font-semibold text-slate-900 tracking-tight">
                 🌍 Remote Jobs Worldwide
               </h1>
               <p className="text-sm text-slate-500 mt-1 max-w-2xl">
@@ -125,11 +125,10 @@ export default function RemoteJobsPage() {
                         return (
                           <span
                             key={skill}
-                            className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold border ${
-                              matched
+                            className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold border ${matched
                                 ? 'bg-emerald-50 text-emerald-800 border-emerald-200 shadow-2xs'
                                 : 'bg-slate-50 text-slate-600 border-slate-200'
-                            }`}
+                              }`}
                           >
                             {matched ? '✓ ' : ''}{skill}
                           </span>
@@ -141,24 +140,22 @@ export default function RemoteJobsPage() {
                   {/* Right: Match & Actions */}
                   <div className="flex flex-row lg:flex-col items-center lg:items-end justify-between lg:justify-center gap-3 pt-3 lg:pt-0 border-t lg:border-t-0 border-slate-100 shrink-0">
                     {job.match_score > 0 && (
-                      <div className={`text-center px-4 py-1.5 rounded-xl border ${
-                        job.match_score >= 70
+                      <div className={`text-center px-4 py-1.5 rounded-xl border ${job.match_score >= 70
                           ? 'bg-emerald-50 border-emerald-200'
                           : job.match_score >= 40
-                          ? 'bg-blue-50 border-blue-200'
-                          : 'bg-slate-100 border-slate-200'
-                      }`}>
-                        <div className={`text-lg font-extrabold ${
-                          job.match_score >= 70 ? 'text-emerald-800' :
-                          job.match_score >= 40 ? 'text-blue-800' : 'text-slate-700'
+                            ? 'bg-blue-50 border-blue-200'
+                            : 'bg-slate-100 border-slate-200'
                         }`}>
+                        <div className={`text-lg font-semibold ${job.match_score >= 70 ? 'text-emerald-800' :
+                            job.match_score >= 40 ? 'text-blue-800' : 'text-slate-700'
+                          }`}>
                           {job.match_score}%
                         </div>
                         <div className="text-[10px] font-semibold text-slate-500 uppercase tracking-wider">Match</div>
                       </div>
                     )}
 
-                    <div className="text-sm font-extrabold text-slate-900">
+                    <div className="text-sm font-semibold text-slate-900">
                       ${job.salary_min?.toLocaleString()} - ${job.salary_max?.toLocaleString()}
                       <span className="text-xs font-normal text-slate-500"> / year</span>
                     </div>
@@ -193,7 +190,7 @@ export default function RemoteJobsPage() {
                         href={job.apply_url || '#'}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="px-4 py-2 rounded-xl gradient-bg text-white text-xs font-bold hover:opacity-90 transition-all no-underline shadow-2xs"
+                        className="px-4 py-2 rounded-lg linear-cta text-xs font-bold hover:opacity-90 transition-all no-underline shadow-2xs"
                       >
                         Apply Now ↗
                       </a>

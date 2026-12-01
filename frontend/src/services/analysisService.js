@@ -53,7 +53,7 @@ export async function fetchLiveExternalJobs(search = '', limit = 12) {
  * @param {Function} onProgress - Callback for progression updates
  * @returns {Promise<Object>} Complete analysis with Top 20 BD job categories
  */
-export async function analyzeResume(resumeFile, onProgress = () => {}) {
+export async function analyzeResume(resumeFile, onProgress = () => { }) {
   if (!resumeFile) throw new Error('A CV or resume PDF is required');
 
   onProgress('extracting', 'Connecting to CareerLens AI Cloud Engine & uploading PDF...');

@@ -7,12 +7,25 @@
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <link rel="apple-touch-icon" href="/favicon.svg" />
-    <meta name="description" content="CareerLens AI — Intelligent CV matching for Bangladesh, global remote jobs, and higher study scholarships abroad." />
-    <meta name="theme-color" content="#4f46e5" />
+    <meta name="description" content="CareerLens AI — Precision career intelligence, Bangladesh job matching, remote opportunities, and study abroad scholarships." />
+    <meta name="theme-color" content="#f7f8f8" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
-    <title>CareerLens AI — Resume Matching, Remote Jobs & Study Abroad Scholarships</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300..800;1,14..32,300..800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <title>CareerLens AI — Precision Career Intelligence &amp; Job Search</title>
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('careerlens_theme');
+          if (t === 'dark') {
+            document.documentElement.classList.add('dark');
+            document.documentElement.setAttribute('data-theme', 'dark');
+            var m = document.querySelector('meta[name="theme-color"]');
+            if (m) m.setAttribute('content', '#08090a');
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

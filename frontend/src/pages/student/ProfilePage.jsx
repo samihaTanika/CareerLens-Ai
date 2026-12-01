@@ -62,12 +62,12 @@ export default function ProfilePage() {
   })();
 
   return (
-    <div className="min-h-screen pt-28 pb-20 bg-[var(--color-bg-primary)]">
+    <div className="min-h-screen pt-22 sm:pt-24 pb-20 bg-[var(--color-bg-primary)]">
       <div className="page-container max-w-4xl mx-auto space-y-6">
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 animate-fade-in">
           <div>
-            <h1 className="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+            <h1 className="text-2xl sm:text-4xl font-semibold text-slate-900 tracking-tight">
               My Student Profile
             </h1>
             <p className="text-sm text-slate-500 mt-1">
@@ -96,7 +96,7 @@ export default function ProfilePage() {
         <Card className="p-6 border border-slate-200 bg-white shadow-xs">
           <div className="flex items-center justify-between mb-2.5">
             <span className="text-sm font-bold text-slate-900">Profile Completeness</span>
-            <span className={`text-sm font-extrabold ${completeness >= 80 ? 'text-emerald-700' : completeness >= 50 ? 'text-amber-700' : 'text-rose-700'}`}>
+            <span className={`text-sm font-semibold ${completeness >= 80 ? 'text-emerald-700' : completeness >= 50 ? 'text-amber-700' : 'text-rose-700'}`}>
               {completeness}%
             </span>
           </div>

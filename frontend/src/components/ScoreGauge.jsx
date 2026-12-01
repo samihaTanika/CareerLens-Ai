@@ -34,7 +34,7 @@ export default function ScoreGauge({ score = 0, label = '', size = 150 }) {
             cy={center}
             r={radius}
             fill="none"
-            stroke="#e2e8f0"
+            stroke="var(--color-border-default)"
             strokeWidth={strokeWidth}
           />
           {/* Score arc */}
@@ -49,20 +49,20 @@ export default function ScoreGauge({ score = 0, label = '', size = 150 }) {
             strokeDasharray={circumference}
             strokeDashoffset={offset}
             style={{
-              transition: 'stroke-dashoffset 1.2s cubic-bezier(0.4, 0, 0.2, 1)',
+              transition: 'stroke-dashoffset 1.2s cubic-bezier(0.22, 1, 0.36, 1)',
             }}
           />
         </svg>
         {/* Center text */}
         <div className="absolute inset-0 flex flex-col items-center justify-center">
-          <span className="text-3xl font-extrabold text-slate-900 tracking-tight">{score}</span>
-          <span className="text-[11px] font-bold uppercase tracking-wider mt-0.5" style={{ color }}>
+          <span className="text-3xl font-semibold text-[var(--color-text-primary)] tracking-tight tabular-nums">{score}</span>
+          <span className="text-[11px] font-mono-meta uppercase tracking-wider mt-0.5" style={{ color }}>
             {scoreLabel}
           </span>
         </div>
       </div>
       {label && (
-        <span className="text-sm font-semibold text-slate-600">{label}</span>
+        <span className="text-xs font-medium text-[var(--color-text-muted)]">{label}</span>
       )}
     </div>
   );

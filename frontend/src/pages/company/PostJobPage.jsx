@@ -76,12 +76,12 @@ export default function PostJobPage() {
 
   if (submitted) {
     return (
-      <div className="min-h-screen pt-28 pb-20 flex items-center justify-center bg-[var(--color-bg-primary)]">
+      <div className="min-h-screen pt-22 sm:pt-24 pb-20 flex items-center justify-center bg-[var(--color-bg-primary)]">
         <Card className="p-10 max-w-lg text-center border border-emerald-200 bg-white shadow-md animate-scale-in">
           <div className="w-16 h-16 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto mb-4 text-3xl border border-emerald-100">
             ✓
           </div>
-          <h2 className="text-2xl font-extrabold text-slate-900 mb-2">
+          <h2 className="text-2xl font-semibold text-slate-900 mb-2">
             Job Opening Published!
           </h2>
           <p className="text-sm text-slate-600 mb-6 leading-relaxed">
@@ -108,14 +108,14 @@ export default function PostJobPage() {
   }
 
   return (
-    <div className="min-h-screen pt-28 pb-20 bg-[var(--color-bg-primary)]">
+    <div className="min-h-screen pt-22 sm:pt-24 pb-20 bg-[var(--color-bg-primary)]">
       <div className="page-container max-w-3xl mx-auto space-y-6">
         {/* Header */}
         <div className="animate-fade-in">
           <Button variant="ghost" size="sm" to="/company/dashboard" className="mb-3 text-slate-600 hover:text-slate-900">
             ← Back to Dashboard
           </Button>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+          <h1 className="text-2xl sm:text-3xl font-semibold text-slate-900 tracking-tight">
             📝 Post a New Job Opening
           </h1>
           <p className="text-sm text-slate-500 mt-1">
@@ -340,7 +340,7 @@ export default function PostJobPage() {
             </Button>
             <button
               type="submit"
-              className="px-6 py-2.5 rounded-xl gradient-bg text-white font-bold text-sm hover:opacity-95 transition-all shadow-xs cursor-pointer border-0"
+              className="px-6 py-2.5 rounded-lg linear-cta font-bold text-sm hover:opacity-95 transition-all shadow-xs cursor-pointer border-0"
             >
               Publish Job Opening
             </button>

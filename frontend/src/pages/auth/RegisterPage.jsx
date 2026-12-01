@@ -58,19 +58,19 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="min-h-screen pt-28 pb-20 flex items-center justify-center bg-[var(--color-bg-primary)]">
+    <div className="min-h-screen pt-22 sm:pt-24 pb-16 flex items-center justify-center bg-[var(--color-bg-primary)]">
       <div className="page-container max-w-md w-full mx-auto">
-        <div className="text-center mb-8 animate-fade-in">
-          <CareerLensLogo className="w-14 h-14 mx-auto mb-4 drop-shadow-md" />
-          <h1 className="text-3xl font-extrabold text-slate-900 mb-2 tracking-tight">
-            Create an Account
+        <div className="text-center mb-7 animate-fade-in">
+          <CareerLensLogo className="w-11 h-11 mx-auto mb-3.5" />
+          <h1 className="text-2xl sm:text-3xl font-semibold text-[var(--color-text-primary)] mb-1.5 tracking-tight">
+            Create an account
           </h1>
-          <p className="text-sm text-slate-500">
-            Join CareerLens AI to discover careers or hire top talent in Bangladesh
+          <p className="text-xs sm:text-sm text-[var(--color-text-muted)]">
+            Discover career matches or hire talent across Bangladesh
           </p>
         </div>
 
-        <Card className="p-8 border border-slate-200 bg-white shadow-sm animate-fade-in-up">
+        <Card className="p-6 sm:p-7 animate-fade-in-up">
           {/* Role Selector */}
           <div className="mb-6">
             <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2.5">
@@ -210,7 +210,7 @@ export default function RegisterPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3 rounded-xl gradient-bg text-white font-bold text-sm hover:opacity-95 transition-all disabled:opacity-50 shadow-2xs cursor-pointer border-0"
+              className="w-full py-2.5 rounded-lg linear-cta text-sm disabled:opacity-50 cursor-pointer border-0"
             >
               {loading ? 'Creating Account...' : `Register as ${role === 'company' ? 'Employer' : 'Student'}`}
             </button>

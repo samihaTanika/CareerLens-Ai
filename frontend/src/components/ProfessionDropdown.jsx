@@ -83,26 +83,24 @@ export default function ProfessionDropdown({
         <button
           type="button"
           onClick={() => setIsOpen(!isOpen)}
-          className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer border ${
+          className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-[13px] font-medium transition-colors cursor-pointer border ${
             isOpen
-              ? 'bg-indigo-50 text-[var(--color-accent-primary)] border-indigo-300 ring-2 ring-indigo-500/20'
-              : 'bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200'
+              ? 'bg-[var(--color-bg-secondary)] text-[var(--color-text-primary)] border-[var(--color-border-strong)]'
+              : 'bg-transparent hover:bg-[var(--color-bg-secondary)]/70 text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] border-transparent'
           }`}
-          title="Browse 83+ Bangladesh Professions (Govt & Private)"
+          title="Browse 83 Bangladesh Professions (Govt & Private)"
         >
-          <span className="text-sm">🎯</span>
-          <span className="hidden sm:inline">{buttonLabel}</span>
-          <span className="sm:hidden">Professions</span>
-          <span className="px-1.5 py-0.2 bg-indigo-100 text-[var(--color-accent-primary)] rounded-full text-[10px] font-extrabold">
+          <span>{buttonLabel}</span>
+          <span className="px-1.5 py-0.2 bg-[var(--color-bg-secondary)] text-[var(--color-text-muted)] rounded text-[10px] font-mono-meta border border-[var(--color-border-default)]">
             83
           </span>
           <svg
-            className={`w-3.5 h-3.5 transition-transform duration-200 text-slate-500 ${isOpen ? 'rotate-180' : ''}`}
+            className={`w-3.5 h-3.5 transition-transform duration-150 opacity-70 ${isOpen ? 'rotate-180' : ''}`}
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
           >
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M19 9l-7 7-7-7" />
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" />
           </svg>
         </button>
       )}
@@ -111,21 +109,18 @@ export default function ProfessionDropdown({
         <button
           type="button"
           onClick={() => setIsOpen(!isOpen)}
-          className="w-full flex items-center justify-between px-4 py-3 bg-white border border-slate-200 rounded-xl text-slate-700 text-sm font-semibold hover:border-indigo-400 hover:shadow-xs transition-all cursor-pointer"
+          className="w-full flex items-center justify-between px-3.5 py-2.5 bg-[var(--color-bg-card)] border border-[var(--color-border-default)] rounded-lg text-[var(--color-text-primary)] text-[13px] font-medium hover:border-[var(--color-border-strong)] transition-colors cursor-pointer"
         >
-          <div className="flex items-center gap-2.5">
-            <span className="text-base">💼</span>
-            <span className="text-slate-600">
-              {buttonLabel} <span className="text-xs text-indigo-600 font-bold">(83 BD Sectors)</span>
-            </span>
-          </div>
+          <span className="text-[var(--color-text-secondary)]">
+            {buttonLabel} <span className="text-[11px] font-mono-meta text-[var(--color-text-muted)] ml-1">(83 Sectors)</span>
+          </span>
           <svg
-            className={`w-4 h-4 text-slate-400 transition-transform ${isOpen ? 'rotate-180' : ''}`}
+            className={`w-4 h-4 text-[var(--color-text-muted)] transition-transform ${isOpen ? 'rotate-180' : ''}`}
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
           >
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" />
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.75" d="M19 9l-7 7-7-7" />
           </svg>
         </button>
       )}
@@ -134,50 +129,48 @@ export default function ProfessionDropdown({
         <button
           type="button"
           onClick={() => setIsOpen(!isOpen)}
-          className="inline-flex items-center gap-1.5 px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-bold text-slate-700 hover:border-indigo-300 transition-all cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[var(--color-bg-card)] border border-[var(--color-border-default)] rounded-lg text-xs font-medium text-[var(--color-text-primary)] hover:border-[var(--color-border-strong)] transition-colors cursor-pointer"
         >
-          <span>🎯 Select Profession</span>
-          <svg className="w-3.5 h-3.5 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" />
+          <span>Select Profession</span>
+          <svg className="w-3.5 h-3.5 text-[var(--color-text-muted)]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.75" d="M19 9l-7 7-7-7" />
           </svg>
         </button>
       )}
 
       {/* Dropdown Panel */}
       {isOpen && (
-        <div className="fixed sm:absolute inset-x-2 sm:inset-x-auto top-20 sm:top-full sm:left-0 sm:mt-2 z-50 w-auto sm:w-[580px] lg:w-[680px] bg-white rounded-2xl shadow-2xl border border-slate-200/90 overflow-hidden animate-fade-in flex flex-col max-h-[calc(100vh-100px)] sm:max-h-[520px]">
+        <div className="fixed sm:absolute inset-x-3 sm:inset-x-auto top-16 sm:top-full sm:left-0 sm:mt-2 z-50 w-auto sm:w-[560px] lg:w-[640px] bg-[var(--color-bg-elevated)] rounded-xl shadow-2xl border border-[var(--color-border-strong)] overflow-hidden animate-fade-in flex flex-col max-h-[calc(100dvh-84px)] sm:max-h-[500px]">
           {/* Header & Search */}
-          <div className="p-3.5 sm:p-4 bg-slate-50/90 border-b border-slate-200/80">
+          <div className="p-3.5 sm:p-4 bg-[var(--color-bg-secondary)] border-b border-[var(--color-border-default)]">
             <div className="flex items-center justify-between mb-2.5">
-              <div className="flex items-center gap-2">
-                <span className="text-base">🇧🇩</span>
-                <h3 className="text-sm font-extrabold text-slate-900 tracking-tight">
-                  Bangladesh Job Market Professions ({allJobCategories.length})
-                </h3>
-              </div>
-              <span className="text-[11px] text-slate-500 font-medium">
-                Government (15) • Private (68)
+              <h3 className="text-[13px] font-semibold text-[var(--color-text-primary)] tracking-tight">
+                Bangladesh Job Market Sectors ({allJobCategories.length})
+              </h3>
+              <span className="text-[11px] font-mono-meta text-[var(--color-text-muted)]">
+                Govt (15) / Private (68)
               </span>
             </div>
 
             {/* Search Input inside dropdown */}
             <div className="relative">
-              <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm">
-                🔍
-              </span>
+              <svg className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-[var(--color-text-muted)]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <circle cx="11" cy="11" r="8" strokeWidth="2" />
+                <path d="m21 21-4.3-4.3" strokeWidth="2" strokeLinecap="round" />
+              </svg>
               <input
                 ref={searchInputRef}
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search by role or skill (e.g., BCS Admin, Python, Credit Risk, Merchandiser)..."
-                className="w-full pl-9 pr-8 py-2 bg-white border border-slate-200 rounded-xl text-xs sm:text-sm text-slate-800 placeholder-slate-400 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/10 transition-all"
+                placeholder="Search by role or skill (e.g. BCS Admin, Python, Merchandiser)..."
+                className="w-full pl-9 pr-8 py-2 bg-[var(--color-bg-input)] border border-[var(--color-border-default)] rounded-lg text-xs sm:text-[13px] text-[var(--color-text-primary)] placeholder-[var(--color-text-muted)] outline-none focus:border-[var(--color-border-focus)] transition-colors"
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => setSearchQuery('')}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs p-1"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] text-xs p-1 cursor-pointer"
                 >
                   ✕
                 </button>
@@ -191,77 +184,82 @@ export default function ProfessionDropdown({
                   key={cluster.id}
                   type="button"
                   onClick={() => setActiveCluster(cluster.id)}
-                  className={`px-2.5 py-1 rounded-lg font-bold whitespace-nowrap transition-all cursor-pointer shrink-0 text-[11px] border ${
+                  className={`px-2.5 py-1 rounded-md font-medium whitespace-nowrap transition-colors cursor-pointer shrink-0 text-[11px] border ${
                     activeCluster === cluster.id
-                      ? 'bg-[var(--color-accent-primary)] text-white border-[var(--color-accent-primary)] shadow-2xs'
-                      : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-100'
+                      ? 'bg-[var(--color-cta-bg)] text-[var(--color-cta-text)] border-transparent'
+                      : 'bg-[var(--color-bg-card)] text-[var(--color-text-muted)] border-[var(--color-border-default)] hover:text-[var(--color-text-primary)]'
                   }`}
                 >
-                  <span>{cluster.icon}</span> {cluster.name} ({cluster.count})
+                  {cluster.name} <span className="opacity-70 font-mono-meta">({cluster.count})</span>
                 </button>
               ))}
             </div>
           </div>
 
           {/* Results List */}
-          <div className="overflow-y-auto p-2 sm:p-3 divide-y divide-slate-100 flex-1">
+          <div className="overflow-y-auto p-2 sm:p-3 flex-1 bg-[var(--color-bg-card)]">
             {filteredCategories.length === 0 ? (
               <div className="text-center py-10 px-4">
-                <span className="text-2xl">🔍</span>
-                <p className="text-xs sm:text-sm font-semibold text-slate-700 mt-2">
+                <p className="text-xs sm:text-sm font-medium text-[var(--color-text-primary)]">
                   No profession found matching &ldquo;{searchQuery}&rdquo;
                 </p>
-                <p className="text-xs text-slate-400 mt-1">
-                  Try searching for keywords like &ldquo;Software&rdquo;, &ldquo;BCS&rdquo;, &ldquo;Bank&rdquo;, or &ldquo;Engineer&rdquo;
+                <p className="text-xs text-[var(--color-text-muted)] mt-1">
+                  Try searching &ldquo;Software&rdquo;, &ldquo;BCS&rdquo;, &ldquo;Bank&rdquo;, or &ldquo;Engineer&rdquo;
                 </p>
               </div>
             ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                {filteredCategories.map((cat) => (
-                  <div
-                    key={cat.id}
-                    onClick={() => handleSelect(cat)}
-                    className="group p-2.5 rounded-xl border border-transparent hover:border-indigo-100 hover:bg-indigo-50/40 transition-all cursor-pointer flex flex-col justify-between"
-                  >
-                    <div>
-                      <div className="flex items-start justify-between gap-1.5 mb-1">
-                        <h4 className="text-xs font-bold text-slate-900 group-hover:text-indigo-600 transition-colors line-clamp-1">
-                          {cat.name}
-                        </h4>
-                        {cat.is_government ? (
-                          <span className="shrink-0 px-1.5 py-0.5 rounded text-[10px] font-extrabold bg-emerald-50 text-emerald-800 border border-emerald-200">
-                            🏛️ Govt
-                          </span>
-                        ) : (
-                          <span className="shrink-0 px-1.5 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-600">
-                            💼 Private
-                          </span>
-                        )}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                {filteredCategories.map((cat) => {
+                  const salText =
+                    cat.avg_salary_bdt && typeof cat.avg_salary_bdt === 'object'
+                      ? `৳${Number(cat.avg_salary_bdt.min).toLocaleString()} – ৳${Number(cat.avg_salary_bdt.max).toLocaleString()}`
+                      : String(cat.avg_salary_bdt || 'Market Competitive');
+
+                  return (
+                    <div
+                      key={cat.id}
+                      onClick={() => handleSelect(cat)}
+                      className="group p-2.5 rounded-lg border border-transparent hover:border-[var(--color-border-default)] hover:bg-[var(--color-bg-secondary)] transition-colors cursor-pointer flex flex-col justify-between"
+                    >
+                      <div>
+                        <div className="flex items-start justify-between gap-2 mb-1">
+                          <h4 className="text-xs font-medium text-[var(--color-text-primary)] group-hover:text-[var(--color-accent-primary)] transition-colors line-clamp-1">
+                            {cat.name}
+                          </h4>
+                          {cat.is_government ? (
+                            <span className="shrink-0 px-1.5 py-0.5 rounded text-[10px] font-mono-meta bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
+                              Govt
+                            </span>
+                          ) : (
+                            <span className="shrink-0 px-1.5 py-0.5 rounded text-[10px] font-mono-meta bg-[var(--color-bg-secondary)] text-[var(--color-text-muted)] border border-[var(--color-border-default)]">
+                              Private
+                            </span>
+                          )}
+                        </div>
+
+                        <div className="text-[11px] text-[var(--color-text-muted)] mb-1.5 truncate">
+                          {cat.sector}
+                        </div>
                       </div>
 
-                      <div className="flex items-center gap-1.5 text-[10px] text-slate-500 mb-1.5">
-                        <span>{cat.cluster_icon || '💼'}</span>
-                        <span className="truncate">{cat.sector}</span>
+                      <div className="flex items-center justify-between text-[11px] pt-1.5 border-t border-[var(--color-border-subtle)]">
+                        <span className="font-mono-meta text-[var(--color-text-secondary)] text-[10px]">
+                          {salText}
+                        </span>
+                        <span className="text-[var(--color-accent-primary)] font-medium text-[10px] inline-flex items-center gap-0.5">
+                          Explore &rarr;
+                        </span>
                       </div>
                     </div>
-
-                    <div className="flex items-center justify-between text-[11px] pt-1.5 border-t border-slate-100/80">
-                      <span className="font-bold text-slate-700 text-[10px]">
-                        💰 {cat.avg_salary_bdt}
-                      </span>
-                      <span className="text-indigo-600 font-bold group-hover:translate-x-0.5 transition-transform text-[10px] inline-flex items-center gap-0.5">
-                        View Jobs &rarr;
-                      </span>
-                    </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             )}
           </div>
 
           {/* Footer with BDJobs Link */}
-          <div className="p-2.5 px-4 bg-slate-50 border-t border-slate-200/80 flex items-center justify-between text-[11px] text-slate-500">
-            <span>Showing {filteredCategories.length} of {allJobCategories.length} categories</span>
+          <div className="p-2.5 px-4 bg-[var(--color-bg-secondary)] border-t border-[var(--color-border-default)] flex items-center justify-between text-[11px] text-[var(--color-text-muted)]">
+            <span className="font-mono-meta">{filteredCategories.length} / {allJobCategories.length} sectors</span>
             <div className="flex items-center gap-2">
               <a
                 href="https://bdjobs.com/h/"

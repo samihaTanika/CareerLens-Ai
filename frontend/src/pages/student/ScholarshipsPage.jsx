@@ -46,11 +46,11 @@ export default function ScholarshipsPage() {
   };
 
   return (
-    <div className="min-h-screen pt-28 pb-20 bg-[var(--color-bg-primary)]">
+    <div className="min-h-screen pt-22 sm:pt-24 pb-20 bg-[var(--color-bg-primary)]">
       <div className="page-container max-w-7xl mx-auto space-y-6">
         {/* Header */}
         <div className="animate-fade-in">
-          <h1 className="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+          <h1 className="text-2xl sm:text-4xl font-semibold text-slate-900 tracking-tight">
             🎓 Higher Study Scholarships Abroad
           </h1>
           <p className="text-sm text-slate-500 mt-1 max-w-2xl">
@@ -64,9 +64,8 @@ export default function ScholarshipsPage() {
             <div>
               <h2 className="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2.5">
                 <span>🎓</span> Global Scholarship Matching
-                <span className={`text-xs px-2.5 py-0.5 rounded-full font-bold border ${
-                  enabled ? 'bg-emerald-50 text-emerald-800 border-emerald-200' : 'bg-slate-100 text-slate-600 border-slate-200'
-                }`}>
+                <span className={`text-xs px-2.5 py-0.5 rounded-full font-bold border ${enabled ? 'bg-emerald-50 text-emerald-800 border-emerald-200' : 'bg-slate-100 text-slate-600 border-slate-200'
+                  }`}>
                   {enabled ? 'ACTIVATED' : 'PAUSED'}
                 </span>
               </h2>
@@ -79,9 +78,8 @@ export default function ScholarshipsPage() {
             <button
               type="button"
               onClick={() => setEnabled(!enabled)}
-              className={`relative w-14 h-7 rounded-full transition-all duration-300 shrink-0 cursor-pointer ${
-                enabled ? 'bg-[var(--color-accent-primary)]' : 'bg-slate-300'
-              }`}
+              className={`relative w-14 h-7 rounded-full transition-all duration-300 shrink-0 cursor-pointer ${enabled ? 'bg-[var(--color-accent-primary)]' : 'bg-slate-300'
+                }`}
               aria-label="Toggle scholarship matching"
             >
               <div
@@ -232,17 +230,15 @@ export default function ScholarshipsPage() {
                       {/* Right: Match Score & Actions */}
                       <div className="flex flex-row lg:flex-col items-center lg:items-end justify-between lg:justify-center gap-3 pt-3 lg:pt-0 border-t lg:border-t-0 border-slate-100 shrink-0">
                         {sch.match_score > 0 && (
-                          <div className={`text-center px-4 py-2 rounded-xl border ${
-                            sch.match_score >= 80
+                          <div className={`text-center px-4 py-2 rounded-xl border ${sch.match_score >= 80
                               ? 'bg-emerald-50 border-emerald-200'
                               : sch.match_score >= 60
-                              ? 'bg-blue-50 border-blue-200'
-                              : 'bg-amber-50 border-amber-200'
-                          }`}>
-                            <div className={`text-xl font-extrabold ${
-                              sch.match_score >= 80 ? 'text-emerald-800' :
-                              sch.match_score >= 60 ? 'text-blue-800' : 'text-amber-800'
+                                ? 'bg-blue-50 border-blue-200'
+                                : 'bg-amber-50 border-amber-200'
                             }`}>
+                            <div className={`text-xl font-semibold ${sch.match_score >= 80 ? 'text-emerald-800' :
+                                sch.match_score >= 60 ? 'text-blue-800' : 'text-amber-800'
+                              }`}>
                               {sch.match_score}%
                             </div>
                             <div className="text-[10px] font-semibold text-slate-500 uppercase tracking-wider mt-0.5">Profile Match</div>
@@ -254,7 +250,7 @@ export default function ScholarshipsPage() {
                             href={sch.application_url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="px-4 py-2 rounded-xl gradient-bg text-white text-xs font-bold hover:opacity-90 transition-all no-underline shadow-2xs"
+                            className="px-4 py-2 rounded-lg linear-cta text-xs font-bold hover:opacity-90 transition-all no-underline shadow-2xs"
                           >
                             Apply Directly ↗
                           </a>

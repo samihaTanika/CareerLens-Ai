@@ -274,8 +274,16 @@ def match_cv_to_categories(profile: Dict[str, Any], categories: List[Dict[str, A
             elif "engineering" in edu_text:
                 edu_score = 75
         elif any(k in cat_id or k in cat_name_lower for k in ["civil", "electrical", "mechanical", "architect", "engineering", "power"]):
-            if any(k in edu_text for k in ["engineering", "civil", "electrical", "mechanical", "eee", "ipe", "architect"]):
-                edu_score = 95
+            if "civil" in cat_id or "civil" in cat_name_lower or "structural" in cat_name_lower:
+                edu_score = 98 if any(k in edu_text for k in ["civil", "structural", "construction"]) else (68 if "engineering" in edu_text else 25)
+            elif "electrical" in cat_id or "power" in cat_name_lower or "electrical" in cat_name_lower:
+                edu_score = 98 if any(k in edu_text for k in ["electrical", "eee", "power", "electronic"]) else (68 if "engineering" in edu_text else 25)
+            elif "mechanical" in cat_id or "mechanical" in cat_name_lower:
+                edu_score = 98 if any(k in edu_text for k in ["mechanical", "ipe", "industrial", "automotive"]) else (68 if "engineering" in edu_text else 25)
+            elif "architect" in cat_id or "architect" in cat_name_lower:
+                edu_score = 98 if "architect" in edu_text else (65 if "civil" in edu_text else 25)
+            elif any(k in edu_text for k in ["engineering", "civil", "electrical", "mechanical", "eee", "ipe", "architect"]):
+                edu_score = 90
             else:
                 edu_score = 25
         elif any(k in cat_id or k in cat_name_lower for k in ["lecturer", "professor", "teacher", "education", "research", "academic"]):

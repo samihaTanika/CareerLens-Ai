@@ -4,7 +4,7 @@ import { useAuth } from '../../context/AuthContext';
 import { mockJobs, getPostedJobs } from '../../data/mockJobs';
 
 export default function CompanyDashboard() {
-  const { user } = useAuth();
+  const { user, logout } = useAuth();
   const profile = user?.profile || {};
 
   // Combine employer's posted jobs with company jobs
@@ -16,7 +16,7 @@ export default function CompanyDashboard() {
   const totalApps = companyJobs.reduce((s, j) => s + (j.applications_count || 0), 0);
 
   return (
-    <div className="min-h-screen pt-28 pb-20 bg-[var(--color-bg-primary)]">
+    <div className="min-h-screen pt-22 sm:pt-24 pb-20 bg-[var(--color-bg-primary)]">
       <div className="page-container max-w-7xl mx-auto space-y-6">
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 animate-fade-in">
@@ -25,7 +25,7 @@ export default function CompanyDashboard() {
               <span className="w-2 h-2 rounded-full bg-[var(--color-accent-primary)] animate-pulse" />
               Verified Employer Portal
             </div>
-            <h1 className="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+            <h1 className="text-2xl sm:text-4xl font-semibold text-slate-900 tracking-tight">
               {profile.company_name || 'Brain Station 23'} Dashboard
             </h1>
             <p className="text-sm text-slate-500 mt-1">
@@ -47,19 +47,19 @@ export default function CompanyDashboard() {
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 animate-fade-in-up">
           <Card className="p-6 border border-slate-200 bg-white shadow-xs">
             <div className="text-xs text-slate-500 font-bold uppercase tracking-wider mb-1.5">Active Jobs</div>
-            <div className="text-3xl font-extrabold text-indigo-700">{activeJobs.length}</div>
+            <div className="text-3xl font-semibold text-indigo-700">{activeJobs.length}</div>
           </Card>
           <Card className="p-6 border border-slate-200 bg-white shadow-xs">
             <div className="text-xs text-slate-500 font-bold uppercase tracking-wider mb-1.5">Total Impressions</div>
-            <div className="text-3xl font-extrabold text-slate-900">{totalViews}</div>
+            <div className="text-3xl font-semibold text-slate-900">{totalViews}</div>
           </Card>
           <Card className="p-6 border border-slate-200 bg-white shadow-xs">
             <div className="text-xs text-slate-500 font-bold uppercase tracking-wider mb-1.5">Applications Received</div>
-            <div className="text-3xl font-extrabold text-emerald-700">{totalApps}</div>
+            <div className="text-3xl font-semibold text-emerald-700">{totalApps}</div>
           </Card>
           <Card className="p-6 border border-slate-200 bg-white shadow-xs">
             <div className="text-xs text-slate-500 font-bold uppercase tracking-wider mb-1.5">Archived Postings</div>
-            <div className="text-3xl font-extrabold text-slate-400">{closedJobs.length}</div>
+            <div className="text-3xl font-semibold text-slate-400">{closedJobs.length}</div>
           </Card>
         </div>
 
@@ -153,11 +153,10 @@ export default function CompanyDashboard() {
                       <td className="px-6 py-4 text-center text-sm font-medium text-slate-700">{job.views_count || 0}</td>
                       <td className="px-6 py-4 text-center text-sm font-bold text-indigo-700">{job.applications_count || 0}</td>
                       <td className="px-6 py-4 text-center">
-                        <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${
-                          job.status === 'active' ? 'bg-emerald-50 text-emerald-800 border-emerald-200' :
-                          job.status === 'draft' ? 'bg-amber-50 text-amber-800 border-amber-200' :
-                          'bg-slate-100 text-slate-600 border-slate-200'
-                        }`}>
+                        <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${job.status === 'active' ? 'bg-emerald-50 text-emerald-800 border-emerald-200' :
+                            job.status === 'draft' ? 'bg-amber-50 text-amber-800 border-amber-200' :
+                              'bg-slate-100 text-slate-600 border-slate-200'
+                          }`}>
                           {job.status}
                         </span>
                       </td>

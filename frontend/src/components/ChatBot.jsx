@@ -30,12 +30,12 @@ How can I help you today? You can choose a quick question below or ask anything!
   }, [messages, loading]);
 
   const quickPrompts = [
-    '🏛️ What government jobs match my profile?',
-    '📄 How can I increase my ATS score?',
-    '🎓 Which scholarships abroad am I eligible for?',
-    '⚡ What skills am I missing for my top match?',
-    '💰 What is the expected salary in Dhaka?',
-    '❓ Give me 5 mock interview questions',
+    'Government jobs in Bangladesh',
+    'How to improve ATS CV score',
+    'Eligible study abroad scholarships',
+    'Missing skills for my target role',
+    'Salary benchmarks in Dhaka',
+    '5 mock interview questions',
   ];
 
   const handleSend = async (textToSend) => {
@@ -65,10 +65,10 @@ How can I help you today? You can choose a quick question below or ask anything!
           history: messages.slice(-4),
           context: context
             ? {
-                cv_summary: context.cv_summary,
-                overall_cv_score: context.overall_cv_score,
-                top_categories: context.top_categories?.slice(0, 5),
-              }
+              cv_summary: context.cv_summary,
+              overall_cv_score: context.overall_cv_score,
+              top_categories: context.top_categories?.slice(0, 5),
+            }
             : null,
         }),
       });
@@ -278,51 +278,47 @@ Feel free to ask about government jobs, missing skills, interview prep, or study
 
   return (
     <>
-      {/* Floating Launcher Button — Elevated above Netlify badge */}
+      {/* Floating Launcher Button (Subtle Linear pill, non-bouncing) */}
       {!isOpen && (
-        <div className="fixed bottom-24 sm:bottom-24 right-4 sm:right-6 z-40 flex items-center gap-3 animate-fade-in">
-          <div className="hidden sm:flex items-center gap-2 bg-white px-3.5 py-1.5 rounded-full shadow-lg border border-indigo-100 text-xs font-bold text-slate-700 animate-bounce">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-            <span>Chat with Career AI</span>
-          </div>
+        <div className="fixed bottom-5 right-4 sm:bottom-6 sm:right-6 z-40 animate-fade-in">
           <button
             type="button"
             onClick={openChat}
-            className="w-13 h-13 sm:w-14 sm:h-14 rounded-full gradient-bg text-white shadow-xl flex items-center justify-center hover:scale-105 active:scale-95 transition-all cursor-pointer border-2 border-white/80"
+            className="h-11 px-4 rounded-full linear-cta shadow-lg border border-[var(--color-border-strong)] flex items-center gap-2 hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer"
             aria-label="Open CareerLens AI Assistant"
             id="chatbot-launcher"
           >
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-              <circle cx="9" cy="10" r="1" fill="currentColor" />
-              <circle cx="15" cy="10" r="1" fill="currentColor" />
             </svg>
+            <span className="text-xs font-medium tracking-tight">Ask AI</span>
           </button>
         </div>
       )}
 
-      {/* Expanded Chat Drawer / Window — Responsive Mobile-First & Desktop */}
+      {/* Expanded Chat Drawer / Window */}
       {isOpen && (
         <>
-          {/* Backdrop on mobile */}
           <div
-            className="fixed inset-0 bg-slate-900/40 backdrop-blur-xs z-50 sm:hidden animate-fade-in"
+            className="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 sm:hidden animate-fade-in"
             onClick={closeChat}
             aria-hidden="true"
           />
 
-          <div className="fixed inset-x-2 bottom-2 top-16 sm:inset-auto sm:bottom-6 sm:right-6 z-50 w-auto sm:w-[440px] h-[calc(100dvh-72px)] sm:h-[600px] max-h-[94dvh] bg-white rounded-2xl sm:rounded-3xl shadow-2xl border border-slate-200 flex flex-col overflow-hidden animate-fade-in-up">
+          <div className="fixed inset-x-2 bottom-2 top-16 sm:inset-auto sm:bottom-6 sm:right-6 z-50 w-auto sm:w-[420px] h-[calc(100dvh-72px)] sm:h-[580px] max-h-[92dvh] bg-[var(--color-bg-elevated)] rounded-xl shadow-2xl border border-[var(--color-border-strong)] flex flex-col overflow-hidden animate-fade-in-up">
             {/* Header */}
-            <div className="gradient-bg p-3.5 sm:p-4 flex items-center justify-between text-white shrink-0 shadow-xs">
-              <div className="flex items-center gap-2.5 sm:gap-3">
-                <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center text-lg font-extrabold border border-white/20 shadow-2xs">
-                  🤖
+            <div className="bg-[var(--color-bg-secondary)] border-b border-[var(--color-border-default)] px-4 py-3 flex items-center justify-between shrink-0">
+              <div className="flex items-center gap-2.5">
+                <div className="w-7 h-7 rounded-lg bg-[var(--color-accent-primary-light)] text-[var(--color-accent-primary)] flex items-center justify-center border border-[var(--color-border-default)]">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                  </svg>
                 </div>
                 <div>
-                  <h3 className="font-extrabold text-sm sm:text-base leading-snug">CareerLens AI</h3>
-                  <div className="flex items-center gap-1.5 text-[11px] text-indigo-100 font-medium">
-                    <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                    <span>Online • Context Synced</span>
+                  <h3 className="font-semibold text-[13px] text-[var(--color-text-primary)] leading-tight">CareerLens Assistant</h3>
+                  <div className="flex items-center gap-1.5 text-[11px] text-[var(--color-text-muted)]">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                    <span>Ready</span>
                   </div>
                 </div>
               </div>
@@ -331,7 +327,7 @@ Feel free to ask about government jobs, missing skills, interview prep, or study
                 <button
                   type="button"
                   onClick={() => setMessages([initialGreeting])}
-                  className="px-2 py-1 rounded-lg text-white/80 hover:text-white hover:bg-white/10 transition-colors cursor-pointer text-xs font-semibold"
+                  className="px-2 py-1 rounded-md text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-bg-card)] transition-colors cursor-pointer text-xs font-medium"
                   title="Clear conversation"
                 >
                   Clear
@@ -339,11 +335,11 @@ Feel free to ask about government jobs, missing skills, interview prep, or study
                 <button
                   type="button"
                   onClick={closeChat}
-                  className="p-1.5 rounded-lg text-white/80 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
-                  title="Minimize chat"
+                  className="p-1.5 rounded-md text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-bg-card)] transition-colors cursor-pointer"
+                  title="Close chat"
                   aria-label="Close chat"
                 >
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <line x1="18" y1="6" x2="6" y2="18" />
                     <line x1="6" y1="6" x2="18" y2="18" />
                   </svg>
@@ -351,119 +347,118 @@ Feel free to ask about government jobs, missing skills, interview prep, or study
               </div>
             </div>
 
-          {/* Quick Context Pill */}
-          {(() => {
-            const activeCtx = getContext();
-            return (
-              <div className="bg-indigo-50/70 border-b border-indigo-100/80 px-4 py-2 flex items-center justify-between text-[11px] text-slate-600 font-medium shrink-0">
-                <span>
-                  CV Context:{' '}
-                  <strong className="text-slate-800">
-                    {activeCtx?.cv_summary?.name || 'No CV Uploaded'}
-                  </strong>
-                </span>
-                <span className="text-[var(--color-accent-primary)] font-bold">
-                  {activeCtx ? `${activeCtx.overall_cv_score || 0}% Match` : 'General Mode'}
-                </span>
-              </div>
-            );
-          })()}
-
-          {/* Messages Area */}
-          <div className="flex-1 overflow-y-auto p-4 space-y-3.5 bg-slate-50/50">
-            {messages.map((msg, index) => {
-              const isUser = msg.role === 'user';
+            {/* Quick Context Strip */}
+            {(() => {
+              const activeCtx = getContext();
               return (
-                <div
-                  key={index}
-                  className={`flex gap-2.5 ${isUser ? 'justify-end' : 'justify-start'}`}
-                >
-                  {!isUser && (
-                    <div className="w-8 h-8 rounded-xl bg-indigo-100 text-[var(--color-accent-primary)] font-bold flex items-center justify-center text-xs shrink-0 shadow-2xs mt-1">
-                      AI
-                    </div>
-                  )}
-
-                  <div
-                    className={`max-w-[85%] rounded-2xl p-3.5 text-xs sm:text-sm shadow-2xs ${
-                      isUser
-                        ? 'gradient-bg text-white rounded-tr-xs font-medium'
-                        : 'bg-white border border-slate-200/90 text-slate-800 rounded-tl-xs'
-                    }`}
-                  >
-                    {isUser ? (
-                      <p className="leading-relaxed">{msg.text}</p>
-                    ) : (
-                      <div>{renderFormattedText(msg.text)}</div>
-                    )}
-                    <div className={`text-[10px] mt-1.5 font-medium ${isUser ? 'text-indigo-200 text-right' : 'text-slate-400'}`}>
-                      {msg.timestamp}
-                    </div>
-                  </div>
+                <div className="bg-[var(--color-bg-primary)] border-b border-[var(--color-border-subtle)] px-4 py-1.5 flex items-center justify-between text-[11px] text-[var(--color-text-muted)] shrink-0">
+                  <span>
+                    Context:{' '}
+                    <strong className="text-[var(--color-text-primary)] font-medium">
+                      {activeCtx?.cv_summary?.name || 'No CV Uploaded'}
+                    </strong>
+                  </span>
+                  <span className="font-mono-meta text-[var(--color-accent-primary)]">
+                    {activeCtx ? `${activeCtx.overall_cv_score || 0}% Fit` : 'General'}
+                  </span>
                 </div>
               );
-            })}
+            })()}
 
-            {loading && (
-              <div className="flex gap-2.5 justify-start animate-fade-in">
-                <div className="w-8 h-8 rounded-xl bg-indigo-100 text-[var(--color-accent-primary)] font-bold flex items-center justify-center text-xs shrink-0 shadow-2xs">
-                  AI
+            {/* Messages Area */}
+            <div className="flex-1 overflow-y-auto p-4 space-y-3 bg-[var(--color-bg-primary)]">
+              {messages.map((msg, index) => {
+                const isUser = msg.role === 'user';
+                return (
+                  <div
+                    key={index}
+                    className={`flex gap-2.5 ${isUser ? 'justify-end' : 'justify-start'}`}
+                  >
+                    {!isUser && (
+                      <div className="w-6 h-6 rounded-md bg-[var(--color-bg-card)] border border-[var(--color-border-default)] text-[var(--color-accent-primary)] font-mono-meta font-semibold flex items-center justify-center text-[10px] shrink-0 mt-1">
+                        AI
+                      </div>
+                    )}
+
+                    <div
+                      className={`max-w-[85%] rounded-xl px-3.5 py-2.5 text-xs sm:text-[13px] ${isUser
+                          ? 'bg-[var(--color-cta-bg)] text-[var(--color-cta-text)] font-medium'
+                          : 'bg-[var(--color-bg-card)] border border-[var(--color-border-default)] text-[var(--color-text-primary)]'
+                        }`}
+                    >
+                      {isUser ? (
+                        <p className="leading-relaxed">{msg.text}</p>
+                      ) : (
+                        <div>{renderFormattedText(msg.text)}</div>
+                      )}
+                      <div className={`text-[10px] font-mono-meta mt-1.5 opacity-60 ${isUser ? 'text-right' : ''}`}>
+                        {msg.timestamp}
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+
+              {loading && (
+                <div className="flex gap-2.5 justify-start animate-fade-in">
+                  <div className="w-6 h-6 rounded-md bg-[var(--color-bg-card)] border border-[var(--color-border-default)] text-[var(--color-accent-primary)] font-mono-meta font-semibold flex items-center justify-center text-[10px] shrink-0">
+                    AI
+                  </div>
+                  <div className="bg-[var(--color-bg-card)] border border-[var(--color-border-default)] px-3.5 py-2.5 rounded-xl flex items-center gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[var(--color-accent-primary)] animate-ping" />
+                    <span className="text-xs text-[var(--color-text-muted)]">Thinking...</span>
+                  </div>
                 </div>
-                <div className="bg-white border border-slate-200/90 p-3.5 rounded-2xl rounded-tl-xs flex items-center gap-2 shadow-2xs">
-                  <span className="w-2 h-2 rounded-full bg-[var(--color-accent-primary)] animate-ping" />
-                  <span className="text-xs text-slate-500 font-semibold">Consulting career intelligence...</span>
-                </div>
-              </div>
-            )}
+              )}
 
-            <div ref={messagesEndRef} />
-          </div>
+              <div ref={messagesEndRef} />
+            </div>
 
-          {/* Suggested Quick Prompts */}
-          <div className="p-2.5 bg-white border-t border-slate-100 overflow-x-auto flex items-center gap-1.5 shrink-0 scrollbar-none">
-            {quickPrompts.map((prompt, pi) => (
-              <button
-                key={pi}
-                type="button"
-                onClick={() => handleSend(prompt)}
-                className="px-2.5 py-1 rounded-xl bg-slate-100 hover:bg-indigo-50 hover:text-[var(--color-accent-primary)] text-slate-600 text-[11px] font-semibold whitespace-nowrap transition-colors border border-slate-200/60 cursor-pointer shrink-0"
-              >
-                {prompt}
-              </button>
-            ))}
-          </div>
+            {/* Quick Prompts */}
+            <div className="px-3 py-2 bg-[var(--color-bg-secondary)] border-t border-[var(--color-border-subtle)] overflow-x-auto flex items-center gap-1.5 shrink-0 scrollbar-none">
+              {quickPrompts.map((prompt, pi) => (
+                <button
+                  key={pi}
+                  type="button"
+                  onClick={() => handleSend(prompt)}
+                  className="px-2.5 py-1 rounded-md bg-[var(--color-bg-card)] hover:border-[var(--color-border-strong)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] text-[11px] font-medium whitespace-nowrap transition-colors border border-[var(--color-border-default)] cursor-pointer shrink-0"
+                >
+                  {prompt}
+                </button>
+              ))}
+            </div>
 
-          {/* Input Box */}
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              handleSend();
-            }}
-            className="p-3 bg-white border-t border-slate-200/80 flex items-center gap-2 shrink-0"
-          >
-            <input
-              type="text"
-              value={input}
-              onChange={(e) => setInput(e.target.value)}
-              placeholder="Ask anything about your CV, jobs, scholarships..."
-              className="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-base sm:text-sm placeholder:text-slate-400 focus:border-[var(--color-accent-primary)] focus:bg-white focus:ring-1 focus:ring-[var(--color-accent-primary)] transition-all"
-            />
-            <button
-              type="submit"
-              disabled={!input.trim() || loading}
-              className="p-2.5 rounded-xl gradient-bg text-white shadow-xs hover:opacity-95 disabled:opacity-40 transition-all cursor-pointer border-0"
-              aria-label="Send message"
+            {/* Input Box */}
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                handleSend();
+              }}
+              className="p-3 bg-[var(--color-bg-card)] border-t border-[var(--color-border-default)] flex items-center gap-2 shrink-0"
             >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                <line x1="22" y1="2" x2="11" y2="13" />
-                <polygon points="22 2 15 22 11 13 2 9 22 2" />
-              </svg>
-            </button>
-          </form>
-        </div>
-      </>
-    )}
-  </>
-);
+              <input
+                type="text"
+                value={input}
+                onChange={(e) => setInput(e.target.value)}
+                placeholder="Ask about CVs, jobs, or scholarships..."
+                className="flex-1 px-3 py-2 rounded-lg bg-[var(--color-bg-input)] border border-[var(--color-border-default)] text-[var(--color-text-primary)] text-base sm:text-[13px] placeholder-[var(--color-text-muted)] focus:border-[var(--color-border-focus)] outline-none transition-colors"
+              />
+              <button
+                type="submit"
+                disabled={!input.trim() || loading}
+                className="p-2 rounded-lg linear-cta disabled:opacity-40 transition-all cursor-pointer border-0"
+                aria-label="Send message"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                  <line x1="22" y1="2" x2="11" y2="13" />
+                  <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                </svg>
+              </button>
+            </form>
+          </div>
+        </>
+      )}
+    </>
+  );
 }
 
